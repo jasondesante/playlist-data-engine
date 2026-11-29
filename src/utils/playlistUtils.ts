@@ -492,7 +492,7 @@ export function getTracks(playlist: PlaylistInput): SimpleTrack[] {
                 title,
                 artist,
                 audio_url,
-                image_url: image_url || ''
+                image_url: image_url || image_thumb_url || ''
             };
 
             // Add lossless audio URL if present and different from primary.
@@ -698,7 +698,7 @@ export function getVRMTracks(playlist: PlaylistInput): VRMTrack[] {
             title,
             artist,
             audio_url: audio_url || '',
-            image_url: image_url || '',
+            image_url: image_url || image_thumb_url || '',
             vrm
         };
 
@@ -799,7 +799,7 @@ export function getMixTracks(playlist: PlaylistInput): MixTrackInfo[] {
             title,
             artist,
             audio_url,
-            image_url: extractImageUrlFromTrack(track) || '',
+            image_url: extractImageUrlFromTrack(track) || extractImageThumbUrlFromTrack(track) || '',
             ...(audio_url_lossless ? { audio_url_lossless } : {}),
             ...(selected_mix ? { selected_mix } : {}),
             ...(description ? { description } : {}),

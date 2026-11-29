@@ -13,7 +13,10 @@ export interface ServerlessPlaylist {
     // --- Playlist Metadata ---
     name: string;           // Name of the playlist
     description?: string;   // Optional description
-    image: string;          // URL to playlist cover art
+    /** Best available cover — body may legitimately carry only the resized pair */
+    image?: string;
+    image_small?: string;   // 500px resized variant, verbatim from the body
+    image_thumb?: string;   // 50px thumbnail variant, verbatim from the body
     creator: string;        // Wallet address of the curator
     genre?: string;         // General genre of the playlist
     tags?: string[];        // Search tags
@@ -97,7 +100,10 @@ export interface PlaylistTrack {
  */
 export interface RawArweavePlaylist {
     name: string;
-    image: string;
+    /** Top-level cover — optional: published bodies can carry only the variant pair */
+    image?: string;
+    image_small?: string;
+    image_thumb?: string;
     creator: string;
     description?: string;
     genre?: string;

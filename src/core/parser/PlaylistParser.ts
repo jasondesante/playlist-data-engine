@@ -48,15 +48,20 @@ export class PlaylistParser {
         // Extract playlist-level metadata
         const playlistName = data.name;
         const playlistImage = data.image;
+        const playlistImageSmall = data.image_small;
+        const playlistImageThumb = data.image_thumb;
         const playlistCreator = data.creator;
         const playlistDescription = data.description;
         const playlistGenre = data.genre;
         const playlistTags = data.tags;
 
-        // Resolve playlist image URL if needed
-        let resolvedPlaylistImage = playlistImage;
-        if (playlistImage && this.options.resolveImageUrls) {
-            resolvedPlaylistImage = await arweaveGatewayManager.resolveUrl(playlistImage);
+        // Cover: a published body can legitimately carry only the resized
+        // variant pair (a publishing bug stripped top-level image for a
+        // window) — fall through so the parsed playlist keeps the best
+        // available art instead of losing the cover entirely.
+        let resolvedPlaylistImage = playlistImage || playlistImageSmall || playlistImageThumb;
+        if (resolvedPlaylistImage && this.options.resolveImageUrls) {
+            resolvedPlaylistImage = await arweaveGatewayManager.resolveUrl(resolvedPlaylistImage);
         }
 
         // Parse tracks
@@ -83,6 +88,8 @@ export class PlaylistParser {
             name: playlistName,
             description: playlistDescription,
             image: resolvedPlaylistImage,
+            image_small: playlistImageSmall,
+            image_thumb: playlistImageThumb,
             creator: playlistCreator,
             genre: playlistGenre,
             tags: playlistTags,

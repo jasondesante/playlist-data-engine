@@ -46,19 +46,16 @@ export class MetadataExtractor {
     /**
      * Extract image URL with priority:
      *
-     * Flat fields:
-     * 1. image_small (Preferred for performance)
-     * 2. image (Standard)
-     * 3. image_url (Explicit image URL variant)
-     * 4. image_large (Fallback)
-     * 5. image_uri (URI variant)
-     * 6. image_preview (Preview variant)
-     * 7. image_thumb (Last resort)
+     * Flat fields (in array order):
+     * 1. image_small / imageSmall — preferred: resized variant, cheap to load
+     * 2. image / image_large / imageLarge — originals
+     * 3. image_thumb / imageThumb — small thumbnail variant
+     * 4. image_url / imageUrl / image_uri / imageUri / image_preview / imagePreview
      *
      * Nested object fields (checked if no flat match found):
-     * 8. artwork.uri (Nina Protocol structured artwork)
-     * 9. project.artwork.uri (Project-level artwork)
-     * 10. primaryMedia.uri (Primary media field)
+     * - artwork.uri (Nina Protocol structured artwork)
+     * - project.artwork.uri (Project-level artwork)
+     * - primaryMedia.uri (Primary media field)
      */
     static extractImageUrl(data: Record<string, unknown>): string | null {
         const priorities = ['image_small', 'imageSmall', 'image', 'image_large', 'imageLarge', 'image_thumb', 'imageThumb', 'image_url', 'imageUrl', 'image_uri', 'imageUri', 'image_preview', 'imagePreview'];

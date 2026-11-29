@@ -55,12 +55,18 @@ export const PlaylistTrackSchema = z.object({
 export const ServerlessPlaylistSchema = z.object({
     name: z.string(),
     description: z.string().optional(),
-    image: z.string().url(),
+    // Cover is optional: published bodies can carry only the resized pair.
+    image: z.string().url().optional(),
+    image_small: z.string().url().optional(),
+    image_thumb: z.string().url().optional(),
     creator: z.string(),
     genre: z.string().optional(),
     tags: z.array(z.string()).optional(),
     tracks: z.array(PlaylistTrackSchema),
-});
+}).refine(
+    (playlist) => !!(playlist.image || playlist.image_small || playlist.image_thumb),
+    { message: 'Playlist must carry a cover: image, image_small, or image_thumb', path: ['image'] }
+);
 
 /**
  * Audio Profile schema
