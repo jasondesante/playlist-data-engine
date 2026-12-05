@@ -1495,8 +1495,13 @@ Extracts metadata fields from playlist track data. All methods are static.
 |--------|---------|-------------|
 | `static extractAudioUrl(data)` | `string \| null` | Extracts audio URL with priority: mp3_url > lossy_audio > audio_url > lossless_audio > animation_url > audio > multimedia_url |
 | `static extractAudioUrlLossless(data)` | `string \| null` | Extracts lossless audio URL with priority: lossless_audio > wav_url > flac_url |
-| `static extractImageUrl(data)` | `string \| null` | Extracts image URL from flat fields (image_small > image > image_large > image_thumb > image_url > image_uri > image_preview), then nested paths (artwork.uri > project.artwork.uri > primaryMedia.uri) |
-| `static extractImageThumbUrl(data)` | `string \| null` | Extracts thumbnail URL with priority: image_thumb_url > image_thumb |
+| `static extractImageUrl(data)` | `string \| null` | Extracts image URL from flat fields (image_small > image > image_large > image_thumb > image_url > image_uri > image_preview), then nested paths (artwork.uri > artwork.large > artwork.small > artwork.thumb > artwork.still > project.artwork.uri > primaryMedia.uri) |
+| `static extractImageSource(data)` | `ExtractedImageSource \| null` | Same chain as extractImageUrl, but returns `{ url, field }` naming the field that won (for provenance UIs) |
+| `static extractImageThumbUrl(data)` | `string \| null` | Extracts thumbnail URL with priority: image_thumb_url > image_thumb > artwork.thumb |
+| `static extractAlbumImageUrl(data)` | `string \| null` | Extracts the album/cover artwork with album-scoped priority: image_album > artwork.uri > artwork.large/small/thumb/still > body.artwork.info.uri > project.artwork.uri > image_album_small > image_album_thumb, then the full extractImageUrl chain as fallback |
+| `static extractAlbumImageSource(data)` | `ExtractedImageSource \| null` | Same chain as extractAlbumImageUrl, but returns `{ url, field }` naming the field that won |
+| `static extractArtistImageUrl(data)` | `string \| null` | Extracts the artist identity image (avatar) with priority: artist_avatar_uri > artist_avatar > artist_avatar_preview > image_artist_large > image_artist > image_artist_small > image_artist_thumb > creator_thumbnail > attributes.artist_avatar (object + OpenSea trait) > artist.image/avatar nested object. Never returns track cover art; `artist_hero_*` is excluded (banner, not avatar) |
+| `static extractArtistImageSource(data)` | `ExtractedImageSource \| null` | Same chain as extractArtistImageUrl, but returns `{ url, field }` naming the field that won |
 | `static extractTitle(data)` | `string \| null` | Extracts name/title with priority: name > title |
 | `static extractArtist(data)` | `string \| null` | Extracts artist with priority: artist > created_by > minter |
 | `static extractGenre(data)` | `string` | Extracts genre from string, array (first element), or OpenSea attributes with "Genre" trait_type |

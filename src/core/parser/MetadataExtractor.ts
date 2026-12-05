@@ -3,6 +3,12 @@
  * Based on specs/001-core-engine/SPEC.md
  */
 
+/** A resolved image URL plus the metadata field it came from. */
+export interface ExtractedImageSource {
+    url: string;
+    field: string;
+}
+
 export class MetadataExtractor {
     /**
      * Extract primary (compressed) audio URL with priority:
@@ -54,26 +60,176 @@ export class MetadataExtractor {
      *
      * Nested object fields (checked if no flat match found):
      * - artwork.uri (Nina Protocol structured artwork)
+     * - artwork.large / small / thumb / still (sized variants of the same image)
      * - project.artwork.uri (Project-level artwork)
      * - primaryMedia.uri (Primary media field)
      */
     static extractImageUrl(data: Record<string, unknown>): string | null {
+        return MetadataExtractor.extractImageSource(data)?.url ?? null;
+    }
+
+    /**
+     * Same chain as extractImageUrl, but reports which field won — callers
+     * that show provenance (candidate choosers, audit tools) label the
+     * result with it.
+     */
+    static extractImageSource(data: Record<string, unknown>): ExtractedImageSource | null {
         const priorities = ['image_small', 'imageSmall', 'image', 'image_large', 'imageLarge', 'image_thumb', 'imageThumb', 'image_url', 'imageUrl', 'image_uri', 'imageUri', 'image_preview', 'imagePreview'];
 
         for (const key of priorities) {
             if (data[key] && typeof data[key] === 'string') {
-                return data[key];
+                return { url: data[key] as string, field: key };
             }
         }
 
         // Nested object fields — checked after flat fields
-        const nestedUris = [
-            this.extractNestedUri(data, 'artwork', 'uri'),
-            this.extractNestedUri(data, 'project', 'artwork', 'uri'),
-            this.extractNestedUri(data, 'primaryMedia', 'uri'),
+        const nested: Array<[string[], string]> = [
+            [['artwork', 'uri'], 'artwork.uri'],
+            [['artwork', 'large'], 'artwork.large'],
+            [['artwork', 'small'], 'artwork.small'],
+            [['artwork', 'thumb'], 'artwork.thumb'],
+            [['artwork', 'still'], 'artwork.still'],
+            [['project', 'artwork', 'uri'], 'project.artwork.uri'],
+            [['primaryMedia', 'uri'], 'primaryMedia.uri'],
         ];
-        for (const uri of nestedUris) {
-            if (uri) return uri;
+        for (const [path, field] of nested) {
+            const uri = this.extractNestedUri(data, ...path);
+            if (uri) return { url: uri, field };
+        }
+
+        return null;
+    }
+
+    /**
+     * Extract the album/cover artwork URL. Album-scoped fields first, then
+     * the generic track image chain (extractImageUrl) as fallback, so the
+     * result is total on any token that has any image at all.
+     *
+     * Priority:
+     * 1. image_album / imageAlbum — explicit album cover (Contract Wizard)
+     * 2. artwork.uri → large → small → thumb → still (Nina structured artwork)
+     * 3. body.artwork.info.uri (Nina D2/D3 dataset shape)
+     * 4. project.artwork.uri (project/contract-level artwork)
+     * 5. image_album_small / image_album_thumb (resized album variants)
+     * 6. extractImageUrl (generic chain)
+     */
+    static extractAlbumImageUrl(data: Record<string, unknown>): string | null {
+        return MetadataExtractor.extractAlbumImageSource(data)?.url ?? null;
+    }
+
+    /** Same chain as extractAlbumImageUrl, with field provenance. */
+    static extractAlbumImageSource(data: Record<string, unknown>): ExtractedImageSource | null {
+        const flat: Array<[string, string]> = [
+            ['image_album', 'image_album'],
+            ['imageAlbum', 'imageAlbum'],
+            ['image_album_small', 'image_album_small'],
+            ['imageAlbumSmall', 'imageAlbumSmall'],
+            ['image_album_thumb', 'image_album_thumb'],
+            ['imageAlbumThumb', 'imageAlbumThumb'],
+        ];
+        for (const [key, field] of flat) {
+            if (data[key] && typeof data[key] === 'string') {
+                return { url: data[key] as string, field };
+            }
+        }
+
+        const nested: Array<[string[], string]> = [
+            [['artwork', 'uri'], 'artwork.uri'],
+            [['artwork', 'large'], 'artwork.large'],
+            [['artwork', 'small'], 'artwork.small'],
+            [['artwork', 'thumb'], 'artwork.thumb'],
+            [['artwork', 'still'], 'artwork.still'],
+            [['body', 'artwork', 'info', 'uri'], 'body.artwork.info.uri'],
+            [['project', 'artwork', 'uri'], 'project.artwork.uri'],
+        ];
+        for (const [path, field] of nested) {
+            const uri = this.extractNestedUri(data, ...path);
+            if (uri) return { url: uri, field };
+        }
+
+        return MetadataExtractor.extractImageSource(data);
+    }
+
+    /**
+     * Extract the artist identity image (avatar) URL from track metadata —
+     * the image OF THE ARTIST, not the track's cover art. Returns null when
+     * the metadata carries no artist image; callers decide their own
+     * fallback (e.g. album artwork), never this class.
+     *
+     * Priority:
+     * 1. artist_avatar_uri / artist_avatar — explicit avatar fields
+     * 2. artist_avatar_preview (resized avatar variant)
+     * 3. image_artist_large / image_artist / image_artist_small / image_artist_thumb
+     *    (Contract Wizard artist image family — the most common artist image
+     *    in practice)
+     * 4. creator_thumbnail (creator portrait)
+     * 5. attributes.artist_avatar — object-keyed attributes and OpenSea
+     *    trait_type "artist_avatar"
+     * 6. artist.image / artist.imageUrl / artist.avatar / artist.avatarUrl
+     *    (nested artist object, when it is an object rather than a name string)
+     *
+     * artist_hero_* is deliberately excluded: it is a wide banner, not an
+     * avatar. No deep search — it would return the track cover instead.
+     */
+    static extractArtistImageUrl(data: Record<string, unknown>): string | null {
+        return MetadataExtractor.extractArtistImageSource(data)?.url ?? null;
+    }
+
+    /** Same chain as extractArtistImageUrl, with field provenance. */
+    static extractArtistImageSource(data: Record<string, unknown>): ExtractedImageSource | null {
+        const flat: Array<[string, string]> = [
+            ['artist_avatar_uri', 'artist_avatar_uri'],
+            ['artistAvatarUri', 'artistAvatarUri'],
+            ['artist_avatar', 'artist_avatar'],
+            ['artistAvatar', 'artistAvatar'],
+            ['artist_avatar_preview', 'artist_avatar_preview'],
+            ['artistAvatarPreview', 'artistAvatarPreview'],
+            ['image_artist_large', 'image_artist_large'],
+            ['imageArtistLarge', 'imageArtistLarge'],
+            ['image_artist', 'image_artist'],
+            ['imageArtist', 'imageArtist'],
+            ['image_artist_small', 'image_artist_small'],
+            ['imageArtistSmall', 'imageArtistSmall'],
+            ['image_artist_thumb', 'image_artist_thumb'],
+            ['imageArtistThumb', 'imageArtistThumb'],
+            ['creator_thumbnail', 'creator_thumbnail'],
+            ['creatorThumbnail', 'creatorThumbnail'],
+        ];
+        for (const [key, field] of flat) {
+            if (data[key] && typeof data[key] === 'string' && data[key]) {
+                return { url: data[key] as string, field };
+            }
+        }
+
+        // attributes: object-keyed form ({ artist_avatar: "…" }) then the
+        // OpenSea array form ([{ trait_type: "artist_avatar", value: "…" }])
+        if (data.attributes && typeof data.attributes === 'object' && !Array.isArray(data.attributes)) {
+            const v = (data.attributes as Record<string, unknown>).artist_avatar;
+            if (typeof v === 'string' && v) {
+                return { url: v, field: 'attributes.artist_avatar' };
+            }
+        }
+        if (Array.isArray(data.attributes)) {
+            const attr = data.attributes.find(
+                (a: { trait_type?: unknown; value?: unknown }) =>
+                    typeof a?.trait_type === 'string'
+                    && a.trait_type.toLowerCase().replace(/\s+/g, '_') === 'artist_avatar'
+                    && typeof a.value === 'string' && a.value
+            );
+            if (attr) {
+                return { url: attr.value as string, field: 'attributes.artist_avatar' };
+            }
+        }
+
+        const nested: Array<[string[], string]> = [
+            [['artist', 'image'], 'artist.image'],
+            [['artist', 'imageUrl'], 'artist.imageUrl'],
+            [['artist', 'avatar'], 'artist.avatar'],
+            [['artist', 'avatarUrl'], 'artist.avatarUrl'],
+        ];
+        for (const [path, field] of nested) {
+            const uri = this.extractNestedUri(data, ...path);
+            if (uri) return { url: uri, field };
         }
 
         return null;
@@ -82,7 +238,7 @@ export class MetadataExtractor {
     /**
      * Extract thumbnail image URL directly from image_thumb fields.
      * Unlike extractImageUrl, this specifically targets thumbnail fields only.
-     * Priority: image_thumb_url > image_thumb
+     * Priority: image_thumb_url > image_thumb > artwork.thumb
      */
     static extractImageThumbUrl(data: Record<string, unknown>): string | null {
         // Check image_thumb_url first (preferred)
@@ -93,6 +249,12 @@ export class MetadataExtractor {
         // Fall back to image_thumb
         if (data.image_thumb && typeof data.image_thumb === 'string') {
             return data.image_thumb;
+        }
+
+        // Nina structured artwork thumbnail
+        const artworkThumb = this.extractNestedUri(data, 'artwork', 'thumb');
+        if (artworkThumb) {
+            return artworkThumb;
         }
 
         return null;

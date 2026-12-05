@@ -102,3 +102,146 @@ describe('MetadataExtractor.extractArtistDescription', () => {
         expect(MetadataExtractor.extractArtistDescription({ description: 'track text' })).toBeNull();
     });
 });
+
+describe('MetadataExtractor.extractArtistImageUrl', () => {
+    it('prefers explicit artist_avatar fields', () => {
+        expect(MetadataExtractor.extractArtistImageUrl({
+            artist_avatar_uri: 'https://x/avatar-uri',
+            artist_avatar: 'https://x/avatar',
+            image_artist: 'https://x/artist',
+            image: 'https://x/cover',
+        })).toBe('https://x/avatar-uri');
+        expect(MetadataExtractor.extractArtistImageUrl({ artist_avatar: 'https://x/avatar' })).toBe('https://x/avatar');
+        expect(MetadataExtractor.extractArtistImageUrl({ artistAvatar: 'https://x/camel' })).toBe('https://x/camel');
+    });
+
+    it('reads the resized avatar variant before the artist image family', () => {
+        expect(MetadataExtractor.extractArtistImageUrl({
+            artist_avatar_preview: 'https://x/preview',
+            image_artist_large: 'https://x/large',
+        })).toBe('https://x/preview');
+    });
+
+    it('walks the Contract Wizard image_artist family in size order', () => {
+        expect(MetadataExtractor.extractArtistImageUrl({
+            image_artist_large: 'https://x/large',
+            image_artist: 'https://x/main',
+        })).toBe('https://x/large');
+        expect(MetadataExtractor.extractArtistImageUrl({
+            image_artist: 'https://x/main',
+            image_artist_small: 'https://x/small',
+        })).toBe('https://x/main');
+        expect(MetadataExtractor.extractArtistImageUrl({ image_artist_small: 'https://x/small' })).toBe('https://x/small');
+        expect(MetadataExtractor.extractArtistImageUrl({ image_artist_thumb: 'https://x/thumb' })).toBe('https://x/thumb');
+        expect(MetadataExtractor.extractArtistImageUrl({ imageArtist: 'https://x/camel' })).toBe('https://x/camel');
+    });
+
+    it('falls through to creator_thumbnail', () => {
+        expect(MetadataExtractor.extractArtistImageUrl({ creator_thumbnail: 'https://x/creator' })).toBe('https://x/creator');
+    });
+
+    it('reads attributes.artist_avatar in object and OpenSea array form', () => {
+        expect(MetadataExtractor.extractArtistImageUrl({
+            attributes: { artist_avatar: 'https://x/attr-obj' },
+        })).toBe('https://x/attr-obj');
+        expect(MetadataExtractor.extractArtistImageUrl({
+            attributes: [{ trait_type: 'Artist Avatar', value: 'https://x/attr-sea' }],
+        })).toBe('https://x/attr-sea');
+    });
+
+    it('reads a nested artist object (but not a plain name string)', () => {
+        expect(MetadataExtractor.extractArtistImageUrl({ artist: { image: 'https://x/nested' } })).toBe('https://x/nested');
+        expect(MetadataExtractor.extractArtistImageUrl({ artist: { avatarUrl: 'https://x/nested-url' } })).toBe('https://x/nested-url');
+        expect(MetadataExtractor.extractArtistImageUrl({ artist: 'Just A Name' })).toBeNull();
+    });
+
+    it('never returns the track cover art', () => {
+        expect(MetadataExtractor.extractArtistImageUrl({ image: 'https://x/cover', image_small: 'https://x/cover-small' })).toBeNull();
+    });
+
+    it('never returns artist_hero (a banner, not an avatar)', () => {
+        expect(MetadataExtractor.extractArtistImageUrl({ artist_hero: 'https://x/hero' })).toBeNull();
+    });
+
+    it('returns null when nothing matches', () => {
+        expect(MetadataExtractor.extractArtistImageUrl({ name: 'nope' })).toBeNull();
+    });
+
+    it('reports the winning field via extractArtistImageSource', () => {
+        expect(MetadataExtractor.extractArtistImageSource({ image_artist: 'https://x/main' })).toEqual({
+            url: 'https://x/main',
+            field: 'image_artist',
+        });
+        expect(MetadataExtractor.extractArtistImageSource({ creator_thumbnail: 'https://x/creator' })?.field).toBe('creator_thumbnail');
+        expect(MetadataExtractor.extractArtistImageSource({ image: 'https://x/cover' })).toBeNull();
+    });
+
+    it('skips empty strings and non-strings', () => {
+        expect(MetadataExtractor.extractArtistImageUrl({ artist_avatar: '', image_artist: 42, creator_thumbnail: 'https://x/creator' })).toBe('https://x/creator');
+    });
+});
+
+describe('MetadataExtractor.extractAlbumImageUrl', () => {
+    it('prefers the explicit album cover fields', () => {
+        expect(MetadataExtractor.extractAlbumImageUrl({
+            image_album: 'https://x/album',
+            image: 'https://x/track',
+        })).toBe('https://x/album');
+        expect(MetadataExtractor.extractAlbumImageUrl({ imageAlbum: 'https://x/camel' })).toBe('https://x/camel');
+        expect(MetadataExtractor.extractAlbumImageUrl({ image_album_small: 'https://x/album-small' })).toBe('https://x/album-small');
+    });
+
+    it('reads the Nina structured artwork family in size order', () => {
+        expect(MetadataExtractor.extractAlbumImageUrl({
+            artwork: { uri: 'https://x/art-uri', large: 'https://x/art-large' },
+        })).toBe('https://x/art-uri');
+        expect(MetadataExtractor.extractAlbumImageUrl({ artwork: { large: 'https://x/art-large' } })).toBe('https://x/art-large');
+        expect(MetadataExtractor.extractAlbumImageUrl({ artwork: { thumb: 'https://x/art-thumb' } })).toBe('https://x/art-thumb');
+    });
+
+    it('reads the Nina D2/D3 body artwork and project artwork', () => {
+        expect(MetadataExtractor.extractAlbumImageUrl({ body: { artwork: { info: { uri: 'https://x/body' } } } })).toBe('https://x/body');
+        expect(MetadataExtractor.extractAlbumImageUrl({ project: { artwork: { uri: 'https://x/project' } } })).toBe('https://x/project');
+    });
+
+    it('falls back to the generic image chain', () => {
+        expect(MetadataExtractor.extractAlbumImageUrl({ image: 'https://x/track' })).toBe('https://x/track');
+        expect(MetadataExtractor.extractAlbumImageUrl({ image_small: 'https://x/small' })).toBe('https://x/small');
+        expect(MetadataExtractor.extractAlbumImageUrl({ primaryMedia: { uri: 'https://x/primary' } })).toBe('https://x/primary');
+    });
+
+    it('returns null when there is no image at all', () => {
+        expect(MetadataExtractor.extractAlbumImageUrl({ name: 'nope' })).toBeNull();
+    });
+
+    it('reports the winning field via extractAlbumImageSource', () => {
+        expect(MetadataExtractor.extractAlbumImageSource({ image_album: 'https://x/album' })).toEqual({
+            url: 'https://x/album',
+            field: 'image_album',
+        });
+        expect(MetadataExtractor.extractAlbumImageSource({ artwork: { large: 'https://x/large' } })?.field).toBe('artwork.large');
+        expect(MetadataExtractor.extractAlbumImageSource({ image: 'https://x/track' })?.field).toBe('image');
+    });
+});
+
+describe('MetadataExtractor.extractImageSource', () => {
+    it('keeps the extractImageUrl flat priority order', () => {
+        expect(MetadataExtractor.extractImageSource({ image_small: 'https://x/small', image: 'https://x/full' })).toEqual({
+            url: 'https://x/small',
+            field: 'image_small',
+        });
+    });
+
+    it('reads the added artwork size variants and labels them', () => {
+        expect(MetadataExtractor.extractImageSource({ artwork: { large: 'https://x/large' } })).toEqual({
+            url: 'https://x/large',
+            field: 'artwork.large',
+        });
+        expect(MetadataExtractor.extractImageSource({ artwork: { still: 'https://x/still' } })?.field).toBe('artwork.still');
+    });
+
+    it('extractImageThumbUrl falls back to artwork.thumb', () => {
+        expect(MetadataExtractor.extractImageThumbUrl({ artwork: { thumb: 'https://x/thumb' } })).toBe('https://x/thumb');
+        expect(MetadataExtractor.extractImageThumbUrl({ image_thumb: 'https://x/t' })).toBe('https://x/t');
+    });
+});

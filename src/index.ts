@@ -910,7 +910,7 @@ export { PartyAnalyzer, type PartyAnalysis } from './core/combat/PartyAnalyzer.j
 // ============================================================================
 
 export { PlaylistParser, type PlaylistParserOptions } from './core/parser/PlaylistParser.js';
-export { MetadataExtractor } from './core/parser/MetadataExtractor.js';
+export { MetadataExtractor, type ExtractedImageSource } from './core/parser/MetadataExtractor.js';
 // NOTE: AudioAnalyzer, MusicClassifier, and the rest of the TensorFlow-dependent
 // audio-analysis + level-generation surface have moved to `playlist-data-engine/analysis`.
 // See `src/analysis.ts`. The main entry is TF-free so consumers that only need

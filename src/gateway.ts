@@ -92,7 +92,10 @@ export {
 // Metadata extraction (static utility class, zero imports — TF-free).
 // Lives in this TF-free entry so upload/playlist flows that only need metadata
 // parsing don't drag in the audio-analysis (MusicClassifier) TF dependency.
-export { MetadataExtractor } from './core/parser/MetadataExtractor.js';
+export {
+    MetadataExtractor,
+    type ExtractedImageSource,
+} from './core/parser/MetadataExtractor.js';
 
 // Playlist extraction utilities (pure functions over parsed/raw playlists —
 // only dependency is MetadataExtractor above, TF-free).

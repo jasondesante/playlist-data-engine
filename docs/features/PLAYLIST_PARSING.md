@@ -281,7 +281,11 @@ const metadata = MetadataExtractor.parseMetadata(rawTrack.metadata);
 MetadataExtractor.extractAudioUrl(metadata);      // Best audio URL
 MetadataExtractor.extractAudioUrlLossless(metadata); // Lossless audio
 MetadataExtractor.extractImageUrl(metadata);      // Best image URL
+MetadataExtractor.extractImageSource(metadata);   // Best image URL + which field won
 MetadataExtractor.extractImageThumbUrl(metadata);  // Thumbnail
+MetadataExtractor.extractAlbumImageUrl(metadata);  // Album/cover artwork (album fields first, then the generic chain)
+MetadataExtractor.extractArtistImageUrl(metadata); // Artist identity image (avatar) — null when the metadata has none
+MetadataExtractor.extractArtistImageSource(metadata); // Artist image + which field won
 MetadataExtractor.extractTitle(metadata);         // Track title
 MetadataExtractor.extractArtist(metadata);        // Artist
 MetadataExtractor.extractGenre(metadata);         // Genre
@@ -433,7 +437,12 @@ Extracts metadata fields from track data. Called automatically during parsing, b
 | `extractAudioUrl()` | Best available audio URL across common platform formats |
 | `extractAudioUrlLossless()` | Lossless audio (WAV/FLAC) if present |
 | `extractImageUrl()` | Best available image URL — checks flat fields then nested object paths |
+| `extractImageSource()` | Same chain as `extractImageUrl()` but returns `{ url, field }` naming the winning field |
 | `extractImageThumbUrl()` | Thumbnail URL |
+| `extractAlbumImageUrl()` | Album/cover artwork — album-scoped fields (`image_album`, `artwork.*`, `body.artwork.info.uri`, `project.artwork.uri`) first, then the full `extractImageUrl()` chain as fallback |
+| `extractAlbumImageSource()` | Same chain as `extractAlbumImageUrl()` but returns `{ url, field }` |
+| `extractArtistImageUrl()` | Artist identity image (avatar) — `artist_avatar*`, the Contract Wizard `image_artist*` family, `creator_thumbnail`, `attributes.artist_avatar`, then a nested `artist` object. Returns null when the metadata carries no artist image; never falls back to track cover art |
+| `extractArtistImageSource()` | Same chain as `extractArtistImageUrl()` but returns `{ url, field }` |
 | `extractTitle()` | Track title |
 | `extractArtist()` | Artist name |
 | `extractGenre()` | Genre — string, array, or OpenSea attributes |
