@@ -567,12 +567,153 @@ export class MetadataExtractor {
             }
         }
 
+        // OpenSea-style attributes — the corpus carries real artist bios as
+        // an `artist_bio` trait (field list, 105,997 tracks, 2026-07-02).
+        const attributes = MetadataExtractor.convertAttributes(data.attributes);
+        if (attributes) {
+            for (const key of ['artist_bio', 'artistBio', 'artist_description', 'artistDescription', 'bio', 'about']) {
+                const value = attributes[key.toLowerCase()];
+                if (typeof value === 'string' && value.trim()) return value;
+            }
+        }
+
         const artist = data.artist;
         if (artist && typeof artist === 'object' && !Array.isArray(artist)) {
             return MetadataExtractor.deepFindString(artist as Record<string, unknown>, /description|bio|about/i);
         }
 
         return null;
+    }
+
+    /**
+     * Social-link keys the profile flavors may use — the Contract Wizard's
+     * contract-profile vocabulary plus the platform extras music metadata
+     * carries. The array order is the display order callers should keep.
+     */
+    static readonly SOCIAL_KEYS = [
+        'website', 'x', 'twitter', 'instagram', 'discord', 'opensea',
+        'spotify', 'soundcloud', 'bandcamp', 'tidal',
+        'github', 'gitbook', 'mirror', 'youtube', 'facebook', 'twitch',
+        'external_url', 'external_link',
+    ] as const;
+
+    /**
+     * Normalizes one raw social value for a vocabulary key: x/twitter folds
+     * @handles and profile URLs into a profile URL, everything else must be
+     * an http(s) URL. Null when the value is not social-shaped.
+     */
+    private static normalizeSocialValue(key: string, raw: unknown): { key: string; url: string } | null {
+        if (typeof raw !== 'string') return null;
+        const value = raw.trim();
+        if (!value) return null;
+        const lower = key.toLowerCase();
+        if (lower === 'x' || lower === 'twitter') {
+            const handle = value
+                .replace(/^@/, '')
+                .replace(/^https?:\/\/(www\.)?(twitter\.com|x\.com)\//i, '')
+                .replace(/\/.*$/, '');
+            return handle ? { key: 'x', url: `https://x.com/${handle}` } : null;
+        }
+        if (/^https?:\/\//i.test(value)) return { key: lower, url: value };
+        return null;
+    }
+
+    /**
+     * Extract artist social links. Priority:
+     *
+     * Flat fields:
+     * 1. artist_socials / artistSocials (platform → URL maps)
+     * 2. Single vocabulary keys with an artist prefix (artist_website,
+     *    artistTwitter, …)
+     *
+     * Attributes (OpenSea shape): trait keys matching the vocabulary,
+     * case-insensitive ('Twitter': '@handle', 'Website': 'https://…').
+     *
+     * Nested object fields (only when `artist` is an object):
+     * 3. Breadth-first collect scoped to the artist object — every
+     *    vocabulary-keyed string (artist.website, artist.socials.twitter,
+     *    artist.links.instagram), shallowest occurrence winning per key.
+     *
+     * website / external_url / external_link share one website slot (first
+     * defined wins), so a profile never shows three generic link chips.
+     * Returns null when nothing social-shaped exists — mirrors
+     * extractArtistImageUrl's never-guess contract: no track artwork, no
+     * invented links.
+     */
+    static extractArtistSocials(data: Record<string, unknown>): Record<string, string> | null {
+        const out: Record<string, string> = {};
+        const put = (key: string, raw: unknown): void => {
+            const norm = MetadataExtractor.normalizeSocialValue(key, raw);
+            if (!norm) return;
+            // First defined wins per key — including the website slot the
+            // external_url/external_link aliases fold into (handled by the
+            // normalizer landing them on those keys).
+            if (norm.key === 'external_url' || norm.key === 'external_link') {
+                if (!out.website) out.website = norm.url;
+                return;
+            }
+            if (!out[norm.key]) out[norm.key] = norm.url;
+        };
+
+        // 1. Flat artist-socials maps.
+        for (const key of ['artist_socials', 'artistSocials', 'artist_links', 'artistLinks']) {
+            const value = data[key];
+            if (value && typeof value === 'object' && !Array.isArray(value)) {
+                for (const [k, v] of Object.entries(value as Record<string, unknown>)) put(k, v);
+            }
+        }
+
+        // 2. Artist-prefixed single fields at the top level. The corpus
+        // carries two real ones — `artist_external_url` and `artist_link`
+        // (field list, 105,997 tracks) — both single URLs for the website
+        // slot; the vocabulary remainder covers any future spelling.
+        const vocab = new Set<string>(MetadataExtractor.SOCIAL_KEYS);
+        for (const key of Object.keys(data)) {
+            const match = key.toLowerCase().match(/^artist[_-]?([a-z_]+)$/);
+            if (!match) continue;
+            const rest = match[1];
+            if (rest === 'link' || rest === 'url' || rest === 'homepage') {
+                put('website', data[key]);
+            } else if (vocab.has(rest)) {
+                put(rest, data[key]);
+            }
+        }
+
+        // 3. OpenSea-style attributes.
+        const attributes = MetadataExtractor.convertAttributes(data.attributes);
+        if (attributes) {
+            for (const [key, value] of Object.entries(attributes)) {
+                const lower = key.toLowerCase();
+                if (vocab.has(lower)) put(lower, value);
+            }
+        }
+
+        // 4. The artist object, breadth-first — every vocabulary-keyed
+        // string it contains, shallowest occurrence winning per key.
+        const artist = data.artist;
+        if (artist && typeof artist === 'object' && !Array.isArray(artist)) {
+            const seen = new Set<object>();
+            const queue: Array<{ node: Record<string, unknown>; depth: number }> = [{ node: artist as Record<string, unknown>, depth: 0 }];
+            while (queue.length > 0) {
+                const { node, depth } = queue.shift()!;
+                for (const key of Object.keys(node)) {
+                    const lower = key.toLowerCase();
+                    if (vocab.has(lower) && out[lower === 'external_url' || lower === 'external_link' ? 'website' : lower] === undefined) {
+                        put(lower, node[key]);
+                    }
+                }
+                if (depth >= 5) continue;
+                for (const key of Object.keys(node)) {
+                    const value = node[key];
+                    if (value && typeof value === 'object' && !Array.isArray(value) && !seen.has(value)) {
+                        seen.add(value);
+                        queue.push({ node: value as Record<string, unknown>, depth: depth + 1 });
+                    }
+                }
+            }
+        }
+
+        return Object.keys(out).length > 0 ? out : null;
     }
 
     /**

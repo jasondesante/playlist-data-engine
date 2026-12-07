@@ -101,6 +101,50 @@ describe('MetadataExtractor.extractArtistDescription', () => {
     it('never picks up the track description', () => {
         expect(MetadataExtractor.extractArtistDescription({ description: 'track text' })).toBeNull();
     });
+
+    it('reads an artist_bio OpenSea attribute (the corpus shape)', () => {
+        expect(MetadataExtractor.extractArtistDescription({
+            attributes: [{ trait_type: 'artist_bio', value: 'trait bio' }],
+        })).toBe('trait bio');
+    });
+});
+
+describe('MetadataExtractor.extractArtistSocials', () => {
+    it('reads flat artist_socials maps', () => {
+        expect(MetadataExtractor.extractArtistSocials({
+            artist_socials: { website: 'https://a.example', instagram: 'https://instagram.com/a' },
+        })).toEqual({ website: 'https://a.example', instagram: 'https://instagram.com/a' });
+    });
+
+    it('reads the corpus artist link fields into the website slot', () => {
+        expect(MetadataExtractor.extractArtistSocials({ artist_external_url: 'https://a.example' }))
+            .toEqual({ website: 'https://a.example' });
+        expect(MetadataExtractor.extractArtistSocials({ artist_link: 'https://b.example' }))
+            .toEqual({ website: 'https://b.example' });
+    });
+
+    it('reads vocabulary attributes, case-insensitively, folding twitter into x', () => {
+        expect(MetadataExtractor.extractArtistSocials({
+            attributes: [{ trait_type: 'Twitter', value: '@someone' }],
+        })).toEqual({ x: 'https://x.com/someone' });
+    });
+
+    it('collects social keys inside an artist object, shallowest first', () => {
+        expect(MetadataExtractor.extractArtistSocials({
+            artist: { name: 'A', socials: { discord: 'https://discord.gg/a' }, website: 'https://a.example' },
+        })).toEqual({ website: 'https://a.example', discord: 'https://discord.gg/a' });
+    });
+
+    it('folds external_url / external_link into one website slot, first wins', () => {
+        expect(MetadataExtractor.extractArtistSocials({ artist_socials: { external_url: 'https://a.example', external_link: 'https://b.example' } }))
+            .toEqual({ website: 'https://a.example' });
+    });
+
+    it('ignores non-URL values, plain name artists, and social-free metadata', () => {
+        expect(MetadataExtractor.extractArtistSocials({ artist: 'Night Moves' })).toBeNull();
+        expect(MetadataExtractor.extractArtistSocials({ artist_website: 'not-a-url' })).toBeNull();
+        expect(MetadataExtractor.extractArtistSocials({ description: 'track text' })).toBeNull();
+    });
 });
 
 describe('MetadataExtractor.extractArtistImageUrl', () => {

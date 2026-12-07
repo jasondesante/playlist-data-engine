@@ -292,6 +292,7 @@ MetadataExtractor.extractGenre(metadata);         // Genre
 MetadataExtractor.extractDescription(metadata);   // Track description (flat, attributes, or nested)
 MetadataExtractor.extractAlbumDescription(metadata); // Album description
 MetadataExtractor.extractArtistDescription(metadata); // Artist description
+MetadataExtractor.extractArtistSocials(metadata);    // Artist social links (platform → URL)
   ```
 
 For getting extras from raw tracks (without going through `PlaylistParser`):
@@ -448,7 +449,8 @@ Extracts metadata fields from track data. Called automatically during parsing, b
 | `extractGenre()` | Genre — string, array, or OpenSea attributes |
 | `extractDescription()` | Track description — flat variants, OpenSea attributes, then a deep search of nested objects |
 | `extractAlbumDescription()` | Album description — flat variants, then scoped to the `album` object when it is an object |
-| `extractArtistDescription()` | Artist description — flat variants, then scoped to the `artist` object when it is an object |
+| `extractArtistDescription()` | Artist description — flat variants, `artist_bio` attributes, then scoped to the `artist` object when it is an object |
+| `extractArtistSocials()` | Artist social links — `artist_socials` maps, artist-prefixed link fields (`artist_external_url`, `artist_link`), vocabulary attributes, then an artist-object collect; twitter folds into x, website/external aliases share one slot |
 | `parseMetadata()` | Parses stringified JSON to object |
 | `convertAttributes()` | Converts OpenSea-style `[{ trait_type, value }]` to `{ key: value }` |
 
