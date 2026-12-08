@@ -717,6 +717,71 @@ export class MetadataExtractor {
     }
 
     /**
+     * Extract the ALBUM NAME. Priority:
+     *
+     * Flat fields:
+     * 1. album (Canonical)
+     * 2. albumTitle (camelCase variant — corpus field)
+     * 3. album_name (snake-case variant)
+     * 4. exact-key case-insensitive scan (Album)
+     *
+     * OpenSea attributes:
+     * 5. trait keys matching /album/i ('Album': 'Boi Womyn Man Gyrl' — the
+     *    wizard shape where the flat field is absent)
+     *
+     * Nested object fields:
+     * 6. deep search scoped to the `album` object when it is an object
+     *    (album.title / album.name)
+     * 7. deep search scoped to the `project` object when it looks like a
+     *    record (carries artwork or a type) — the wizard LP shape puts the
+     *    album title on project.title. The artwork/type guard keeps
+     *    single-edition projects (whose project.title is the track name)
+     *    out of the chain.
+     */
+    static extractAlbum(data: Record<string, unknown>): string | null {
+        const priorities = ['album', 'albumTitle', 'album_name'];
+
+        for (const key of priorities) {
+            if (data[key] && typeof data[key] === 'string') {
+                return data[key];
+            }
+        }
+
+        for (const key of Object.keys(data)) {
+            if (key.toLowerCase() === 'album' && typeof data[key] === 'string') {
+                return data[key];
+            }
+        }
+
+        const attributes = MetadataExtractor.convertAttributes(data.attributes);
+        if (attributes) {
+            for (const [key, value] of Object.entries(attributes)) {
+                if (/album/i.test(key) && typeof value === 'string' && value.trim()) return value;
+            }
+        }
+
+        const album = data.album;
+        if (album && typeof album === 'object' && !Array.isArray(album)) {
+            const found = MetadataExtractor.deepFindString(album as Record<string, unknown>, /title|name/i);
+            if (found) return found;
+        }
+
+        const project = data.project;
+        if (project && typeof project === 'object' && !Array.isArray(project)) {
+            const rec = project as Record<string, unknown>;
+            // A record-shaped project: wizard LP/EP metadata carries the
+            // cover (artwork) or the release type. Bare title-only projects
+            // are excluded — their title is the track's own.
+            if (rec.artwork || rec.type) {
+                const found = MetadataExtractor.deepFindString(rec, /^title$|^name$/i);
+                if (found) return found;
+            }
+        }
+
+        return null;
+    }
+
+    /**
      * Breadth-first search for the shallowest string value whose key matches
      * the given pattern. First match in breadth order wins: shallowest level,
      * then key order. Objects are descended (arrays skipped), depth-capped so

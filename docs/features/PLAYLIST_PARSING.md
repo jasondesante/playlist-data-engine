@@ -290,6 +290,7 @@ MetadataExtractor.extractTitle(metadata);         // Track title
 MetadataExtractor.extractArtist(metadata);        // Artist
 MetadataExtractor.extractGenre(metadata);         // Genre
 MetadataExtractor.extractDescription(metadata);   // Track description (flat, attributes, or nested)
+MetadataExtractor.extractAlbum(metadata);            // Album name
 MetadataExtractor.extractAlbumDescription(metadata); // Album description
 MetadataExtractor.extractArtistDescription(metadata); // Artist description
 MetadataExtractor.extractArtistSocials(metadata);    // Artist social links (platform → URL)
@@ -448,6 +449,7 @@ Extracts metadata fields from track data. Called automatically during parsing, b
 | `extractArtist()` | Artist name |
 | `extractGenre()` | Genre — string, array, or OpenSea attributes |
 | `extractDescription()` | Track description — flat variants, OpenSea attributes, then a deep search of nested objects |
+| `extractAlbum()` | Album name — `album` / `albumTitle` / `album_name` flat fields, an exact-case-insensitive `Album` flat key, `/album/i` OpenSea traits, then scoped to the `album` object and to a record-shaped `project` object (carries artwork or a type) |
 | `extractAlbumDescription()` | Album description — flat variants, then scoped to the `album` object when it is an object |
 | `extractArtistDescription()` | Artist description — flat variants, `artist_bio` attributes, then scoped to the `artist` object when it is an object |
 | `extractArtistSocials()` | Artist social links — `artist_socials` maps, artist-prefixed link fields (`artist_external_url`, `artist_link`), vocabulary attributes, then an artist-object collect; twitter folds into x, website/external aliases share one slot |

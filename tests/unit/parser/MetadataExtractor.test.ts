@@ -80,6 +80,44 @@ describe('MetadataExtractor.extractAlbumDescription', () => {
     });
 });
 
+describe('MetadataExtractor.extractAlbum', () => {
+    it('reads flat album variants, including exact-case-insensitive keys', () => {
+        expect(MetadataExtractor.extractAlbum({ album: 'Boi Womyn Man Gyrl' })).toBe('Boi Womyn Man Gyrl');
+        expect(MetadataExtractor.extractAlbum({ albumTitle: 'LP' })).toBe('LP');
+        expect(MetadataExtractor.extractAlbum({ album_name: 'LP' })).toBe('LP');
+        expect(MetadataExtractor.extractAlbum({ Album: 'LP' })).toBe('LP');
+    });
+
+    it('reads an /album/i OpenSea trait (the wizard shape without the flat field)', () => {
+        expect(MetadataExtractor.extractAlbum({
+            attributes: [{ trait_type: 'Album', value: 'Boi Womyn Man Gyrl' }],
+        })).toBe('Boi Womyn Man Gyrl');
+    });
+
+    it('reads album.title inside an album object', () => {
+        expect(MetadataExtractor.extractAlbum({ album: { title: 'LP', year: 2016 } })).toBe('LP');
+    });
+
+    it('reads project.title on a record-shaped project (the wizard LP shape)', () => {
+        expect(MetadataExtractor.extractAlbum({
+            project: {
+                title: 'Boi Womyn Man Gyrl',
+                artwork: { uri: 'https://arweave.net/x' },
+                type: 'LP',
+                artist: 'Cosmo Doris',
+            },
+        })).toBe('Boi Womyn Man Gyrl');
+    });
+
+    it('excludes title-only projects — their title is the track name', () => {
+        expect(MetadataExtractor.extractAlbum({ project: { title: 'Sanctified' } })).toBeNull();
+    });
+
+    it('never mistakes album imagery or other fields for the album name', () => {
+        expect(MetadataExtractor.extractAlbum({ image_album: 'https://i', description: 'words' })).toBeNull();
+    });
+});
+
 describe('MetadataExtractor.extractArtistDescription', () => {
     it('reads flat artist_description and bio variants', () => {
         expect(MetadataExtractor.extractArtistDescription({ artist_description: 'bio text' })).toBe('bio text');
