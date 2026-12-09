@@ -11,11 +11,13 @@ export default defineConfig({
         index: 'src/index.ts',
         gateway: 'src/gateway.ts',
         analysis: 'src/analysis.ts',
+        directory: 'src/directory.ts',
       },
       name: 'PlaylistDataEngine',
       fileName: (format: 'es' | 'cjs', entryName: string) => {
         if (entryName === 'gateway') return `gateway.${format === 'es' ? 'mjs' : 'js'}`;
         if (entryName === 'analysis') return `analysis.${format === 'es' ? 'mjs' : 'js'}`;
+        if (entryName === 'directory') return `directory.${format === 'es' ? 'mjs' : 'js'}`;
         return `playlist-data-engine.${format === 'es' ? 'mjs' : 'js'}`;
       }
     },

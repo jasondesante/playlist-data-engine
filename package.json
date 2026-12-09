@@ -30,6 +30,11 @@
       "types": "./dist/analysis.d.ts",
       "import": "./dist/analysis.mjs",
       "require": "./dist/analysis.js"
+    },
+    "./directory": {
+      "types": "./dist/directory.d.ts",
+      "import": "./dist/directory.mjs",
+      "require": "./dist/directory.js"
     }
   },
   "files": [
@@ -73,7 +78,7 @@
     "test:ui": "vitest --ui",
     "test:coverage": "vitest --coverage",
     "prepublishOnly": "npm run build",
-    "type-check": "tsc --noEmit",
+    "type-check": "tsc --noEmit -p tsconfig.declarations.json",
     "deps:check": "node scripts/depAge.cjs check",
     "deps:audit": "node scripts/depAge.cjs check --all",
     "deps:add": "node scripts/depAge.cjs add"
