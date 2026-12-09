@@ -159,8 +159,8 @@ function addXPWithTracking(character: CharacterSheet, amount: number, source: st
 ```
 
 **Type Reference:**
-- `CharacterUpdateResult` - Return type from `updateCharacterFromSession()` and `addXP()` - [*src/core/progression/CharacterUpdater.ts*](../../src/core/progression/CharacterUpdater.ts)
-- `LevelUpDetail` - Contains `fromLevel`, `toLevel`, `hpIncrease`, `statIncreases`, etc. - [*src/core/types/Progression.ts*](../../src/core/types/Progression.ts)
+- `CharacterUpdateResult` - Return type from `updateCharacterFromSession()` and `addXP()` - [*src/core/progression/CharacterUpdater.ts*](../../../src/core/progression/CharacterUpdater.ts)
+- `LevelUpDetail` - Contains `fromLevel`, `toLevel`, `hpIncrease`, `statIncreases`, etc. - [*src/core/types/Progression.ts*](../../../src/core/types/Progression.ts)
 
 **All XP Sources Return the Same Detailed Breakdown:**
 
@@ -598,11 +598,11 @@ mergeProgressionConfig({
 See [Progression Configuration](#progression-configuration) for more details on activity bonuses.
 
 **Type Reference:**
-- `RhythmXPConfig` - Configuration interface - [*src/core/types/RhythmXP.ts*](../../src/core/types/RhythmXP.ts)
-- `RhythmXPResult` - Result from `calculateButtonPressXP()` - [*src/core/types/RhythmXP.ts*](../../src/core/types/RhythmXP.ts)
-- `RhythmSessionTotals` - Session statistics - [*src/core/types/RhythmXP.ts*](../../src/core/types/RhythmXP.ts)
-- `GrooveStats` - Groove end bonus stats - [*src/core/types/RhythmXP.ts*](../../src/core/types/RhythmXP.ts)
-- `RhythmXPCalculator` - Main calculator class - [*src/core/progression/RhythmXPCalculator.ts*](../../src/core/progression/RhythmXPCalculator.ts)
+- `RhythmXPConfig` - Configuration interface - [*src/core/types/RhythmXP.ts*](../../../src/core/types/RhythmXP.ts)
+- `RhythmXPResult` - Result from `calculateButtonPressXP()` - [*src/core/types/RhythmXP.ts*](../../../src/core/types/RhythmXP.ts)
+- `RhythmSessionTotals` - Session statistics - [*src/core/types/RhythmXP.ts*](../../../src/core/types/RhythmXP.ts)
+- `GrooveStats` - Groove end bonus stats - [*src/core/types/RhythmXP.ts*](../../../src/core/types/RhythmXP.ts)
+- `RhythmXPCalculator` - Main calculator class - [*src/core/progression/RhythmXPCalculator.ts*](../../../src/core/progression/RhythmXPCalculator.ts)
 
 
 ## Track Mastery Prestige System
@@ -1109,7 +1109,7 @@ const character = CharacterGenerator.generate(
 // Proficiency: Level 1-2: 2, Level 3-4: 3, Level 5-6: 4, etc.
 ```
 
-**Type Reference:** `UncappedProgressionConfig` interface - [*src/core/progression/LevelUpProcessor.ts*](../../src/core/progression/LevelUpProcessor.ts)
+**Type Reference:** `UncappedProgressionConfig` interface - [*src/core/progression/LevelUpProcessor.ts*](../../../src/core/progression/LevelUpProcessor.ts)
 
 **Example Formulas:**
 
@@ -1197,7 +1197,7 @@ const customProgression = mergeProgressionConfig({
 });
 
 // For the complete `ProgressionConfig` interface definition, see:
-// [*src/core/config/progressionConfig.ts*](../../src/core/config/progressionConfig.ts)
+// [*src/core/config/progressionConfig.ts*](../../../src/core/config/progressionConfig.ts)
 ```
 
 **Important Notes:**
@@ -1205,7 +1205,7 @@ const customProgression = mergeProgressionConfig({
 - Set configuration **before** generating characters or processing level-ups
 - `mergeProgressionConfig()` merges your settings with defaults - unset properties remain default
 
-**Available Exports:** [*src/core/config/progressionConfig.ts*](../../src/core/config/progressionConfig.ts)
+**Available Exports:** [*src/core/config/progressionConfig.ts*](../../../src/core/config/progressionConfig.ts)
 - `DEFAULT_PROGRESSION_CONFIG` - Default D&D 5e progression values
 - `mergeProgressionConfig(userConfig?)` - Merge progression config with defaults
 - `type ProgressionConfig` - Progression system configuration interface

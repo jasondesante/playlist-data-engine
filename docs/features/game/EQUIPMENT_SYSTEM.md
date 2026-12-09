@@ -137,7 +137,7 @@ The `EnhancedEquipment` interface extends the base equipment with advanced capab
 
 ### EnhancedEquipment Interface
 
-**Location:** [src/core/types/Equipment.ts](../../src/core/types/Equipment.ts)
+**Location:** [src/core/types/Equipment.ts](../../../src/core/types/Equipment.ts)
 
 Primary equipment type with advanced properties support. Extends base equipment with properties, granted features/skills/spells, and spawn weights.
 
@@ -163,7 +163,7 @@ Equipment properties define how items affect gameplay. Each property has a type,
 
 ### EquipmentPropertyType
 
-**Location:** [src/core/types/Equipment.ts](../../src/core/types/Equipment.ts)
+**Location:** [src/core/types/Equipment.ts](../../../src/core/types/Equipment.ts)
 
 Equipment properties define how items affect gameplay. Each property has a type, target, value, optional condition, and optional description.
 
@@ -181,7 +181,7 @@ Equipment properties define how items affect gameplay. Each property has a type,
 
 ### EquipmentCondition
 
-**Location:** [src/core/types/Equipment.ts](../../src/core/types/Equipment.ts)
+**Location:** [src/core/types/Equipment.ts](../../../src/core/types/Equipment.ts)
 
 **For complete reference**, see [DATA_ENGINE_REFERENCE.md - EquipmentCondition](../../DATA_ENGINE_REFERENCE.md#equipmentcondition).
 
@@ -198,7 +198,7 @@ Equipment properties define how items affect gameplay. Each property has a type,
 
 ### EquipmentProperty
 
-**Location:** [src/core/types/Equipment.ts](../../src/core/types/Equipment.ts)
+**Location:** [src/core/types/Equipment.ts](../../../src/core/types/Equipment.ts)
 
 Defines how equipment affects gameplay.
 
@@ -214,7 +214,7 @@ For property examples, see [Examples - Property Examples](#examples).
 
 ### EquipmentMiniFeature
 
-**Location:** [src/core/types/Equipment.ts](../../src/core/types/Equipment.ts)
+**Location:** [src/core/types/Equipment.ts](../../../src/core/types/Equipment.ts)
 
 Equipment-specific features defined inline. Used in `EnhancedEquipment.grantsFeatures`.
 
@@ -306,7 +306,7 @@ Remove from character.equipment_effects[]
 
 ### Character Equipment Effects Structure
 
-**Location:** [CharacterSheet.equipment_effects](../../src/core/types/Character.ts)
+**Location:** [CharacterSheet.equipment_effects](../../../src/core/types/Character.ts)
 
 Equipment effects are tracked separately on the character for proper removal when unequipping.
 
@@ -325,7 +325,7 @@ For examples of equipment effects in use, see [Example 2: Enchanting Equipment](
 
 ## Equipment Modification
 
-**Location:** [src/core/equipment/EquipmentModifier.ts](../../src/core/equipment/EquipmentModifier.ts)
+**Location:** [src/core/equipment/EquipmentModifier.ts](../../../src/core/equipment/EquipmentModifier.ts)
 
 The `EquipmentModifier` class handles runtime equipment modifications including enchanting, cursing, and upgrading.
 
@@ -340,7 +340,7 @@ The `EquipmentModifier` class handles runtime equipment modifications including 
 
 ### EquipmentModification Interface
 
-**Location:** [src/core/types/Equipment.ts](../../src/core/types/Equipment.ts)
+**Location:** [src/core/types/Equipment.ts](../../../src/core/types/Equipment.ts)
 
 Runtime modification for enchanting, cursing, or upgrading equipment.
 
@@ -454,7 +454,7 @@ The `'box'` equipment type represents containers that hold other items. Boxes su
 
 ### Box Interfaces
 
-**Location:** [src/core/types/Equipment.ts](../../src/core/types/Equipment.ts)
+**Location:** [src/core/types/Equipment.ts](../../../src/core/types/Equipment.ts)
 
 #### BoxDropPool
 
@@ -519,7 +519,7 @@ The result returned by `BoxOpener.openBox()`.
 
 ### BoxOpener Class
 
-**Location:** [src/core/equipment/BoxOpener.ts](../../src/core/equipment/BoxOpener.ts)
+**Location:** [src/core/equipment/BoxOpener.ts](../../../src/core/equipment/BoxOpener.ts)
 
 Static utility class for opening box-type equipment.
 
@@ -1037,16 +1037,16 @@ manager.register('equipment', [goblinChest, dragonHoard, treasureCache]);
 
 | Class | Location | Description |
 |-------|----------|-------------|
-| `EquipmentEffectApplier` | [src/core/equipment/EquipmentEffectApplier.ts](../../src/core/equipment/EquipmentEffectApplier.ts) | Apply/remove equipment effects when equipping/unequipping |
-| `EquipmentValidator` | [src/core/equipment/EquipmentValidator.ts](../../src/core/equipment/EquipmentValidator.ts) | Validate equipment data structures |
-| `EquipmentModifier` | [src/core/equipment/EquipmentModifier.ts](../../src/core/equipment/EquipmentModifier.ts) | Enchant, curse, upgrade, and modify equipment |
-| `EquipmentSpawnHelper` | [src/core/equipment/EquipmentSpawnHelper.ts](../../src/core/equipment/EquipmentSpawnHelper.ts) | Batch spawn equipment by rarity, tags, or templates |
-| `EquipmentGenerator` | [src/core/generation/EquipmentGenerator.ts](../../src/core/generation/EquipmentGenerator.ts) | Manage inventory and starting gear |
-| `BoxOpener` | [src/core/equipment/BoxOpener.ts](../../src/core/equipment/BoxOpener.ts) | Open box-type items and generate their contents |
+| `EquipmentEffectApplier` | [src/core/equipment/EquipmentEffectApplier.ts](../../../src/core/equipment/EquipmentEffectApplier.ts) | Apply/remove equipment effects when equipping/unequipping |
+| `EquipmentValidator` | [src/core/equipment/EquipmentValidator.ts](../../../src/core/equipment/EquipmentValidator.ts) | Validate equipment data structures |
+| `EquipmentModifier` | [src/core/equipment/EquipmentModifier.ts](../../../src/core/equipment/EquipmentModifier.ts) | Enchant, curse, upgrade, and modify equipment |
+| `EquipmentSpawnHelper` | [src/core/equipment/EquipmentSpawnHelper.ts](../../../src/core/equipment/EquipmentSpawnHelper.ts) | Batch spawn equipment by rarity, tags, or templates |
+| `EquipmentGenerator` | [src/core/generation/EquipmentGenerator.ts](../../../src/core/generation/EquipmentGenerator.ts) | Manage inventory and starting gear |
+| `BoxOpener` | [src/core/equipment/BoxOpener.ts](../../../src/core/equipment/BoxOpener.ts) | Open box-type items and generate their contents |
 
 ### EquipmentEffectApplier
 
-**Location:** [src/core/equipment/EquipmentEffectApplier.ts](../../src/core/equipment/EquipmentEffectApplier.ts)
+**Location:** [src/core/equipment/EquipmentEffectApplier.ts](../../../src/core/equipment/EquipmentEffectApplier.ts)
 
 **For complete method reference**, see [DATA_ENGINE_REFERENCE.md - EquipmentEffectApplier](../../DATA_ENGINE_REFERENCE.md#equipmenteffectapplier).
 
@@ -1059,7 +1059,7 @@ manager.register('equipment', [goblinChest, dragonHoard, treasureCache]);
 
 ### EquipmentValidator
 
-**Location:** [src/core/equipment/EquipmentValidator.ts](../../src/core/equipment/EquipmentValidator.ts)
+**Location:** [src/core/equipment/EquipmentValidator.ts](../../../src/core/equipment/EquipmentValidator.ts)
 
 **For complete method reference**, see [DATA_ENGINE_REFERENCE.md - EquipmentValidator](../../DATA_ENGINE_REFERENCE.md#equipmentvalidator).
 
@@ -1073,7 +1073,7 @@ manager.register('equipment', [goblinChest, dragonHoard, treasureCache]);
 
 ### EquipmentModifier
 
-**Location:** [src/core/equipment/EquipmentModifier.ts](../../src/core/equipment/EquipmentModifier.ts)
+**Location:** [src/core/equipment/EquipmentModifier.ts](../../../src/core/equipment/EquipmentModifier.ts)
 
 **For complete method reference**, see [DATA_ENGINE_REFERENCE.md - EquipmentModifier](../../DATA_ENGINE_REFERENCE.md#equipmentmodifier).
 
@@ -1094,7 +1094,7 @@ manager.register('equipment', [goblinChest, dragonHoard, treasureCache]);
 
 ### EquipmentSpawnHelper
 
-**Location:** [src/core/equipment/EquipmentSpawnHelper.ts](../../src/core/equipment/EquipmentSpawnHelper.ts)
+**Location:** [src/core/equipment/EquipmentSpawnHelper.ts](../../../src/core/equipment/EquipmentSpawnHelper.ts)
 
 **For complete method reference**, see [DATA_ENGINE_REFERENCE.md - EquipmentSpawnHelper](../../DATA_ENGINE_REFERENCE.md#equipmentspawnhelper).
 
@@ -1109,7 +1109,7 @@ manager.register('equipment', [goblinChest, dragonHoard, treasureCache]);
 
 ### BoxOpener
 
-**Location:** [src/core/equipment/BoxOpener.ts](../../src/core/equipment/BoxOpener.ts)
+**Location:** [src/core/equipment/BoxOpener.ts](../../../src/core/equipment/BoxOpener.ts)
 
 Static class for opening box-type equipment. See [Box Equipment Type](#box-equipment-type) for full documentation.
 
@@ -1120,7 +1120,7 @@ Static class for opening box-type equipment. See [Box Equipment Type](#box-equip
 
 ### FeatureQuery (Equipment-Related)
 
-**Location:** [src/core/features/FeatureQuery.ts](../../src/core/features/FeatureQuery.ts)
+**Location:** [src/core/features/FeatureQuery.ts](../../../src/core/features/FeatureQuery.ts)
 
 **For complete method reference**, see [DATA_ENGINE_REFERENCE.md - FeatureQuery](../../DATA_ENGINE_REFERENCE.md#featurequery).
 

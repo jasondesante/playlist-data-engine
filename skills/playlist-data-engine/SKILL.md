@@ -7,11 +7,27 @@ description: The playlist-data-engine npm package — parse Arweave/IPFS serverl
 
 One engine, one pipeline: a **serverless playlist** (Arweave JSON mixing Ethereum NFTs and Arweave uploads) is parsed into clean tracks; track audio is analyzed; analysis drives **deterministic generation** — characters, enemies, rhythm charts, combat; XP/progression and IRL sensors make the result a living music player. Two halves meet at audio: the data half (parse → extract → resolve → analyze) and the game half (beat map → chart → character/XP/combat).
 
+## Quick start
+
+```ts
+import { PlaylistParser, arweaveGatewayManager } from 'playlist-data-engine';
+
+const url = await arweaveGatewayManager.resolveUrl('https://arweave.net/<playlist-tx-id>');
+const res = await fetch(url);
+const playlist = new PlaylistParser().parse(await res.json());
+
+console.log(playlist.name, `${playlist.tracks.length} tracks`);
+const first = playlist.tracks[0];   // mix pins already applied — audio_url points at the selected mix
+```
+
+Parse works on any raw object (Arweave JSON, IPFS metadata, or a shape you already have). Gateway fetch is yours by design: `resolveUrl()` picks the URL, you fetch.
+
 ## First moves
 
 - Docs ship **inside the package**, version-matched to your install: `node_modules/playlist-data-engine/docs/`. If docs and observed behavior disagree, check your installed version.
 - `docs/DATA_ENGINE_REFERENCE.md` is the master index — every export, one row each, **no examples or algorithms by design** (those live in USAGE and features/*). Start at its **Quick Export Reference** to find the function, then jump to its section. Caveat: its Core table predates the entry-point split — the ML classes listed there now live behind `/analysis`.
 - `docs/USAGE_IN_OTHER_PROJECTS.md` has working code for every major feature (install, full pipeline, troubleshooting).
+- **Docs layout:** `docs/features/` is organized into three folders — `core/` (playlist parsing + gateway delivery), `audio/` (analysis + rhythm charts), `game/` (the RPG-from-audio systems) — with the two hubs above at `docs/` root. Read only the folder you care about; the folders don't depend on each other.
 - CLI: `npx playlist-data-engine docs` (doc index) · `docs <topic>` (full text) · `skill` (this file). From code: `engineHelp()` / `engineHelp('<topic>')` / `engineHelp('skill')` — exported from both the default and `/gateway` entries. Canonical copy of this file: `skills/playlist-data-engine/SKILL.md` in the repo.
 - The `.d.ts` in `dist/` is the complete API surface with JSDoc.
 
@@ -25,7 +41,7 @@ One engine, one pipeline: a **serverless playlist** (Arweave JSON mixing Ethereu
 
 Rules: default to the bare import; import `/analysis` only in code that actually runs ML — ideally isolated in a Web Worker; never re-export `/analysis` symbols through the other entries.
 
-## The map
+## The Map — core (parsing & delivery)
 
 | You want… | Reach for | Read |
 |---|---|---|
@@ -37,12 +53,22 @@ Rules: default to the bare import; import `/analysis` only in code that actually
 | Resolve any Arweave URL | `arweaveGatewayManager.resolveUrl(url)` — cache → the gateway already in the URL → persisted gateway → arweave.net → static gateways in parallel → AR.IO Wayfinder last. Hot path: `resolveUrlSimple()`. After a real fetch fails: `reportGatewayFailure(url, { reason })`. Non-Arweave URLs pass through | features/core/GATEWAY_RESOLUTION.md |
 | Show gateway progress in UI | `Logger.addSink({ contexts: ['ArweaveGateway'], replay: true, handle })` from `playlist-data-engine/gateway` — every resolve step emits a `StatusEvent` (step, gateway, attempt/total, elapsedMs, correlationId), delivered regardless of log level; `Logger.getEventHistory()` for events before attach | features/core/GATEWAY_RESOLUTION.md → Status Events |
 | IPFS URLs | `isIPFS`, `extractIPFSPath`, `resolveIPFSLink` | features/core/GATEWAY_RESOLUTION.md |
+
+## The Map — audio (analysis & rhythm)
+
+| You want… | Reach for | Read |
+|---|---|---|
 | Sonic fingerprint / full timeline | `AudioAnalyzer.extractSonicFingerprint(url)` (samples 5%/40%/70%), `.analyzeTimeline(url, { type: 'interval' \| 'count', … })` | features/audio/AUDIO_ANALYSIS.md |
 | Genre / mood / vibes | `MusicClassifier.analyze(url)` — 400+ subgenres, mood themes, danceability/energy/valence; zero-config defaults load Arweave-hosted models; `preset:` swaps models | features/audio/AUDIO_ANALYSIS.md |
 | Pitch / melody | `PitchDetector` (pure pYIN, TF-free, **default entry**) or `/analysis` `PitchAnalyzer.analyze(url)` (adds contour; `EssentiaPitchDetector` needs `await .create()`) | features/audio/AUDIO_ANALYSIS.md |
 | Colors from artwork | `ColorExtractor.extractPalette(imageUrl)` (default entry, no TF) | DATA_ENGINE_REFERENCE.md → ColorExtractor |
 | Detect beats / play in rhythm | `BeatMapGenerator.generateBeatMap()` → `BeatStream` (real-time sync, `checkButtonPress`); `GrooveAnalyzer` (DMC-style groove meter); interpolation/subdivision helpers; manual chart editing via `reapplyDownbeatConfig` + beat key helpers | features/audio/BEAT_DETECTION.md |
 | Procedural rhythm charts | `RhythmGenerator` (default entry: transients → quantize → phrases → composite streams → difficulty variants) or `/analysis` `LevelGenerator` (adds pitch-driven `ButtonMapper` for DDR/Guitar Hero/Tap) | features/audio/BEAT_DETECTION.md |
+
+## The Map — game (generation & progression)
+
+| You want… | Reach for | Read |
+|---|---|---|
 | Character from a song | `CharacterGenerator.generate(seed, audioProfile, track, { gameMode: 'standard' \| 'uncapped' })` — same song, same character. `audioProfile` = `/analysis` `AudioAnalyzer.extractSonicFingerprint()` — or any plain `AudioProfile` object (TF-free synthesis is valid) | USAGE_IN_OTHER_PROJECTS.md |
 | Enemies / encounters | `EnemyGenerator.generate()` / `generateEncounter(party, opts)` / `generateEncounterByCR(opts)` — **CR = power, rarity = complexity, independent axes**; audio profile steers templates & stats | features/game/ENEMY_GENERATION.md |
 | Combat & balance | `CombatEngine` (turn-based; `hitMode: 'scaled'` default — AC reduces damage — vs `'dnd'`), `CombatSimulator` (Monte Carlo, per-run seeds), `CombatAI`/`AICombatRunner`, `DifficultyCalculator`, `BalanceValidator`, `ParameterSweep` | features/game/COMBAT_SYSTEM.md |
@@ -51,6 +77,11 @@ Rules: default to the bare import; import `/analysis` only in code that actually
 | XP & leveling | `SessionTracker` → `CharacterUpdater.updateCharacterFromSession()` (~1 XP/s × modifiers), `addXP`/`addRhythmXP` for other sources; `StatManager` strategies; `PrestigeSystem` (track mastery); uncapped XP curves | features/game/XP_AND_STATS.md |
 | IRL context | `EnvironmentalSensors` (GPS/motion/weather; solar math needs no API key), `GamingPlatformSensors` (Steam); XP modifier capped at 3.0× | features/game/IRL_SENSORS.md |
 | Custom content | `ExtensionManager.getInstance().register(category, items, { mode, weights })` — races, classes, spells, skills, `classFeatures`, `racialTraits`, equipment; runtime only | features/game/EXTENSIBILITY_GUIDE.md (+ CUSTOM_CONTENT.md, CONTENT_PACKS.md, PREREQUISITES.md) |
+
+## The Map — across everything
+
+| You want… | Reach for | Read |
+|---|---|---|
 | Something broke | ML models load from Arweave at runtime (offline dev fails); audio analysis needs Web Audio | USAGE_IN_OTHER_PROJECTS.md → Troubleshooting |
 | Validate data | Zod schemas: `ServerlessPlaylistSchema`, `PlaylistTrackSchema`, `CharacterSheetSchema`, `AudioProfileSchema`, `MixInfoSchema`, … | DATA_ENGINE_REFERENCE.md → Utilities |
 

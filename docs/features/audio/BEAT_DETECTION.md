@@ -86,19 +86,19 @@ The beat detection system is powered by the Web Audio API and provides:
 
 | Component | Location |
 |-----------|----------|
-| **AudioAnalyzer** (main class) | [src/core/analysis/AudioAnalyzer.ts](../../src/core/analysis/AudioAnalyzer.ts) |
-| **SpectrumScanner** (frequency bands) | [src/core/analysis/SpectrumScanner.ts](../../src/core/analysis/SpectrumScanner.ts) |
-| **BeatMapGenerator** | [src/core/analysis/beat/BeatMapGenerator.ts](../../src/core/analysis/beat/BeatMapGenerator.ts) |
-| **BeatStream** | [src/core/analysis/beat/BeatStream.ts](../../src/core/analysis/beat/BeatStream.ts) |
-| **GrooveAnalyzer** | [src/core/analysis/beat/GrooveAnalyzer.ts](../../src/core/analysis/beat/GrooveAnalyzer.ts) |
-| **OnsetStrengthEnvelope** | [src/core/analysis/beat/OnsetStrengthEnvelope.ts](../../src/core/analysis/beat/OnsetStrengthEnvelope.ts) |
-| **BeatTracker** (Ellis DP) | [src/core/analysis/beat/BeatTracker.ts](../../src/core/analysis/beat/BeatTracker.ts) |
-| **TempoDetector** | [src/core/analysis/beat/TempoDetector.ts](../../src/core/analysis/beat/TempoDetector.ts) |
-| **BeatInterpolator** | [src/core/analysis/beat/BeatInterpolator.ts](../../src/core/analysis/beat/BeatInterpolator.ts) |
-| **RhythmXPCalculator** | [src/core/progression/RhythmXPCalculator.ts](../../src/core/progression/RhythmXPCalculator.ts) |
-| **Beat Types** | [src/core/types/BeatMap.ts](../../src/core/types/BeatMap.ts) |
-| **Rhythm XP Types** | [src/core/types/RhythmXP.ts](../../src/core/types/RhythmXP.ts) |
-| **Audio Types** | [src/core/types/AudioProfile.ts](../../src/core/types/AudioProfile.ts) |
+| **AudioAnalyzer** (main class) | [src/core/analysis/AudioAnalyzer.ts](../../../src/core/analysis/AudioAnalyzer.ts) |
+| **SpectrumScanner** (frequency bands) | [src/core/analysis/SpectrumScanner.ts](../../../src/core/analysis/SpectrumScanner.ts) |
+| **BeatMapGenerator** | [src/core/analysis/beat/BeatMapGenerator.ts](../../../src/core/analysis/beat/BeatMapGenerator.ts) |
+| **BeatStream** | [src/core/analysis/beat/BeatStream.ts](../../../src/core/analysis/beat/BeatStream.ts) |
+| **GrooveAnalyzer** | [src/core/analysis/beat/GrooveAnalyzer.ts](../../../src/core/analysis/beat/GrooveAnalyzer.ts) |
+| **OnsetStrengthEnvelope** | [src/core/analysis/beat/OnsetStrengthEnvelope.ts](../../../src/core/analysis/beat/OnsetStrengthEnvelope.ts) |
+| **BeatTracker** (Ellis DP) | [src/core/analysis/beat/BeatTracker.ts](../../../src/core/analysis/beat/BeatTracker.ts) |
+| **TempoDetector** | [src/core/analysis/beat/TempoDetector.ts](../../../src/core/analysis/beat/TempoDetector.ts) |
+| **BeatInterpolator** | [src/core/analysis/beat/BeatInterpolator.ts](../../../src/core/analysis/beat/BeatInterpolator.ts) |
+| **RhythmXPCalculator** | [src/core/progression/RhythmXPCalculator.ts](../../../src/core/progression/RhythmXPCalculator.ts) |
+| **Beat Types** | [src/core/types/BeatMap.ts](../../../src/core/types/BeatMap.ts) |
+| **Rhythm XP Types** | [src/core/types/RhythmXP.ts](../../../src/core/types/RhythmXP.ts) |
+| **Audio Types** | [src/core/types/AudioProfile.ts](../../../src/core/types/AudioProfile.ts) |
 
 ---
 
@@ -353,7 +353,7 @@ Represents a single detected beat:
 
 **Note**: The `requiredKey` property is used for rhythm game chart creation. When specified, the player must press the matching key for the beat to count as a hit. See [Chart Creation with Required Keys](#chart-creation-with-required-keys) for details.
 
-**Source**: [src/core/types/BeatMap.ts](../../src/core/types/BeatMap.ts)
+**Source**: [src/core/types/BeatMap.ts](../../../src/core/types/BeatMap.ts)
 
 #### BeatMap
 
@@ -372,7 +372,7 @@ Complete beat map for a single audio track:
 - BPM is calculated dynamically during playback from actual beat intervals, not stored as a static value.
 - The `downbeatConfig` field is optional. If undefined, the default configuration was used (beat 0 = downbeat, 4/4 time).
 
-**Source**: [src/core/types/BeatMap.ts](../../src/core/types/BeatMap.ts)
+**Source**: [src/core/types/BeatMap.ts](../../../src/core/types/BeatMap.ts)
 
 #### TimeSignatureConfig
 
@@ -382,7 +382,7 @@ Time signature configuration for beat grid:
 |----------|------|---------|-------------|
 | `beatsPerMeasure` | `number` | `4` | Number of beats per measure (4 = 4/4 time, 3 = 3/4 time) |
 
-**Source**: [src/core/types/BeatMap.ts](../../src/core/types/BeatMap.ts)
+**Source**: [src/core/types/BeatMap.ts](../../../src/core/types/BeatMap.ts)
 
 #### DownbeatSegment
 
@@ -396,7 +396,7 @@ A segment of downbeat configuration (supports time signature changes):
 
 **Note**: Segments are contiguous. If segment 1 has `startBeat: 0` and segment 2 has `startBeat: 32`, segment 1 covers beats 0-31 and segment 2 covers beats 32+. There are no gaps.
 
-**Source**: [src/core/types/BeatMap.ts](../../src/core/types/BeatMap.ts)
+**Source**: [src/core/types/BeatMap.ts](../../../src/core/types/BeatMap.ts)
 
 #### DownbeatConfig
 
@@ -408,7 +408,7 @@ Downbeat configuration for manual placement:
 
 **Default**: `{ segments: [{ startBeat: 0, downbeatBeatIndex: 0, timeSignature: { beatsPerMeasure: 4 } }] }`
 
-**Source**: [src/core/types/BeatMap.ts](../../src/core/types/BeatMap.ts)
+**Source**: [src/core/types/BeatMap.ts](../../../src/core/types/BeatMap.ts)
 
 #### BeatMapMetadata
 
@@ -433,7 +433,7 @@ Algorithm settings used for detection:
 | `tempoWidth` | `number` | Tempo width in octaves |
 | `generatedAt` | `string` | ISO timestamp |
 
-**Source**: [src/core/types/BeatMap.ts](../../src/core/types/BeatMap.ts)
+**Source**: [src/core/types/BeatMap.ts](../../../src/core/types/BeatMap.ts)
 
 #### BeatEvent
 
@@ -447,7 +447,7 @@ Event emitted by BeatStream during playback:
 | `timeUntilBeat` | `number` | Time until beat (negative if passed) |
 | `type` | `BeatEventType` | 'upcoming' \| 'exact' \| 'passed' |
 
-**Source**: [src/core/types/BeatMap.ts](../../src/core/types/BeatMap.ts)
+**Source**: [src/core/types/BeatMap.ts](../../../src/core/types/BeatMap.ts)
 
 #### ButtonPressResult
 
@@ -470,7 +470,7 @@ Result of a button press accuracy check from `checkButtonPress()`:
 - If beat has `requiredKey` but no `pressedKey` provided: `keyMatch` is `false`, accuracy is `'miss'`
 - If `ignoreKeyRequirements: true` in BeatStreamOptions: Key checking is bypassed, timing-only evaluation
 
-**Source**: [src/core/types/BeatMap.ts](../../src/core/types/BeatMap.ts)
+**Source**: [src/core/types/BeatMap.ts](../../../src/core/types/BeatMap.ts)
 
 #### BeatMapGeneratorOptions
 
@@ -496,7 +496,7 @@ Configuration for beat map generation:
 | `tempoCenter` | `number` | 0.5 | Tempo center (seconds, 0.5 = 120 BPM) |
 | `tempoWidth` | `number` | 1.4 | Tempo width in octaves |
 
-**Source**: [src/core/types/BeatMap.ts](../../src/core/types/BeatMap.ts)
+**Source**: [src/core/types/BeatMap.ts](../../../src/core/types/BeatMap.ts)
 
 #### BeatStreamOptions
 
@@ -512,7 +512,7 @@ Configuration for beat streaming:
 | `customThresholds` | `Partial<AccuracyThresholds>` | {} | Custom thresholds (overrides preset) |
 | `ignoreKeyRequirements` | `boolean` | false | When true, beats with requiredKey use timing-only evaluation (easy mode) |
 
-**Source**: [src/core/types/BeatMap.ts](../../src/core/types/BeatMap.ts)
+**Source**: [src/core/types/BeatMap.ts](../../../src/core/types/BeatMap.ts)
 
 ---
 
@@ -522,7 +522,7 @@ Configuration for beat streaming:
 
 Generates beat maps from audio files using the Ellis Dynamic Programming algorithm.
 
-**Source**: [src/core/analysis/beat/BeatMapGenerator.ts](../../src/core/analysis/beat/BeatMapGenerator.ts)
+**Source**: [src/core/analysis/beat/BeatMapGenerator.ts](../../../src/core/analysis/beat/BeatMapGenerator.ts)
 
 ##### Constructor
 
@@ -549,7 +549,7 @@ new BeatMapGenerator(options?: BeatMapGeneratorOptions)
 
 Real-time beat event streaming synchronized with audio playback.
 
-**Source**: [src/core/analysis/beat/BeatStream.ts](../../src/core/analysis/beat/BeatStream.ts)
+**Source**: [src/core/analysis/beat/BeatStream.ts](../../../src/core/analysis/beat/BeatStream.ts)
 
 ##### Constructor
 
@@ -578,7 +578,7 @@ new BeatStream(beatMap: BeatMap, audioContext: AudioContext, options?: BeatStrea
 
 Calculates the perceptual onset strength envelope using Mel-frequency bands.
 
-**Source**: [src/core/analysis/beat/OnsetStrengthEnvelope.ts](../../src/core/analysis/beat/OnsetStrengthEnvelope.ts)
+**Source**: [src/core/analysis/beat/OnsetStrengthEnvelope.ts](../../../src/core/analysis/beat/OnsetStrengthEnvelope.ts)
 
 ##### Constructor
 
@@ -612,7 +612,7 @@ new OnsetStrengthEnvelope(config?: OSEConfig)
 
 Implements the Ellis Dynamic Programming beat tracking algorithm.
 
-**Source**: [src/core/analysis/beat/BeatTracker.ts](../../src/core/analysis/beat/BeatTracker.ts)
+**Source**: [src/core/analysis/beat/BeatTracker.ts](../../../src/core/analysis/beat/BeatTracker.ts)
 
 ##### Constructor
 
@@ -640,7 +640,7 @@ new BeatTracker(config?: BeatTrackerConfig)
 
 Global tempo estimation using autocorrelation with perceptual weighting.
 
-**Source**: [src/core/analysis/beat/TempoDetector.ts](../../src/core/analysis/beat/TempoDetector.ts)
+**Source**: [src/core/analysis/beat/TempoDetector.ts](../../../src/core/analysis/beat/TempoDetector.ts)
 
 ##### Constructor
 
@@ -1326,8 +1326,8 @@ The result is an `InterpolatedBeatMap` with two output streams:
 
 | Component | Location |
 |-----------|----------|
-| **BeatInterpolator** | [src/core/analysis/beat/BeatInterpolator.ts](../../src/core/analysis/beat/BeatInterpolator.ts) |
-| **Interpolation Types** | [src/core/types/BeatMap.ts](../../src/core/types/BeatMap.ts) |
+| **BeatInterpolator** | [src/core/analysis/beat/BeatInterpolator.ts](../../../src/core/analysis/beat/BeatInterpolator.ts) |
+| **Interpolation Types** | [src/core/types/BeatMap.ts](../../../src/core/types/BeatMap.ts) |
 
 ---
 
@@ -1736,10 +1736,10 @@ The subdivision system operates on a `UnifiedBeatMap` (created from an `Interpol
 
 | Component | Location |
 |-----------|----------|
-| **BeatSubdivider** | [src/core/analysis/beat/BeatSubdivider.ts](../../src/core/analysis/beat/BeatSubdivider.ts) |
-| **unifyBeatMap** | [src/core/analysis/beat/utils/unifyBeatMap.ts](../../src/core/analysis/beat/utils/unifyBeatMap.ts) |
-| **subdivideBeatMap** | [src/core/analysis/beat/utils/subdivideBeatMap.ts](../../src/core/analysis/beat/utils/subdivideBeatMap.ts) |
-| **Subdivision Types** | [src/core/types/BeatMap.ts](../../src/core/types/BeatMap.ts) |
+| **BeatSubdivider** | [src/core/analysis/beat/BeatSubdivider.ts](../../../src/core/analysis/beat/BeatSubdivider.ts) |
+| **unifyBeatMap** | [src/core/analysis/beat/utils/unifyBeatMap.ts](../../../src/core/analysis/beat/utils/unifyBeatMap.ts) |
+| **subdivideBeatMap** | [src/core/analysis/beat/utils/subdivideBeatMap.ts](../../../src/core/analysis/beat/utils/subdivideBeatMap.ts) |
+| **Subdivision Types** | [src/core/types/BeatMap.ts](../../../src/core/types/BeatMap.ts) |
 
 ---
 
@@ -2144,7 +2144,7 @@ interface BeatSubdividerOptions {
 
 Transforms quarter-note beat grids into various rhythmic subdivisions.
 
-**Source**: [src/core/analysis/beat/BeatSubdivider.ts](../../src/core/analysis/beat/BeatSubdivider.ts)
+**Source**: [src/core/analysis/beat/BeatSubdivider.ts](../../../src/core/analysis/beat/BeatSubdivider.ts)
 
 ##### Constructor
 
@@ -2291,7 +2291,7 @@ A separate feature from the pre-calculated SubdividedBeatMap, the Real-Time Subd
 
 | Component | Location |
 |-----------|----------|
-| **SubdivisionPlaybackController** | [src/core/playback/SubdivisionPlaybackController.ts](../../src/core/playback/SubdivisionPlaybackController.ts) |
+| **SubdivisionPlaybackController** | [src/core/playback/SubdivisionPlaybackController.ts](../../../src/core/playback/SubdivisionPlaybackController.ts) |
 
 ---
 
@@ -2522,7 +2522,7 @@ type SubdivisionCallback = (event: SubdivisionBeatEvent) => void;
 
 ### SubdivisionPlaybackController Class
 
-**Source**: [src/core/playback/SubdivisionPlaybackController.ts](../../src/core/playback/SubdivisionPlaybackController.ts)
+**Source**: [src/core/playback/SubdivisionPlaybackController.ts](../../../src/core/playback/SubdivisionPlaybackController.ts)
 
 #### Constructor
 
@@ -2600,8 +2600,8 @@ The meter charges when you maintain consistency to **your established pocket**, 
 
 | Component | Location |
 |-----------|----------|
-| **GrooveAnalyzer** | [src/core/analysis/beat/GrooveAnalyzer.ts](../../src/core/analysis/beat/GrooveAnalyzer.ts) |
-| **Groove Types** | [src/core/types/BeatMap.ts](../../src/core/types/BeatMap.ts) |
+| **GrooveAnalyzer** | [src/core/analysis/beat/GrooveAnalyzer.ts](../../../src/core/analysis/beat/GrooveAnalyzer.ts) |
+| **Groove Types** | [src/core/types/BeatMap.ts](../../../src/core/types/BeatMap.ts) |
 
 ---
 
@@ -3049,16 +3049,16 @@ The system produces a `GeneratedRhythm` containing:
 
 | Component | Location |
 |-----------|----------|
-| **RhythmGenerator** (orchestrator) | [src/core/generation/RhythmGenerator.ts](../../src/core/generation/RhythmGenerator.ts) |
-| **MultiBandAnalyzer** | [src/core/analysis/MultiBandAnalyzer.ts](../../src/core/analysis/MultiBandAnalyzer.ts) |
-| **TransientDetector** | [src/core/analysis/beat/TransientDetector.ts](../../src/core/analysis/beat/TransientDetector.ts) |
-| **RhythmQuantizer** | [src/core/analysis/beat/RhythmQuantizer.ts](../../src/core/analysis/beat/RhythmQuantizer.ts) |
-| **PhraseAnalyzer** | [src/core/analysis/beat/PhraseAnalyzer.ts](../../src/core/analysis/beat/PhraseAnalyzer.ts) |
-| **DensityAnalyzer** | [src/core/analysis/beat/DensityAnalyzer.ts](../../src/core/analysis/beat/DensityAnalyzer.ts) |
-| **StreamScorer** | [src/core/analysis/beat/StreamScorer.ts](../../src/core/analysis/beat/StreamScorer.ts) |
-| **CompositeStreamGenerator** | [src/core/analysis/beat/CompositeStreamGenerator.ts](../../src/core/analysis/beat/CompositeStreamGenerator.ts) |
-| **RhythmicBalancer** | [src/core/analysis/beat/RhythmicBalancer.ts](../../src/core/analysis/beat/RhythmicBalancer.ts) | Balance config varies by controller mode via `getControllerModeBalanceDefaults()` (DDR: proximity 1, Guitar Hero: 2, Tap: 1.5) |
-| **DifficultyVariantGenerator** | [src/core/analysis/beat/DifficultyVariantGenerator.ts](../../src/core/analysis/beat/DifficultyVariantGenerator.ts) |
+| **RhythmGenerator** (orchestrator) | [src/core/generation/RhythmGenerator.ts](../../../src/core/generation/RhythmGenerator.ts) |
+| **MultiBandAnalyzer** | [src/core/analysis/MultiBandAnalyzer.ts](../../../src/core/analysis/MultiBandAnalyzer.ts) |
+| **TransientDetector** | [src/core/analysis/beat/TransientDetector.ts](../../../src/core/analysis/beat/TransientDetector.ts) |
+| **RhythmQuantizer** | [src/core/analysis/beat/RhythmQuantizer.ts](../../../src/core/analysis/beat/RhythmQuantizer.ts) |
+| **PhraseAnalyzer** | [src/core/analysis/beat/PhraseAnalyzer.ts](../../../src/core/analysis/beat/PhraseAnalyzer.ts) |
+| **DensityAnalyzer** | [src/core/analysis/beat/DensityAnalyzer.ts](../../../src/core/analysis/beat/DensityAnalyzer.ts) |
+| **StreamScorer** | [src/core/analysis/beat/StreamScorer.ts](../../../src/core/analysis/beat/StreamScorer.ts) |
+| **CompositeStreamGenerator** | [src/core/analysis/beat/CompositeStreamGenerator.ts](../../../src/core/analysis/beat/CompositeStreamGenerator.ts) |
+| **RhythmicBalancer** | [src/core/analysis/beat/RhythmicBalancer.ts](../../../src/core/analysis/beat/RhythmicBalancer.ts) | Balance config varies by controller mode via `getControllerModeBalanceDefaults()` (DDR: proximity 1, Guitar Hero: 2, Tap: 1.5) |
+| **DifficultyVariantGenerator** | [src/core/analysis/beat/DifficultyVariantGenerator.ts](../../../src/core/analysis/beat/DifficultyVariantGenerator.ts) |
 
 ---
 
@@ -4359,10 +4359,10 @@ The pitch detection system extracts melodic information from audio to create but
 
 | Component | Location |
 |-----------|----------|
-| **PitchDetector** (pYIN algorithm) | [src/core/analysis/PitchDetector.ts](../../src/core/analysis/PitchDetector.ts) |
-| **EssentiaPitchDetector** (Essentia.js WASM) | [src/core/analysis/EssentiaPitchDetector.ts](../../src/core/analysis/EssentiaPitchDetector.ts) |
-| **PitchBeatLinker** | [src/core/generation/PitchBeatLinker.ts](../../src/core/generation/PitchBeatLinker.ts) |
-| **MelodyContourAnalyzer** | [src/core/analysis/MelodyContourAnalyzer.ts](../../src/core/analysis/MelodyContourAnalyzer.ts) |
+| **PitchDetector** (pYIN algorithm) | [src/core/analysis/PitchDetector.ts](../../../src/core/analysis/PitchDetector.ts) |
+| **EssentiaPitchDetector** (Essentia.js WASM) | [src/core/analysis/EssentiaPitchDetector.ts](../../../src/core/analysis/EssentiaPitchDetector.ts) |
+| **PitchBeatLinker** | [src/core/generation/PitchBeatLinker.ts](../../../src/core/generation/PitchBeatLinker.ts) |
+| **MelodyContourAnalyzer** | [src/core/analysis/MelodyContourAnalyzer.ts](../../../src/core/analysis/MelodyContourAnalyzer.ts) |
 
 ### pYIN Algorithm Explanation
 
@@ -4564,7 +4564,7 @@ console.log('Hard pitches:', variantPitches.hard.length);
 
 ## Melody Contour Analysis
 
-*This section documents how pitch direction and intervals are calculated for button mapping. See the [PitchBeatLinker](../../src/core/generation/PitchBeatLinker.ts) source for implementation details.*
+*This section documents how pitch direction and intervals are calculated for button mapping. See the [PitchBeatLinker](../../../src/core/generation/PitchBeatLinker.ts) source for implementation details.*
 
 ### Pitch-to-Pitch Comparison
 
@@ -4618,7 +4618,7 @@ interface MelodySegment {
 
 ## Button Mapping Strategies
 
-*This section documents how detected pitches are converted to button assignments. See the [ButtonMapper](../../src/core/generation/ButtonMapper.ts) source for implementation details.*
+*This section documents how detected pitches are converted to button assignments. See the [ButtonMapper](../../../src/core/generation/ButtonMapper.ts) source for implementation details.*
 
 ### Controller Mode Overview
 
@@ -5235,9 +5235,9 @@ The complete type definitions are available in the engine:
 
 | Type | Location |
 |------|----------|
-| `FullBeatMapExportData` | [src/core/types/LevelExport.ts](../../src/core/types/LevelExport.ts) |
-| `ProceduralGenerationMetadata` | [src/core/types/LevelExport.ts](../../src/core/types/LevelExport.ts) |
-| `LevelSerializer` | [src/core/analysis/LevelSerializer.ts](../../src/core/analysis/LevelSerializer.ts) |
+| `FullBeatMapExportData` | [src/core/types/LevelExport.ts](../../../src/core/types/LevelExport.ts) |
+| `ProceduralGenerationMetadata` | [src/core/types/LevelExport.ts](../../../src/core/types/LevelExport.ts) |
+| `LevelSerializer` | [src/core/analysis/LevelSerializer.ts](../../../src/core/analysis/LevelSerializer.ts) |
 
 ---
 

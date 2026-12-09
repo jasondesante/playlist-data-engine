@@ -484,13 +484,13 @@ The system includes 40+ templates across 8 categories. Full template definitions
 
 | Category | Source File | Templates |
 |----------|-------------|-----------|
-| **Humanoid, Beast** | [DefaultEnemies.ts](../../src/constants/DefaultEnemies.ts) | Orc, Bandit, Hunter, Goblin Archer, Shaman, Cultist, Bear, Boar, Giant Spider, Stirge |
-| **Undead** | [EnemyTemplates/Undead.ts](../../src/constants/EnemyTemplates/Undead.ts) | Skeleton, Ghost, Zombie, Wight |
-| **Fiend** | [EnemyTemplates/Fiend.ts](../../src/constants/EnemyTemplates/Fiend.ts) | Imp, Lemure, Demon, Quasit |
-| **Elemental** | [EnemyTemplates/Elemental.ts](../../src/constants/EnemyTemplates/Elemental.ts) | Fire, Earth, Air, Water Elementals |
-| **Construct** | [EnemyTemplates/Construct.ts](../../src/constants/EnemyTemplates/Construct.ts) | Animated Armor, Golem, Flying Sword, Shield Guardian |
-| **Dragon** | [EnemyTemplates/Dragon.ts](../../src/constants/EnemyTemplates/Dragon.ts) | Young Red Dragon, Young Blue Dragon, Wyrmling, Drake |
-| **Monstrosity** | [EnemyTemplates/Monstrosity.ts](../../src/constants/EnemyTemplates/Monstrosity.ts) | Owlbear, Mimic, Griffin, Basilisk |
+| **Humanoid, Beast** | [DefaultEnemies.ts](../../../src/constants/DefaultEnemies.ts) | Orc, Bandit, Hunter, Goblin Archer, Shaman, Cultist, Bear, Boar, Giant Spider, Stirge |
+| **Undead** | [EnemyTemplates/Undead.ts](../../../src/constants/EnemyTemplates/Undead.ts) | Skeleton, Ghost, Zombie, Wight |
+| **Fiend** | [EnemyTemplates/Fiend.ts](../../../src/constants/EnemyTemplates/Fiend.ts) | Imp, Lemure, Demon, Quasit |
+| **Elemental** | [EnemyTemplates/Elemental.ts](../../../src/constants/EnemyTemplates/Elemental.ts) | Fire, Earth, Air, Water Elementals |
+| **Construct** | [EnemyTemplates/Construct.ts](../../../src/constants/EnemyTemplates/Construct.ts) | Animated Armor, Golem, Flying Sword, Shield Guardian |
+| **Dragon** | [EnemyTemplates/Dragon.ts](../../../src/constants/EnemyTemplates/Dragon.ts) | Young Red Dragon, Young Blue Dragon, Wyrmling, Drake |
+| **Monstrosity** | [EnemyTemplates/Monstrosity.ts](../../../src/constants/EnemyTemplates/Monstrosity.ts) | Owlbear, Mimic, Griffin, Basilisk |
 
 Each template includes: `id`, `name`, `category`, `archetype`, `signatureAbility`, `baseStats`, `baseHP`, `baseAC`, `baseSpeed`, `audioPreference`, and `resistances`.
 

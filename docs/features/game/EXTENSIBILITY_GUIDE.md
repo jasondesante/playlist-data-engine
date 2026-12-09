@@ -30,7 +30,7 @@ The extensibility system allows you to:
 - **Validate content** automatically with clear error messages
 - **Create content packs** that can be loaded at runtime
 
-**Location:** [src/core/extensions/ExtensionManager.ts](../../src/core/extensions/ExtensionManager.ts)
+**Location:** [src/core/extensions/ExtensionManager.ts](../../../src/core/extensions/ExtensionManager.ts)
 
 ### Supported Categories
 
@@ -76,7 +76,7 @@ import { ExtensionManager } from 'playlist-data-engine';
 const manager = ExtensionManager.getInstance();
 ```
 
-**Location:** [src/core/extensions/ExtensionManager.ts](../../src/core/extensions/ExtensionManager.ts)
+**Location:** [src/core/extensions/ExtensionManager.ts](../../../src/core/extensions/ExtensionManager.ts)
 
 ### Core Methods
 
@@ -1049,7 +1049,7 @@ manager.validate('equipment', items);  // { valid: boolean, errors: string[] }
 
 ### Type Definitions
 
-**Location:** [src/core/extensions/ExtensionManager.ts](../../src/core/extensions/ExtensionManager.ts)
+**Location:** [src/core/extensions/ExtensionManager.ts](../../../src/core/extensions/ExtensionManager.ts)
 
 **Import types from the package:**
 
@@ -1067,14 +1067,14 @@ import type {
 
 | Type | Source | Description |
 |------|--------|-------------|
-| `ExtensionOptions` | [src/core/extensions/ExtensionManager.ts](../../src/core/extensions/ExtensionManager.ts) | Registration options: mode, weights, validate |
-| `ClassFeature` | [src/core/features/FeatureTypes.ts](../../src/core/features/FeatureTypes.ts) | Class features with prerequisites and effects |
-| `RacialTrait` | [src/core/features/FeatureTypes.ts](../../src/core/features/FeatureTypes.ts) | Racial traits with prerequisites and effects |
-| `CustomSkill` | [src/core/skills/SkillTypes.ts](../../src/core/skills/SkillTypes.ts) | Skills with prerequisites, categories, armor penalty |
-| `SkillListDefinition` | [src/core/skills/SkillTypes.ts](../../src/core/skills/SkillTypes.ts) | Skill lists for class character generation |
-| `SpellSchool` | [src/core/spells/SpellTypes.ts](../../src/core/spells/SpellTypes.ts) | D&D 5e schools of magic: Abjuration, Conjuration, Divination, Enchantment, Evocation, Illusion, Necromancy, Transmutation |
-| `ExtensionCategory` | [src/core/extensions/ExtensionManager.ts](../../src/core/extensions/ExtensionManager.ts) | All extensible category names |
-| `ImageOverride` | [src/core/extensions/ExtensionManager.ts](../../src/core/extensions/ExtensionManager.ts) | Image patch: identifier, icon, image, appliedAt |
+| `ExtensionOptions` | [src/core/extensions/ExtensionManager.ts](../../../src/core/extensions/ExtensionManager.ts) | Registration options: mode, weights, validate |
+| `ClassFeature` | [src/core/features/FeatureTypes.ts](../../../src/core/features/FeatureTypes.ts) | Class features with prerequisites and effects |
+| `RacialTrait` | [src/core/features/FeatureTypes.ts](../../../src/core/features/FeatureTypes.ts) | Racial traits with prerequisites and effects |
+| `CustomSkill` | [src/core/skills/SkillTypes.ts](../../../src/core/skills/SkillTypes.ts) | Skills with prerequisites, categories, armor penalty |
+| `SkillListDefinition` | [src/core/skills/SkillTypes.ts](../../../src/core/skills/SkillTypes.ts) | Skill lists for class character generation |
+| `SpellSchool` | [src/core/spells/SpellTypes.ts](../../../src/core/spells/SpellTypes.ts) | D&D 5e schools of magic: Abjuration, Conjuration, Divination, Enchantment, Evocation, Illusion, Necromancy, Transmutation |
+| `ExtensionCategory` | [src/core/extensions/ExtensionManager.ts](../../../src/core/extensions/ExtensionManager.ts) | All extensible category names |
+| `ImageOverride` | [src/core/extensions/ExtensionManager.ts](../../../src/core/extensions/ExtensionManager.ts) | Image patch: identifier, icon, image, appliedAt |
 
 ### Character Generator Extensions
 
@@ -1103,4 +1103,4 @@ For more information, see:
 - [EQUIPMENT_SYSTEM.md](EQUIPMENT_SYSTEM.md) - Equipment properties and enchanting
 - [XP_AND_STATS.md](XP_AND_STATS.md) - Progression and stat strategies
 - [PREREQUISITES.md](PREREQUISITES.md) - Feature and skill requirements
-- [tests/integration/customGeneration.integration.test.ts](../../tests/integration/customGeneration.integration.test.ts) - Integration test examples
+- [tests/integration/customGeneration.integration.test.ts](../../../tests/integration/customGeneration.integration.test.ts) - Integration test examples

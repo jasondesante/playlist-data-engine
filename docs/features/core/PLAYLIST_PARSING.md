@@ -334,11 +334,11 @@ if (selected) {
 
 | Component | Location |
 |-----------|----------|
-| PlaylistParser | [src/core/parser/PlaylistParser.ts](../../src/core/parser/PlaylistParser.ts) |
-| MetadataExtractor | [src/core/parser/MetadataExtractor.ts](../../src/core/parser/MetadataExtractor.ts) |
-| Track Extras | [src/core/parser/TrackExtras.ts](../../src/core/parser/TrackExtras.ts) |
-| Playlist Utilities | [src/utils/playlistUtils.ts](../../src/utils/playlistUtils.ts) |
-| Type Definitions | [src/core/types/Playlist.ts](../../src/core/types/Playlist.ts) |
+| PlaylistParser | [src/core/parser/PlaylistParser.ts](../../../src/core/parser/PlaylistParser.ts) |
+| MetadataExtractor | [src/core/parser/MetadataExtractor.ts](../../../src/core/parser/MetadataExtractor.ts) |
+| Track Extras | [src/core/parser/TrackExtras.ts](../../../src/core/parser/TrackExtras.ts) |
+| Playlist Utilities | [src/utils/playlistUtils.ts](../../../src/utils/playlistUtils.ts) |
+| Type Definitions | [src/core/types/Playlist.ts](../../../src/core/types/Playlist.ts) |
 
 ### ServerlessPlaylist
 

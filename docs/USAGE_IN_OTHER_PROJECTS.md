@@ -539,7 +539,7 @@ The reference includes:
 
 When developing with `file://` or `npm link`: changes in `src/` are available immediately after rebuild.
 
-**For complete environment configuration, see [`.env.example`](.env.example)** in the project root.
+**For complete environment configuration, see [`.env.example`](../.env.example)** in the project root.
 
 ---
 
@@ -552,7 +552,7 @@ When developing with `file://` or `npm link`: changes in `src/` are available im
 | `STEAM_USER_ID` | Your 64-bit Steam ID |
 | `XP_MAX_MODIFIER` | Maximum XP multiplier (default: 3.0) |
 
-All variables are optional. For complete configuration with examples and programmatic options, see **[`.env.example`](.env.example)**.
+All variables are optional. For complete configuration with examples and programmatic options, see **[`.env.example`](../.env.example)**.
 
 ---
 

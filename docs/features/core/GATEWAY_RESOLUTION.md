@@ -104,7 +104,7 @@ Both packages must load successfully for the full composite routing strategy. Th
 
 ### Composite Routing Strategy
 
-When both packages load, the Wayfinder client is initialized with a two-layer routing strategy in [arweaveGatewayManager.ts:338-383](../../src/utils/arweaveGatewayManager.ts#L338-L383):
+When both packages load, the Wayfinder client is initialized with a two-layer routing strategy in [arweaveGatewayManager.ts:338-383](../../../src/utils/arweaveGatewayManager.ts#L338-L383):
 
 ```typescript
 const rpc = solanaKit.createSolanaRpc(this.solanaRpcUrl);
@@ -174,7 +174,7 @@ The `wayfinderStrategy` config option picks the routing approach. Presets map to
 | `'ping-only'` | Ping primary pool, pick fastest, no random fallback | You want strict "fastest available" behavior. If all pings fail, Wayfinder returns nothing and static fallbacks take over. |
 | `'round-robin'` | Cycle through primary pool in order | Predictable distribution. No health awareness — a dead gateway in the rotation will be picked. |
 
-Strategy classes Wayfinder also exposes but aren't covered by presets (would require forking): `StaticRoutingStrategy` (always one hardcoded gateway), `PreferredWithFallbackRoutingStrategy` (try a pinned gateway first), and raw `CompositeRoutingStrategy` with custom chain order. Add a new preset value to [arweaveGatewayManager.ts](../../src/utils/arweaveGatewayManager.ts) if you need one of these.
+Strategy classes Wayfinder also exposes but aren't covered by presets (would require forking): `StaticRoutingStrategy` (always one hardcoded gateway), `PreferredWithFallbackRoutingStrategy` (try a pinned gateway first), and raw `CompositeRoutingStrategy` with custom chain order. Add a new preset value to [arweaveGatewayManager.ts](../../../src/utils/arweaveGatewayManager.ts) if you need one of these.
 
 ### Configuration Options
 
@@ -229,7 +229,7 @@ new ArweaveGatewayManager({
 
 ### How Wayfinder Is Used
 
-Wayfinder is **not the primary resolution path**. It sits after static fallbacks as a last resort in [arweaveGatewayManager.ts:599-610](../../src/utils/arweaveGatewayManager.ts#L599-L610):
+Wayfinder is **not the primary resolution path**. It sits after static fallbacks as a last resort in [arweaveGatewayManager.ts:599-610](../../../src/utils/arweaveGatewayManager.ts#L599-L610):
 
 ```typescript
 // Step 4: Try Wayfinder as last resort (wider pool, but slower)
@@ -711,7 +711,7 @@ These are tried in priority order after the persisted gateway. The persisted gat
 
 ## Externalized Dependencies
 
-The gateway manager requires `@ar.io/wayfinder-core` and `@ar.io/sdk` for Wayfinder functionality. Both are listed as regular dependencies in `package.json` (`@ar.io/wayfinder-core` 2.0.1, `@ar.io/sdk` 4.0.3) and externalized in the [vite.config.ts](../../vite.config.ts) rollup config:
+The gateway manager requires `@ar.io/wayfinder-core` and `@ar.io/sdk` for Wayfinder functionality. Both are listed as regular dependencies in `package.json` (`@ar.io/wayfinder-core` 2.0.1, `@ar.io/sdk` 4.0.3) and externalized in the [vite.config.ts](../../../vite.config.ts) rollup config:
 
 ```typescript
 // vite.config.ts:19-20
@@ -746,18 +746,18 @@ The engine degrades gracefully if these packages are not available — static ga
 
 | File | Purpose |
 |------|---------|
-| [src/utils/arweaveGatewayManager.ts](../../src/utils/arweaveGatewayManager.ts) | Gateway manager class with Wayfinder integration |
-| [src/utils/arweaveUtils.ts](../../src/utils/arweaveUtils.ts) | `GatewayConfig` interface, URL parsing, `DEFAULT_GATEWAYS`, utility functions |
-| [src/utils/ipfsUtils.ts](../../src/utils/ipfsUtils.ts) | IPFS URL detection, extraction, and resolution |
-| [src/index.ts](../../src/index.ts) | Public API exports |
-| [vite.config.ts](../../vite.config.ts) | Externalizes `@ar.io/wayfinder-core` and `@ar.io/sdk` from bundle |
-| [tests/unit/arweaveGatewayManager.test.ts](../../tests/unit/arweaveGatewayManager.test.ts) | Unit tests with mocked Wayfinder |
+| [src/utils/arweaveGatewayManager.ts](../../../src/utils/arweaveGatewayManager.ts) | Gateway manager class with Wayfinder integration |
+| [src/utils/arweaveUtils.ts](../../../src/utils/arweaveUtils.ts) | `GatewayConfig` interface, URL parsing, `DEFAULT_GATEWAYS`, utility functions |
+| [src/utils/ipfsUtils.ts](../../../src/utils/ipfsUtils.ts) | IPFS URL detection, extraction, and resolution |
+| [src/index.ts](../../../src/index.ts) | Public API exports |
+| [vite.config.ts](../../../vite.config.ts) | Externalizes `@ar.io/wayfinder-core` and `@ar.io/sdk` from bundle |
+| [tests/unit/arweaveGatewayManager.test.ts](../../../tests/unit/arweaveGatewayManager.test.ts) | Unit tests with mocked Wayfinder |
 
 ---
 
 ## URL Utilities
 
-The companion [arweaveUtils.ts](../../src/utils/arweaveUtils.ts) provides lower-level URL handling:
+The companion [arweaveUtils.ts](../../../src/utils/arweaveUtils.ts) provides lower-level URL handling:
 
 | Export | Description |
 |--------|-------------|
@@ -820,7 +820,7 @@ The `isIPFS` and `extractIPFSPath` functions recognize these gateway hosts (exac
 
 `ipfs.io`, `cloudflare-ipfs.com`, `dweb.link`, `gateway.pinata.cloud`, `ipfs.infura.io`, `nftstorage.link`, plus platform-specific hosts (Sound.xyz, Catalog, Spinamp, Bonfire, Web3 Music Pipeline).
 
-For the full list, see `KNOWN_IPFS_GATEWAY_HOSTS` in [src/utils/ipfsUtils.ts](../../src/utils/ipfsUtils.ts).
+For the full list, see `KNOWN_IPFS_GATEWAY_HOSTS` in [src/utils/ipfsUtils.ts](../../../src/utils/ipfsUtils.ts).
 
 ### Exports
 
@@ -870,7 +870,7 @@ These are issues and improvement opportunities identified in the current impleme
 
 ### Hardcoded Health Filtering Thresholds
 
-The health filtering thresholds `HEALTHY_FAILURE_THRESHOLD` (0.70) and `MIN_CHECKS_FOR_FILTER` (3) are magic numbers inside `tryFallbackGateways()` ([arweaveGatewayManager.ts:650-651](../../src/utils/arweaveGatewayManager.ts#L650-L651)). These are not exposed in the constructor config. Making them configurable would allow consumers to tune the trade-off between resilience and gateway pool size.
+The health filtering thresholds `HEALTHY_FAILURE_THRESHOLD` (0.70) and `MIN_CHECKS_FOR_FILTER` (3) are magic numbers inside `tryFallbackGateways()` ([arweaveGatewayManager.ts:650-651](../../../src/utils/arweaveGatewayManager.ts#L650-L651)). These are not exposed in the constructor config. Making them configurable would allow consumers to tune the trade-off between resilience and gateway pool size.
 
 ### No Circuit Breaker Pattern
 

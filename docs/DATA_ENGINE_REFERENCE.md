@@ -4563,7 +4563,7 @@ Centralized configuration for sensors, XP modifiers, and retry logic.
 | `STEAM_USER_ID` | 64-bit Steam ID for game detection |
 | `XP_MAX_MODIFIER` | Maximum XP multiplier cap (default: 3.0) |
 
-**For complete environment variable documentation and examples, see [.env.example](.env.example).**
+**For complete environment variable documentation and examples, see [.env.example](../.env.example).**
 
 ### Progression Configuration
 
@@ -5670,8 +5670,8 @@ The following template files contain enemy definitions organized by category:
 
 | Template File | Location | Description |
 |---------------|----------|-------------|
-| **Humanoid** | [`src/constants/EnemyTemplates/Humanoid.ts`](../src/constants/EnemyTemplates/Humanoid.ts) | Basic civilized enemies (orc, goblin, etc.) |
-| **Beast** | [`src/constants/EnemyTemplates/Beast.ts`](../src/constants/EnemyTemplates/Beast.ts) | Natural animals and magical creatures |
+| **Humanoid** | [`src/constants/DefaultEnemies.ts`](../src/constants/DefaultEnemies.ts) (`category: 'humanoid'` rows) | Basic civilized enemies (orc, goblin, etc.) |
+| **Beast** | [`src/constants/DefaultEnemies.ts`](../src/constants/DefaultEnemies.ts) (`category: 'beast'` rows) | Natural animals and magical creatures |
 | **Undead** | [`src/constants/EnemyTemplates/Undead.ts`](../src/constants/EnemyTemplates/Undead.ts) | Undead creatures with necrotic resistance and poison immunity |
 | **Fiend** | [`src/constants/EnemyTemplates/Fiend.ts`](../src/constants/EnemyTemplates/Fiend.ts) | Fiendish creatures with fire/cold resistance and poison immunity |
 | **Elemental** | [`src/constants/EnemyTemplates/Elemental.ts`](../src/constants/EnemyTemplates/Elemental.ts) | Elemental creatures with immunity to their element type |
@@ -6661,7 +6661,7 @@ The engine supports template-based custom classes through the ExtensionManager. 
 ---
 ## Style Guide
 
-Documentation Style Guide for DATA_ENGINE_REFERENCE.md: This API reference prioritizes efficiency over exhaustiveness by organizing content into navigable sections (Quick Export Reference → Data Types → Core Modules → Specialized Systems). Key conventions: (1) Location links using italicized [src/path/file.ts](../src/path/file.ts) format for all major definitions; (2) "Also known as" aliases in italics for discoverability under alternate search terms; (3) Structured tables for properties, methods, and options rather than copying raw TypeScript interfaces; (4) Cross-references to related docs (SPEC.md, USAGE_IN_OTHER_PROJECTS.md, specialized guides) rather than duplicating content; (5) Method reference tables with "Returns" and "Description" columns for APIs; (6) No code examples or implementation code blocks—usage examples belong in USAGE_IN_OTHER_PROJECTS.md, algorithm details belong in specialized guides like AUDIO_ANALYSIS.md. The goal is a scannable reference that directs readers to source files for complete implementations while providing sufficient context for most queries. (7) **No hardcoded numeric or string values**—do not duplicate magic numbers, thresholds, defaults, or counts from source code (e.g., `timeout: 5000`, `maxRetries: 3`, `bpmRange: 60-200`). These drift silently from source. Describe what the value controls and let readers follow the location link. TypeScript type signatures, union types (e.g., `'standard' | 'uncapped'`), property names, and enum member names shown in table columns are fine—those define API shape, not runtime values.
+Documentation Style Guide for DATA_ENGINE_REFERENCE.md: This API reference prioritizes efficiency over exhaustiveness by organizing content into navigable sections (Quick Export Reference → Data Types → Core Modules → Specialized Systems). Key conventions: (1) Location links using italicized `src/path/file.ts` format for all major definitions; (2) "Also known as" aliases in italics for discoverability under alternate search terms; (3) Structured tables for properties, methods, and options rather than copying raw TypeScript interfaces; (4) Cross-references to related docs (SPEC.md, USAGE_IN_OTHER_PROJECTS.md, specialized guides) rather than duplicating content; (5) Method reference tables with "Returns" and "Description" columns for APIs; (6) No code examples or implementation code blocks—usage examples belong in USAGE_IN_OTHER_PROJECTS.md, algorithm details belong in specialized guides like AUDIO_ANALYSIS.md. The goal is a scannable reference that directs readers to source files for complete implementations while providing sufficient context for most queries. (7) **No hardcoded numeric or string values**—do not duplicate magic numbers, thresholds, defaults, or counts from source code (e.g., `timeout: 5000`, `maxRetries: 3`, `bpmRange: 60-200`). These drift silently from source. Describe what the value controls and let readers follow the location link. TypeScript type signatures, union types (e.g., `'standard' | 'uncapped'`), property names, and enum member names shown in table columns are fine—those define API shape, not runtime values.
 
 ---
 

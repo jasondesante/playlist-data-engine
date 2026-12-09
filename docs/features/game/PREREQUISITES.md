@@ -47,7 +47,7 @@ Skills can have prerequisites that must be met before a character can gain profi
 
 Defines conditions that must be met before a character can gain proficiency in a skill.
 
-**Location:** [`src/core/skills/SkillTypes.ts`](../../src/core/skills/SkillTypes.ts#L23-L47)
+**Location:** [`src/core/skills/SkillTypes.ts`](../../../src/core/skills/SkillTypes.ts#L23-L47)
 
 | Property | Type | Description |
 |----------|------|-------------|
@@ -62,7 +62,7 @@ Defines conditions that must be met before a character can gain proficiency in a
 
 ### CustomSkill.prerequisites
 
-**Location:** [`src/core/skills/SkillTypes.ts`](../../src/core/skills/SkillTypes.ts#L128)
+**Location:** [`src/core/skills/SkillTypes.ts`](../../../src/core/skills/SkillTypes.ts#L128)
 
 The `CustomSkill` interface includes an optional `prerequisites?: SkillPrerequisite` property. When specified, the skill is filtered out during character generation if prerequisites are unmet.
 
@@ -148,7 +148,7 @@ Spells can have prerequisites that must be met before they can be learned.
 
 Defines conditions that must be met before a spellcaster can learn a spell.
 
-**Location:** [`src/core/spells/SpellTypes.ts`](../../src/core/spells/SpellTypes.ts#L32-L59)
+**Location:** [`src/core/spells/SpellTypes.ts`](../../../src/core/spells/SpellTypes.ts#L32-L59)
 
 | Property | Type | Description |
 |----------|------|-------------|
@@ -164,7 +164,7 @@ Defines conditions that must be met before a spellcaster can learn a spell.
 
 ### Spell.prerequisites
 
-**Location:** [`src/core/spells/SpellTypes.ts`](../../src/core/spells/SpellTypes.ts#L80)
+**Location:** [`src/core/spells/SpellTypes.ts`](../../../src/core/spells/SpellTypes.ts#L80)
 
 The `Spell` interface includes an optional `prerequisites?: SpellPrerequisite` property. `SpellManager` automatically filters spells by prerequisites during character generation.
 
@@ -253,7 +253,7 @@ Features (class features and racial traits) can have prerequisites that must be 
 
 Defines conditions for class features and racial traits. Note: `SkillPrerequisite` and `SpellPrerequisite` follow the same pattern for consistency.
 
-**Location:** [`src/core/features/FeatureTypes.ts`](../../src/core/features/FeatureTypes.ts#L67-L94)
+**Location:** [`src/core/features/FeatureTypes.ts`](../../../src/core/features/FeatureTypes.ts#L67-L94)
 
 | Property | Type | Description |
 |----------|------|-------------|
@@ -342,8 +342,8 @@ ExtensionManager.getInstance().register('racialTraits', [{
 
 | Type | Location | Properties |
 |------|----------|------------|
-| `ValidationResult` | [`src/core/features/FeatureTypes.ts`](../../src/core/features/FeatureTypes.ts#L238-L247) | `valid: boolean`, `unmet?: string[]`, `errors?: string[]` |
-| `SkillValidationResult` | [`src/core/skills/SkillTypes.ts`](../../src/core/skills/SkillTypes.ts#L239-L244) | `valid: boolean`, `errors: string[]` (required) |
+| `ValidationResult` | [`src/core/features/FeatureTypes.ts`](../../../src/core/features/FeatureTypes.ts#L238-L247) | `valid: boolean`, `unmet?: string[]`, `errors?: string[]` |
+| `SkillValidationResult` | [`src/core/skills/SkillTypes.ts`](../../../src/core/skills/SkillTypes.ts#L239-L244) | `valid: boolean`, `errors: string[]` (required) |
 | `SpellValidationResult` | Inferred from `SpellValidator` | `valid: boolean`, `errors: string[]` (required) |
 
 ### Skill Validation
@@ -500,7 +500,7 @@ const masterHerbalist = {
 
 ### SkillValidator
 
-**Location:** [`src/core/skills/SkillValidator.ts`](../../src/core/skills/SkillValidator.ts)
+**Location:** [`src/core/skills/SkillValidator.ts`](../../../src/core/skills/SkillValidator.ts)
 
 | Method | Returns | Description |
 |--------|---------|-------------|
@@ -509,7 +509,7 @@ const masterHerbalist = {
 
 ### SpellValidator
 
-**Location:** [`src/core/spells/SpellValidator.ts`](../../src/core/spells/SpellValidator.ts)
+**Location:** [`src/core/spells/SpellValidator.ts`](../../../src/core/spells/SpellValidator.ts)
 
 | Method | Returns | Description |
 |--------|---------|-------------|
@@ -518,7 +518,7 @@ const masterHerbalist = {
 
 ### FeatureQuery
 
-**Location:** [`src/core/features/FeatureQuery.ts`](../../src/core/features/FeatureQuery.ts)
+**Location:** [`src/core/features/FeatureQuery.ts`](../../../src/core/features/FeatureQuery.ts)
 
 | Method | Returns | Description |
 |--------|---------|-------------|
@@ -528,7 +528,7 @@ const masterHerbalist = {
 
 ### SkillQuery
 
-**Location:** [`src/core/skills/SkillQuery.ts`](../../src/core/skills/SkillQuery.ts)
+**Location:** [`src/core/skills/SkillQuery.ts`](../../../src/core/skills/SkillQuery.ts)
 
 | Method | Returns | Description |
 |--------|---------|-------------|
@@ -536,7 +536,7 @@ const masterHerbalist = {
 
 ### ExtensionManager
 
-**Location:** [`src/core/extensions/ExtensionManager.ts`](../../src/core/extensions/ExtensionManager.ts)
+**Location:** [`src/core/extensions/ExtensionManager.ts`](../../../src/core/extensions/ExtensionManager.ts)
 
 | Method | Returns | Description |
 |--------|---------|-------------|
