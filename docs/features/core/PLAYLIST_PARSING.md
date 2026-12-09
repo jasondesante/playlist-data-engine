@@ -197,7 +197,7 @@ const urls = getAudioUrls(playlist);
 const genres = getGenres(rawPlaylist);
 ```
 
-For the full API reference, see [DATA_ENGINE_REFERENCE.md — Playlist Utilities](../DATA_ENGINE_REFERENCE.md#playlist-utilities).
+For the full API reference, see [DATA_ENGINE_REFERENCE.md — Playlist Utilities](../../DATA_ENGINE_REFERENCE.md#playlist-utilities).
 
 ---
 
@@ -456,4 +456,4 @@ Extracts metadata fields from track data. Called automatically during parsing, b
 | `parseMetadata()` | Parses stringified JSON to object |
 | `convertAttributes()` | Converts OpenSea-style `[{ trait_type, value }]` to `{ key: value }` |
 
-For the full API reference, see [DATA_ENGINE_REFERENCE.md](../DATA_ENGINE_REFERENCE.md).
+For the full API reference, see [DATA_ENGINE_REFERENCE.md](../../DATA_ENGINE_REFERENCE.md).

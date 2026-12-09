@@ -2,8 +2,8 @@
 
 Complete guide to the dice roller and seeded randomness in the Playlist Data Engine.
 
-**For API details, see [DATA_ENGINE_REFERENCE.md](../DATA_ENGINE_REFERENCE.md)**
-**For other usage examples, see [USAGE_IN_OTHER_PROJECTS.md](../USAGE_IN_OTHER_PROJECTS.md)**
+**For API details, see [DATA_ENGINE_REFERENCE.md](../../DATA_ENGINE_REFERENCE.md)**
+**For other usage examples, see [USAGE_IN_OTHER_PROJECTS.md](../../USAGE_IN_OTHER_PROJECTS.md)**
 
 ---
 
@@ -681,7 +681,7 @@ console.log(`Player deaths: ${results.summary.totalPlayerDeaths} across ${result
 
 ## See Also
 
-- [DATA_ENGINE_REFERENCE.md](../DATA_ENGINE_REFERENCE.md) - Complete API reference
-- [USAGE_IN_OTHER_PROJECTS.md](../USAGE_IN_OTHER_PROJECTS.md) - Usage examples
+- [DATA_ENGINE_REFERENCE.md](../../DATA_ENGINE_REFERENCE.md) - Complete API reference
+- [USAGE_IN_OTHER_PROJECTS.md](../../USAGE_IN_OTHER_PROJECTS.md) - Usage examples
 - [COMBAT_SYSTEM.md](COMBAT_SYSTEM.md) - Combat system (uses seeded dice for simulations)
 - [ENEMY_GENERATION.md](ENEMY_GENERATION.md) - Balance validation and simulation-based analysis

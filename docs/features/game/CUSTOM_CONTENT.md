@@ -42,11 +42,11 @@ The engine supports custom races through the ExtensionManager.
 
 ### Race Type
 
-**Location:** [src/core/types/Character.ts](../src/core/types/Character.ts)
+**Location:** [src/core/types/Character.ts](../../src/core/types/Character.ts)
 
 *Also known as: Playable race, character race*
 
-For the complete list of default D&D 5e races and type definitions, see [DATA_ENGINE_REFERENCE.md](../DATA_ENGINE_REFERENCE.md#data-types).
+For the complete list of default D&D 5e races and type definitions, see [DATA_ENGINE_REFERENCE.md](../../DATA_ENGINE_REFERENCE.md#data-types).
 
 **Helper Functions:**
 
@@ -69,9 +69,9 @@ if (isValidRace(raceName)) {
 
 ### RaceDataEntry
 
-**Location:** [src/utils/constants.ts](../src/utils/constants.ts)
+**Location:** [src/utils/constants.ts](../../src/utils/constants.ts)
 
-For complete type definitions, see [DATA_ENGINE_REFERENCE.md](../DATA_ENGINE_REFERENCE.md#data-types).
+For complete type definitions, see [DATA_ENGINE_REFERENCE.md](../../DATA_ENGINE_REFERENCE.md#data-types).
 
 | Property | Type | Description |
 |----------|------|-------------|
@@ -128,7 +128,7 @@ The ExtensionManager validates races in this order:
 
 ### getRaceData() Helper
 
-The `getRaceData()` function retrieves race data from both default and custom races. For complete API reference, see [DATA_ENGINE_REFERENCE.md](../DATA_ENGINE_REFERENCE.md#helper-functions).
+The `getRaceData()` function retrieves race data from both default and custom races. For complete API reference, see [DATA_ENGINE_REFERENCE.md](../../DATA_ENGINE_REFERENCE.md#helper-functions).
 
 ```typescript
 import { getRaceData } from 'playlist-data-engine';
@@ -169,7 +169,7 @@ Characters can have subraces, and features/traits can require specific subraces.
 
 ### Subrace Property
 
-**Location:** [src/core/types/Character.ts](../src/core/types/Character.ts)
+**Location:** [src/core/types/Character.ts](../../src/core/types/Character.ts)
 
 | Property | Type | Description |
 |----------|------|-------------|
@@ -177,7 +177,7 @@ Characters can have subraces, and features/traits can require specific subraces.
 
 ### RacialTrait with Subrace
 
-**Location:** [src/core/features/FeatureTypes.ts](../src/core/features/FeatureTypes.ts)
+**Location:** [src/core/features/FeatureTypes.ts](../../src/core/features/FeatureTypes.ts)
 
 | Property | Type | Description |
 |----------|------|-------------|
@@ -313,11 +313,11 @@ The Template Class System enables creating new classes that extend existing D&D 
 
 ### Class Type Extensibility
 
-**Location:** [src/core/types/Character.ts](../src/core/types/Character.ts)
+**Location:** [src/core/types/Character.ts](../../src/core/types/Character.ts)
 
 *Also known as: Class name type, branded class type*
 
-For the complete list of default D&D 5e classes and type definitions, see [DATA_ENGINE_REFERENCE.md](../DATA_ENGINE_REFERENCE.md#data-types).
+For the complete list of default D&D 5e classes and type definitions, see [DATA_ENGINE_REFERENCE.md](../../DATA_ENGINE_REFERENCE.md#data-types).
 
 **Helper Functions:**
 
@@ -328,9 +328,9 @@ For the complete list of default D&D 5e classes and type definitions, see [DATA_
 
 ### ClassDataEntry
 
-**Location:** [src/utils/constants.ts](../src/utils/constants.ts)
+**Location:** [src/utils/constants.ts](../../src/utils/constants.ts)
 
-For complete type definitions, see [DATA_ENGINE_REFERENCE.md](../DATA_ENGINE_REFERENCE.md#data-types).
+For complete type definitions, see [DATA_ENGINE_REFERENCE.md](../../DATA_ENGINE_REFERENCE.md#data-types).
 
 | Property | Type | Required | Description |
 |----------|------|----------|-------------|
@@ -359,15 +359,15 @@ For complete type definitions, see [DATA_ENGINE_REFERENCE.md](../DATA_ENGINE_REF
 | `tertiary?` | audio trait | Tertiary preference |
 | `bass?`, `treble?`, `mid?`, `amplitude?` | number | Optional weight values |
 
-See also: [DATA_ENGINE_REFERENCE.md - Audio Preferences](../DATA_ENGINE_REFERENCE.md#data-types)
+See also: [DATA_ENGINE_REFERENCE.md - Audio Preferences](../../DATA_ENGINE_REFERENCE.md#data-types)
 
 ### getClassData() Helper
 
-**Location:** [src/utils/constants.ts](../src/utils/constants.ts)
+**Location:** [src/utils/constants.ts](../../src/utils/constants.ts)
 
 Retrieves class data from default CLASS_DATA or ExtensionManager. For template-based classes, merges base class data with custom data (custom properties override).
 
-For complete API reference, see [DATA_ENGINE_REFERENCE.md - Helper Functions](../DATA_ENGINE_REFERENCE.md#helper-functions).
+For complete API reference, see [DATA_ENGINE_REFERENCE.md - Helper Functions](../../DATA_ENGINE_REFERENCE.md#helper-functions).
 
 **Property Override Behavior:**
 
@@ -384,9 +384,9 @@ For complete API reference, see [DATA_ENGINE_REFERENCE.md - Helper Functions](..
 
 ### Class-Specific Data Helpers
 
-**Location:** [src/utils/constants.ts](../src/utils/constants.ts)
+**Location:** [src/utils/constants.ts](../../src/utils/constants.ts)
 
-For complete API reference, see [DATA_ENGINE_REFERENCE.md - Helper Functions](../DATA_ENGINE_REFERENCE.md#helper-functions).
+For complete API reference, see [DATA_ENGINE_REFERENCE.md - Helper Functions](../../DATA_ENGINE_REFERENCE.md#helper-functions).
 
 | Function | Description |
 |----------|-------------|
@@ -519,7 +519,7 @@ const character = CharacterGenerator.generate(
 );
 ```
 
-**Note:** For complete ClassDataEntry property definitions and the full list of default D&D 5e classes, see [DATA_ENGINE_REFERENCE.md](../DATA_ENGINE_REFERENCE.md#data-types).
+**Note:** For complete ClassDataEntry property definitions and the full list of default D&D 5e classes, see [DATA_ENGINE_REFERENCE.md](../../DATA_ENGINE_REFERENCE.md#data-types).
 
 ### Common Patterns
 
@@ -565,7 +565,7 @@ Here are common patterns for creating custom classes using the template system:
 
 ### Custom Class Validation
 
-**Location:** [src/core/extensions/ExtensionManager.ts](../src/core/extensions/ExtensionManager.ts)
+**Location:** [src/core/extensions/ExtensionManager.ts](../../src/core/extensions/ExtensionManager.ts)
 
 The ExtensionManager validates custom classes:
 
@@ -583,7 +583,7 @@ manager.register('classes', ['InvalidClass']);
 
 ### ClassSuggester Custom Class Support
 
-**Location:** [src/core/generation/ClassSuggester.ts](../src/core/generation/ClassSuggester.ts)
+**Location:** [src/core/generation/ClassSuggester.ts](../../src/core/generation/ClassSuggester.ts)
 
 The `ClassSuggester` automatically includes custom classes registered via ExtensionManager when suggesting a class based on audio profile. Custom classes with `audio_preferences` are matched against the audio profile.
 
@@ -596,8 +596,8 @@ The `ClassSuggester` automatically includes custom classes registered via Extens
 ## See Also
 
 - [PREREQUISITES.md](PREREQUISITES.md) - Prerequisites system guide
-- [DATA_ENGINE_REFERENCE.md](../DATA_ENGINE_REFERENCE.md) - Complete API reference
-- [USAGE_IN_OTHER_PROJECTS.md](../USAGE_IN_OTHER_PROJECTS.md) - Usage examples
+- [DATA_ENGINE_REFERENCE.md](../../DATA_ENGINE_REFERENCE.md) - Complete API reference
+- [USAGE_IN_OTHER_PROJECTS.md](../../USAGE_IN_OTHER_PROJECTS.md) - Usage examples
 - [EXTENSIBILITY_GUIDE.md](EXTENSIBILITY_GUIDE.md) - Custom content registration and spawn rates
 - [EQUIPMENT_SYSTEM.md](EQUIPMENT_SYSTEM.md) - Custom equipment
 - [XP_AND_STATS.md](XP_AND_STATS.md) - Progression and stat strategies

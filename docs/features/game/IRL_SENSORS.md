@@ -2,8 +2,8 @@
 
 Complete guide to the environmental and gaming sensors in the Playlist Data Engine.
 
-**For API details, see [DATA_ENGINE_REFERENCE.md](../DATA_ENGINE_REFERENCE.md)**
-**For other usage examples, see [USAGE_IN_OTHER_PROJECTS.md](../USAGE_IN_OTHER_PROJECTS.md)**
+**For API details, see [DATA_ENGINE_REFERENCE.md](../../DATA_ENGINE_REFERENCE.md)**
+**For other usage examples, see [USAGE_IN_OTHER_PROJECTS.md](../../USAGE_IN_OTHER_PROJECTS.md)**
 
 ---
 
@@ -355,6 +355,6 @@ const sensors = new EnvironmentalSensors(customConfig);
 
 ## See Also
 
-- [DATA_ENGINE_REFERENCE.md](../DATA_ENGINE_REFERENCE.md) - Complete API reference
-- [USAGE_IN_OTHER_PROJECTS.md](../USAGE_IN_OTHER_PROJECTS.md) - Usage examples
+- [DATA_ENGINE_REFERENCE.md](../../DATA_ENGINE_REFERENCE.md) - Complete API reference
+- [USAGE_IN_OTHER_PROJECTS.md](../../USAGE_IN_OTHER_PROJECTS.md) - Usage examples
 - [XP_AND_STATS.md](XP_AND_STATS.md) - XP calculation with sensor modifiers

@@ -210,7 +210,7 @@ const combatInstance = combat.startCombat(
 );
 ```
 
-> **For complete documentation:** See [ENEMY_GENERATION.md](../../ENEMY_GENERATION.md) for full details on rarity tiers, leader promotion, encounter balance, template system, and API reference.
+> **For complete documentation:** See [ENEMY_GENERATION.md](ENEMY_GENERATION.md) for full details on rarity tiers, leader promotion, encounter balance, template system, and API reference.
 
 ### Treasure
 
@@ -1623,10 +1623,10 @@ This extends to full combat history: the same party, enemies, seed, and AI confi
 
 ## See Also
 
-- [DATA_ENGINE_REFERENCE.md](../DATA_ENGINE_REFERENCE.md) - Complete API reference
+- [DATA_ENGINE_REFERENCE.md](../../DATA_ENGINE_REFERENCE.md) - Complete API reference
 - [ROLLS_AND_SEEDS.md](ROLLS_AND_SEEDS.md) - Seeded dice rolling and RNG (canonical)
 - [ENEMY_GENERATION.md](ENEMY_GENERATION.md) - Balance validation, parameter sweeps, comparative analysis, difficulty calculator
-- [USAGE_IN_OTHER_PROJECTS.md](../USAGE_IN_OTHER_PROJECTS.md) - Usage examples
+- [USAGE_IN_OTHER_PROJECTS.md](../../USAGE_IN_OTHER_PROJECTS.md) - Usage examples
 - [EQUIPMENT_SYSTEM.md](EQUIPMENT_SYSTEM.md) - Weapons and armor in combat
 - [XP_AND_STATS.md](XP_AND_STATS.md) - Combat rewards and XP
 - [PREREQUISITES.md](PREREQUISITES.md) - Feature prerequisites for combat abilities

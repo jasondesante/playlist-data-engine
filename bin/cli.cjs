@@ -24,7 +24,7 @@ function collectDocs(dir, prefix = '') {
 function topics() {
     return collectDocs(DOCS_DIR).map(rel => ({
         rel,
-        slug: rel.replace(/\.md$/i, '').replace(/^features\//, '').toLowerCase(),
+        slug: rel.replace(/\.md$/i, '').split('/').pop().toLowerCase(),
     }));
 }
 

@@ -219,7 +219,7 @@ export interface ArweaveGatewayManagerConfig {
      * How AR.IO ranks gateways before building the Wayfinder candidate pool.
      * Defaults to `'weights.compositeWeight'` — AR.IO's protocol-level composite of
      * performance, tenure, stake, and observer behavior. See the `sortBy` table in
-     * docs/features/GATEWAY_RESOLUTION.md for the full list of options.
+     * docs/features/core/GATEWAY_RESOLUTION.md for the full list of options.
      */
     wayfinderSortBy?: WayfinderSortBy;
     /**
@@ -251,7 +251,7 @@ export interface ArweaveGatewayManagerConfig {
 
 /**
  * Valid `sortBy` values accepted by `NetworkGatewaysProvider` for ranking gateways.
- * See docs/features/GATEWAY_RESOLUTION.md for guidance on which to pick.
+ * See docs/features/core/GATEWAY_RESOLUTION.md for guidance on which to pick.
  */
 export type WayfinderSortBy =
     | 'weights.compositeWeight'

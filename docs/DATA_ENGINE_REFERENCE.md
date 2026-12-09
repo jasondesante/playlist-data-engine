@@ -2,7 +2,6 @@
 
 Complete API reference for the Playlist Data Engine. Contains all type definitions, class constructors, and method signatures.
 
-**For quick overview, see [SPEC.md](specs/001-core-engine/SPEC.md)**
 **For usage examples, see [USAGE_IN_OTHER_PROJECTS.md](USAGE_IN_OTHER_PROJECTS.md)**
 
 ## Table of Contents
@@ -78,7 +77,7 @@ Complete API reference for the Playlist Data Engine. Contains all type definitio
     - [Subrace Support](#subrace-support)
     - [Custom Classes](#custom-classes)
 
-    **For spawn rates, CharacterGenerator extensions, validation rules, and advanced patterns, see [EXTENSIBILITY_GUIDE.md](features/EXTENSIBILITY_GUIDE.md)**
+    **For spawn rates, CharacterGenerator extensions, validation rules, and advanced patterns, see [EXTENSIBILITY_GUIDE.md](features/game/EXTENSIBILITY_GUIDE.md)**
 15. [Cross-References](#cross-references)
 
 ---
@@ -97,8 +96,8 @@ A concise overview of all main exports from the library, organized by category.
 | `getTrackMetadata`, `getTrackExtras`, `evaluateMixConditions` | Track extras: stems, mixes, lyrics, visualizer, video, vrm, merch, credits, game charts | [Track Extras](#track-extras) |
 | `resolveSelectedMix`, `findMixByName`, `getPreferredMixByQuality`, `getUniqueMixes`, `resolveMixUrl`, `selectMix` | Alternate mixes: entry-pin resolution, name lookup, grouping, URL resolution, playback selection | [Track Extras](#track-extras) |
 | `getMixes`, `getMixTracks` | Flattened mixes and per-track mix data across a playlist | [Playlist Utilities](#playlist-utilities) |
-| `isIPFS`, `extractIPFSPath`, `resolveIPFSLink` | IPFS URL detection, extraction, and resolution | [GATEWAY_RESOLUTION.md — IPFS URL Utilities](features/GATEWAY_RESOLUTION.md#ipfs-url-utilities) |
-| `fetchArweaveVerified` | Corruption-aware fetch: validated bytes with AO extra-data detection and /raw/ recovery | [GATEWAY_RESOLUTION.md — AO extra-data verified fetch](features/GATEWAY_RESOLUTION.md#ao-extra-data-verified-fetch) |
+| `isIPFS`, `extractIPFSPath`, `resolveIPFSLink` | IPFS URL detection, extraction, and resolution | [GATEWAY_RESOLUTION.md — IPFS URL Utilities](features/core/GATEWAY_RESOLUTION.md#ipfs-url-utilities) |
+| `fetchArweaveVerified` | Corruption-aware fetch: validated bytes with AO extra-data detection and /raw/ recovery | [GATEWAY_RESOLUTION.md — AO extra-data verified fetch](features/core/GATEWAY_RESOLUTION.md#ao-extra-data-verified-fetch) |
 | `AudioAnalyzer` | Analyze audio frequency characteristics | [Core Modules](#core-modules) |
 | `MusicClassifier` | Deep ML classification (genre, mood, vibe) | [Core Modules](#core-modules) |
 | `PitchAnalyzer` | Full-track pitch detection with contour analysis | [Core Modules](#core-modules) |
@@ -158,7 +157,7 @@ A concise overview of all main exports from the library, organized by category.
 | `EquipmentSpawnHelper` | Batch spawn equipment by rarity, tags, or templates | [Equipment System](#equipment-system) |
 | `BoxOpener` | Open box-type items and generate their contents | [Equipment System](#boxopener) |
 
-**Additional Equipment:** Predefined enchantment library, 38+ pre-built magic items, templates — see [Equipment System](#equipment-system) and [EQUIPMENT_SYSTEM.md](features/EQUIPMENT_SYSTEM.md)
+**Additional Equipment:** Predefined enchantment library, 38+ pre-built magic items, templates — see [Equipment System](#equipment-system) and [EQUIPMENT_SYSTEM.md](features/game/EQUIPMENT_SYSTEM.md)
 
 ### Sensors
 
@@ -293,7 +292,7 @@ All TypeScript types are exported, including:
 
 **Prestige Types:** `PrestigeLevel`, `PrestigeInfo`, `PrestigeResult`, `CustomThresholds` — see [Prestige System](#prestige-system)
 
-**Extensibility Types:** `ClassFeature`, `RacialTrait`, `CustomSkill`, `FeatureEffect`, `FeaturePrerequisite`, `SkillPrerequisite`, `SpellPrerequisite`, `ValidationResult`, `ExtensionCategory` — see [Extensibility System](#extensibility-system) and [PREREQUISITES.md](features/PREREQUISITES.md)
+**Extensibility Types:** `ClassFeature`, `RacialTrait`, `CustomSkill`, `FeatureEffect`, `FeaturePrerequisite`, `SkillPrerequisite`, `SpellPrerequisite`, `ValidationResult`, `ExtensionCategory` — see [Extensibility System](#extensibility-system) and [PREREQUISITES.md](features/game/PREREQUISITES.md)
 
 **Equipment Types:** `EnhancedEquipment` (primary), `Equipment` (legacy), `InventoryItem`, `EquipmentProperty`, `EquipmentCondition`, `EquipmentModification`, `EnhancedInventoryItem`, `EquipmentMiniFeature`, `SpawnRandomOptions`, `TreasureHoardResult` — see [Equipment System](#equipment-system)
 
@@ -301,11 +300,11 @@ All TypeScript types are exported, including:
 
 **Enemy Types:** `EnemyCategory`, `EnemyRarity`, `EnemyArchetype`, `EnemyMixMode`, `EncounterDifficulty`, `SignatureAbility`, `AudioPreference`, `EnemyTemplate`, `RarityConfig`, `EnemyGenerationOptions`, `EncounterGenerationOptions`, `EnemyMetadata`, `EnemyFeature`, `StatLevelOverrides`, `LegendaryAction`, `LegendaryConfig`, `InnateSpell`, `SpellcastingConfig` — see [Enemy Generation](#enemy-generation)
 
-**Beat Detection Types:** `Beat`, `BeatMap`, `BeatMapMetadata`, `BeatEvent`, `BeatEventType`, `BeatStreamCallback`, `AudioSyncState`, `BeatMapGeneratorOptions`, `BeatStreamOptions`, `BeatMapJSON`, `BeatAccuracy`, `ButtonPressResult`, `AccuracyThresholds`, `DifficultyPreset`, `TempoEstimate`, `OSEConfig`, `BeatTrackerConfig`, `TempoDetectorConfig`, `TimeSignatureConfig`, `DownbeatSegment`, `DownbeatConfig`, `BeatMapGenerationProgress` — see [Beat Detection](#beat-detection) and [features/AUDIO_ANALYSIS.md](features/AUDIO_ANALYSIS.md)
+**Beat Detection Types:** `Beat`, `BeatMap`, `BeatMapMetadata`, `BeatEvent`, `BeatEventType`, `BeatStreamCallback`, `AudioSyncState`, `BeatMapGeneratorOptions`, `BeatStreamOptions`, `BeatMapJSON`, `BeatAccuracy`, `ButtonPressResult`, `AccuracyThresholds`, `DifficultyPreset`, `TempoEstimate`, `OSEConfig`, `BeatTrackerConfig`, `TempoDetectorConfig`, `TimeSignatureConfig`, `DownbeatSegment`, `DownbeatConfig`, `BeatMapGenerationProgress` — see [Beat Detection](#beat-detection) and [features/AUDIO_ANALYSIS.md](features/audio/AUDIO_ANALYSIS.md)
 
-**Beat Interpolation Types:** `BeatSource`, `BeatWithSource`, `QuarterNoteDetection`, `GapAnalysis`, `InterpolationMetadata`, `InterpolatedBeatMap`, `BeatInterpolationOptions`, `InterpolatedBeatMapJSON`, `TempoSection`, `TempoSectionJSON` — see [Beat Detection](#beat-detection) and [features/AUDIO_ANALYSIS.md](features/AUDIO_ANALYSIS.md)
+**Beat Interpolation Types:** `BeatSource`, `BeatWithSource`, `QuarterNoteDetection`, `GapAnalysis`, `InterpolationMetadata`, `InterpolatedBeatMap`, `BeatInterpolationOptions`, `InterpolatedBeatMapJSON`, `TempoSection`, `TempoSectionJSON` — see [Beat Detection](#beat-detection) and [features/AUDIO_ANALYSIS.md](features/audio/AUDIO_ANALYSIS.md)
 
-**Beat Subdivision Types:** `SubdivisionType`, `SubdivisionConfig`, `UnifiedBeatMap`, `SubdividedBeat`, `SubdividedBeatMap`, `SubdivisionMetadata`, `BeatSubdividerOptions` — see [Beat Detection](#beat-detection) and [features/AUDIO_ANALYSIS.md](features/AUDIO_ANALYSIS.md)
+**Beat Subdivision Types:** `SubdivisionType`, `SubdivisionConfig`, `UnifiedBeatMap`, `SubdividedBeat`, `SubdividedBeatMap`, `SubdivisionMetadata`, `BeatSubdividerOptions` — see [Beat Detection](#beat-detection) and [features/AUDIO_ANALYSIS.md](features/audio/AUDIO_ANALYSIS.md)
 
 **Beat Key Types:** `KeyAssignableBeatMap`, `KeyAssignment` — see [Beat Key Helper Functions](#beat-key-helper-functions)
 
@@ -313,19 +312,19 @@ All TypeScript types are exported, including:
 
 **Rhythm Generation Types:** `GeneratedRhythm`, `RhythmGenerationOptions`, `RhythmMetadata`, `OutputMode`, `Band`, `RhythmPresetName`, `RhythmPresetConfig`, `DifficultyVariant`, `DifficultyLevel`, `PresetDifficultyLevel`, `VariantBeat`, `CompositeStream`, `CompositeBeat`, `CompositeSection`, `GeneratedRhythmMap`, `GeneratedBeat`, `GridType`, `GridDecision`, `QuantizedBandStreams`, `QuantizationConfig`, `DensityGenerationConfig`, `DensityValidationConfig`, `DensityValidationResult`, `BandDensityValidationResult`, `TransientAnalysis`, `TransientResult`, `TransientDetectionMethod`, `TransientDetectorConfig`, `BandTransientConfig`, `BandTransientConfigOverrides`, `MultiBandResult`, `BandAnalysis`, `MultiBandAnalyzerConfig`, `PhraseAnalysisResult`, `RhythmicPhrase`, `PhraseOccurrence`, `BandPhraseAnalysis`, `PhraseAnalyzerConfig`, `DensityAnalysisResult`, `BandDensityMetrics`, `SectionDensityMetrics`, `BeatDensityMetrics`, `DensityCategory`, `NaturalDifficulty`, `StreamScoringResult`, `SectionScore`, `SectionWinner`, `ScoringFactors`, `BalancerAction`, `BalanceStats`, `BalanceResult` — see [Procedural Rhythm Generation](#procedural-rhythm-generation)
 
-**Pitch Detection Types:** `PitchDetectorConfig`, `PitchResult` — see [Pitch Detection & Button Mapping](#pitch-detection--button-mapping) and [features/BEAT_DETECTION.md](features/BEAT_DETECTION.md#pitch-detection)
+**Pitch Detection Types:** `PitchDetectorConfig`, `PitchResult` — see [Pitch Detection & Button Mapping](#pitch-detection--button-mapping) and [features/BEAT_DETECTION.md](features/audio/BEAT_DETECTION.md#pitch-detection)
 
 **Pitch Analysis Types:** `PitchAtBeat`, `PitchBandName`, `IntervalCategory`, `PitchDirection`, `PitchBeatLinkerConfig` — see [Pitch Detection & Button Mapping](#pitch-detection--button-mapping)
 
 **Melody Contour Types:** `MelodyContourAnalysisResult`, `MelodyContour`, `MelodySegment`, `MelodyContourDirection`, `DirectionStats`, `IntervalStats` — see [Pitch Detection & Button Mapping](#pitch-detection--button-mapping)
 
-**Button Mapping Types:** `ButtonMappingConfig`, `ControllerMode`, `DDRButton`, `GuitarHeroButton`, `Button`, `ButtonPattern`, `ButtonPatternCategory`, `ButtonPatternLibrary`, `MappedLevelResult`, `ButtonMappingMetadata` — see [Pitch Detection & Button Mapping](#pitch-detection--button-mapping) and [features/BEAT_DETECTION.md](features/BEAT_DETECTION.md#button-mapping-strategies)
+**Button Mapping Types:** `ButtonMappingConfig`, `ControllerMode`, `DDRButton`, `GuitarHeroButton`, `Button`, `ButtonPattern`, `ButtonPatternCategory`, `ButtonPatternLibrary`, `MappedLevelResult`, `ButtonMappingMetadata` — see [Pitch Detection & Button Mapping](#pitch-detection--button-mapping) and [features/BEAT_DETECTION.md](features/audio/BEAT_DETECTION.md#button-mapping-strategies)
 
 **Level Generation Types:** `LevelGenerationOptions`, `LevelMetadata`, `GeneratedLevel`, `LevelGenerationProgress`, `LevelProgressCallback`, `AllDifficultiesResult` — see [Pitch Detection & Button Mapping](#pitch-detection--button-mapping)
 
 **Charted Beat Types:** `ChartedBeat`, `ChartedBeatMap`, `ChartMetadata`, `PitchMetadata`, `RhythmMetadataSummary`, `ChartConversionOptions` — see [Pitch Detection & Button Mapping](#pitch-detection--button-mapping)
 
-**Level Export Types:** `FullBeatMapExportData`, `FullExportDetectedBeat`, `FullExportMergedBeat`, `FullExportSubdividedBeat`, `SubdivisionExportData`, `ChartExportData`, `ProceduralGenerationMetadata`, `FullBeatMapImportResult`, `TrackReference`, `TrackMatchResult`, `LevelPackExport` — see [Pitch Detection & Button Mapping](#pitch-detection--button-mapping) and [features/BEAT_DETECTION.md](features/BEAT_DETECTION.md#serialization-format)
+**Level Export Types:** `FullBeatMapExportData`, `FullExportDetectedBeat`, `FullExportMergedBeat`, `FullExportSubdividedBeat`, `SubdivisionExportData`, `ChartExportData`, `ProceduralGenerationMetadata`, `FullBeatMapImportResult`, `TrackReference`, `TrackMatchResult`, `LevelPackExport` — see [Pitch Detection & Button Mapping](#pitch-detection--button-mapping) and [features/BEAT_DETECTION.md](features/audio/BEAT_DETECTION.md#serialization-format)
 
 **Game Data:** `RACE_DATA`, `CLASS_DATA`, `SPELL_DATABASE`, `XP_THRESHOLDS` — see [Game Data Reference](#game-data-reference)
 
@@ -337,7 +336,7 @@ Type definitions for all core data structures.
 
 ### Playlist Types
 
-*Location:* *[src/core/types/Playlist.ts](src/core/types/Playlist.ts)*
+*Location:* *[src/core/types/Playlist.ts](../src/core/types/Playlist.ts)*
 
 | Type | Description | Key Properties |
 |------|-------------|----------------|
@@ -347,7 +346,7 @@ Type definitions for all core data structures.
 
 ### AudioProfile
 
-*Location:* *[src/core/types/AudioProfile.ts](src/core/types/AudioProfile.ts)*
+*Location:* *[src/core/types/AudioProfile.ts](../src/core/types/AudioProfile.ts)*
 
 Result of the `AudioAnalyzer`. Used to generate characters.
 
@@ -367,7 +366,7 @@ Result of the `AudioAnalyzer`. Used to generate characters.
 
 ### MusicClassificationProfile
 
-*Location:* *[src/core/types/AudioProfile.ts](src/core/types/AudioProfile.ts)*
+*Location:* *[src/core/types/AudioProfile.ts](../src/core/types/AudioProfile.ts)*
 
 Result of the `MusicClassifier`.
 
@@ -382,7 +381,7 @@ Result of the `MusicClassifier`.
 
 ### VibeMetrics
 
-*Location:* *[src/core/types/AudioProfile.ts](src/core/types/AudioProfile.ts)*
+*Location:* *[src/core/types/AudioProfile.ts](../src/core/types/AudioProfile.ts)*
 
 Quantitative vibe and engagement scores.
 
@@ -395,7 +394,7 @@ Quantitative vibe and engagement scores.
 
 ### ClassificationTag
 
-*Location:* *[src/core/types/AudioProfile.ts](src/core/types/AudioProfile.ts)*
+*Location:* *[src/core/types/AudioProfile.ts](../src/core/types/AudioProfile.ts)*
 
 Individual probability match for genre/mood.
 
@@ -406,7 +405,7 @@ Individual probability match for genre/mood.
 
 ### PitchAnalysisProfile
 
-*Location:* *[src/core/analysis/PitchAnalyzer.ts](src/core/analysis/PitchAnalyzer.ts)*
+*Location:* *[src/core/analysis/PitchAnalyzer.ts](../src/core/analysis/PitchAnalyzer.ts)*
 
 Result of the `PitchAnalyzer.analyze()` method. Contains per-frame pitch detection results, optional melody contour analysis, and summary statistics.
 
@@ -431,7 +430,7 @@ Result of the `PitchAnalyzer.analyze()` method. Contains per-frame pitch detecti
 
 ### PitchContour
 
-*Location:* *[src/core/analysis/PitchAnalyzer.ts](src/core/analysis/PitchAnalyzer.ts)*
+*Location:* *[src/core/analysis/PitchAnalyzer.ts](../src/core/analysis/PitchAnalyzer.ts)*
 
 Melody contour analysis result. Populated when `includeContour !== false`.
 
@@ -446,7 +445,7 @@ Melody contour analysis result. Populated when `includeContour !== false`.
 
 ### PitchContourSegment
 
-*Location:* *[src/core/analysis/PitchAnalyzer.ts](src/core/analysis/PitchAnalyzer.ts)*
+*Location:* *[src/core/analysis/PitchAnalyzer.ts](../src/core/analysis/PitchAnalyzer.ts)*
 
 A segment of a pitch contour with consistent direction.
 
@@ -461,7 +460,7 @@ A segment of a pitch contour with consistent direction.
 
 ### SamplingStrategy
 
-*Location:* *[src/core/analysis/AudioAnalyzer.ts](src/core/analysis/AudioAnalyzer.ts)*
+*Location:* *[src/core/analysis/AudioAnalyzer.ts](../src/core/analysis/AudioAnalyzer.ts)*
 
 Used by `analyzeTimeline` to determine how often to sample the audio.
 
@@ -472,7 +471,7 @@ Used by `analyzeTimeline` to determine how often to sample the audio.
 
 ### AudioTimelineEvent
 
-*Location:* *[src/core/types/AudioProfile.ts](src/core/types/AudioProfile.ts)*
+*Location:* *[src/core/types/AudioProfile.ts](../src/core/types/AudioProfile.ts)*
 
 Data point for a specific segment of audio.
 
@@ -495,7 +494,7 @@ Data point for a specific segment of audio.
 
 ### ColorPalette
 
-*Location:* *[src/core/types/AudioProfile.ts](src/core/types/AudioProfile.ts)*
+*Location:* *[src/core/types/AudioProfile.ts](../src/core/types/AudioProfile.ts)*
 
 Defines a color scheme derived from image analysis using k-means clustering.
 
@@ -513,7 +512,7 @@ Defines a color scheme derived from image analysis using k-means clustering.
 
 ### FrequencyBands
 
-*Location:* *[src/core/types/AudioProfile.ts](src/core/types/AudioProfile.ts)*
+*Location:* *[src/core/types/AudioProfile.ts](../src/core/types/AudioProfile.ts)*
 
 Audio frequency band separation for analysis. Rebalanced v2 ranges prevent treble dominance.
 
@@ -525,7 +524,7 @@ Audio frequency band separation for analysis. Rebalanced v2 ranges prevent trebl
 
 ### Character Types
 
-*Location:* *[src/core/types/Character.ts](src/core/types/Character.ts)*
+*Location:* *[src/core/types/Character.ts](../src/core/types/Character.ts)*
 
 #### Race
 
@@ -610,7 +609,7 @@ Standard D&D 5e skills:
 
 #### ProficiencyLevel
 
-*Location:* *[src/core/types/Character.ts](src/core/types/Character.ts)*
+*Location:* *[src/core/types/Character.ts](../src/core/types/Character.ts)*
 
 Skill proficiency levels:
 
@@ -622,7 +621,7 @@ Skill proficiency levels:
 
 #### GameMode
 
-*Location:* *[src/core/types/Character.ts](src/core/types/Character.ts)*
+*Location:* *[src/core/types/Character.ts](../src/core/types/Character.ts)*
 
 Character progression rules:
 
@@ -633,7 +632,7 @@ Character progression rules:
 
 #### Attack
 
-*Location:* *[src/core/types/Character.ts](src/core/types/Character.ts)*
+*Location:* *[src/core/types/Character.ts](../src/core/types/Character.ts)*
 
 *Also known as: Weapon attack, combat action*
 
@@ -653,7 +652,7 @@ Combat attack representation.
 
 #### Spell
 
-*Location:* *[src/core/types/Character.ts](src/core/types/Character.ts)*
+*Location:* *[src/core/types/Character.ts](../src/core/types/Character.ts)*
 
 Unified spell representation for casting. Supports both player spells (with `damage_dice`, `saving_throw`) and enemy spells (with `damage`, `save`, `tags`). `SpellCaster` handles both naming conventions via fallback (e.g., `spell.damage_dice ?? spell.damage`).
 
@@ -716,7 +715,7 @@ Used by `CombatAI` for spell selection and by `SpellCaster` for status effect de
 
 #### AbilityScores
 
-*Location:* *[src/core/types/Character.ts](src/core/types/Character.ts)*
+*Location:* *[src/core/types/Character.ts](../src/core/types/Character.ts)*
 
 The six ability scores with optional aliases.
 
@@ -734,7 +733,7 @@ The six ability scores with optional aliases.
 
 ### CharacterSheet
 
-*Location:* *[src/core/types/Character.ts](src/core/types/Character.ts)*
+*Location:* *[src/core/types/Character.ts](../src/core/types/Character.ts)*
 
 The complete D&D 5e character object. This is the core data structure returned by `CharacterGenerator.generate()`.
 
@@ -774,9 +773,9 @@ Three related types for equipment and inventory management.
 
 | Type | Location | Description |
 |------|----------|-------------|
-| **InventoryItem** | *[src/core/generation/EquipmentGenerator.ts](src/core/generation/EquipmentGenerator.ts)* | Basic inventory: name, quantity, equipped flag |
-| **EnhancedInventoryItem** | *[src/core/types/Equipment.ts](src/core/types/Equipment.ts)* | Adds: modifications, templateId, instanceId, tags (for enchantments, per-instance tracking, combat item filtering) |
-| **CharacterEquipment** | *[src/core/types/Equipment.ts](src/core/types/Equipment.ts)* | Container: weapons[], armor[], items[], totalWeight, equippedWeight |
+| **InventoryItem** | *[src/core/generation/EquipmentGenerator.ts](../src/core/generation/EquipmentGenerator.ts)* | Basic inventory: name, quantity, equipped flag |
+| **EnhancedInventoryItem** | *[src/core/types/Equipment.ts](../src/core/types/Equipment.ts)* | Adds: modifications, templateId, instanceId, tags (for enchantments, per-instance tracking, combat item filtering) |
+| **CharacterEquipment** | *[src/core/types/Equipment.ts](../src/core/types/Equipment.ts)* | Container: weapons[], armor[], items[], totalWeight, equippedWeight |
 
 **Key differences:**
 - `InventoryItem` - Legacy/compatibility type
@@ -785,7 +784,7 @@ Three related types for equipment and inventory management.
 
 ### CharacterAppearance
 
-*Location:* *[src/core/generation/AppearanceGenerator.ts](src/core/generation/AppearanceGenerator.ts)*
+*Location:* *[src/core/generation/AppearanceGenerator.ts](../src/core/generation/AppearanceGenerator.ts)*
 
 Visual appearance details for a character.
 
@@ -804,7 +803,7 @@ Visual appearance details for a character.
 
 ### EnvironmentalContext
 
-*Location:* *[src/core/types/Environmental.ts](src/core/types/Environmental.ts)*
+*Location:* *[src/core/types/Environmental.ts](../src/core/types/Environmental.ts)*
 
 *Also known as: Environmental sensors, IRL sensors, real-world context*
 
@@ -823,7 +822,7 @@ Aggregated environmental sensor data that provides XP modifiers based on real-wo
 
 ### GeolocationData
 
-*Location:* *[src/core/types/Environmental.ts](src/core/types/Environmental.ts)*
+*Location:* *[src/core/types/Environmental.ts](../src/core/types/Environmental.ts)*
 
 GPS position and movement data.
 
@@ -839,7 +838,7 @@ GPS position and movement data.
 
 ### MotionData
 
-*Location:* *[src/core/types/Environmental.ts](src/core/types/Environmental.ts)*
+*Location:* *[src/core/types/Environmental.ts](../src/core/types/Environmental.ts)*
 
 Device motion and acceleration data from accelerometer/gyroscope.
 
@@ -853,7 +852,7 @@ Device motion and acceleration data from accelerometer/gyroscope.
 
 ### WeatherData
 
-*Location:* *[src/core/types/Environmental.ts](src/core/types/Environmental.ts)*
+*Location:* *[src/core/types/Environmental.ts](../src/core/types/Environmental.ts)*
 
 Current weather conditions from OpenWeatherMap API.
 
@@ -873,7 +872,7 @@ Current weather conditions from OpenWeatherMap API.
 
 *Also known as: Weather forecast*
 
-*Location:* *[src/core/types/Environmental.ts](src/core/types/Environmental.ts)*
+*Location:* *[src/core/types/Environmental.ts](../src/core/types/Environmental.ts)*
 
 Weather forecast data for future time periods.
 
@@ -893,7 +892,7 @@ Weather forecast data for future time periods.
 
 *Also known as: Sensor status, sensor health, sensor diagnostics*
 
-*Location:* *[src/core/types/Environmental.ts](src/core/types/Environmental.ts)*
+*Location:* *[src/core/types/Environmental.ts](../src/core/types/Environmental.ts)*
 
 | Type | Description |
 |------|-------------|
@@ -902,7 +901,7 @@ Weather forecast data for future time periods.
 
 ### Sensor Status & Monitoring
 
-*Location:* *[src/core/types/Environmental.ts](src/core/types/Environmental.ts)*
+*Location:* *[src/core/types/Environmental.ts](../src/core/types/Environmental.ts)*
 
 | Interface | Description |
 |-----------|-------------|
@@ -918,7 +917,7 @@ Weather forecast data for future time periods.
 
 *Also known as: Extreme weather, weather events*
 
-*Location:* *[src/core/sensors/WeatherAPIClient.ts](src/core/sensors/WeatherAPIClient.ts)*
+*Location:* *[src/core/sensors/WeatherAPIClient.ts](../src/core/sensors/WeatherAPIClient.ts)*
 
 Severe weather event that provides XP bonus.
 
@@ -936,7 +935,7 @@ Severe weather event that provides XP bonus.
 
 *Also known as: Game detection, gaming activity, Steam integration*
 
-*Location:* *[src/core/types/Progression.ts](src/core/types/Progression.ts)*
+*Location:* *[src/core/types/Progression.ts](../src/core/types/Progression.ts)*
 
 Steam gaming activity data.
 
@@ -956,7 +955,7 @@ Steam gaming activity data.
 
 ### Combat Types
 
-*Location:* *[src/core/types/Combat.ts](src/core/types/Combat.ts)*
+*Location:* *[src/core/types/Combat.ts](../src/core/types/Combat.ts)*
 
 Core D&D 5e-inspired turn-based combat type definitions.
 
@@ -1077,7 +1076,7 @@ Configuration for custom combat loot rewards.
 
 *Also known as: Loot config, rewards*
 
-*Location:* *[src/core/types/Combat.ts](src/core/types/Combat.ts)*
+*Location:* *[src/core/types/Combat.ts](../src/core/types/Combat.ts)*
 
 | Property | Type | Description |
 |----------|------|-------------|
@@ -1086,7 +1085,7 @@ Configuration for custom combat loot rewards.
 
 #### Additional Combat Types
 
-*Location:* *[src/core/types/Combat.ts](src/core/types/Combat.ts)*
+*Location:* *[src/core/types/Combat.ts](../src/core/types/Combat.ts)*
 
 | Type | Description |
 |------|-------------|
@@ -1103,7 +1102,7 @@ Configuration for custom combat loot rewards.
 
 Final combat result produced by `getCombatResult()`.
 
-*Location:* *[src/core/types/Combat.ts](src/core/types/Combat.ts)*
+*Location:* *[src/core/types/Combat.ts](../src/core/types/Combat.ts)*
 
 | Property | Type | Description |
 |----------|------|-------------|
@@ -1127,7 +1126,7 @@ The `CombatInstance` interface (see [CombatInstance](#combatinstance)) also has 
 
 **InitiativeResult**
 
-*Location:* *[src/core/combat/InitiativeRoller.ts](src/core/combat/InitiativeRoller.ts)*
+*Location:* *[src/core/combat/InitiativeRoller.ts](../src/core/combat/InitiativeRoller.ts)*
 
 | Property | Type | Description |
 |----------|------|-------------|
@@ -1138,7 +1137,7 @@ The `CombatInstance` interface (see [CombatInstance](#combatinstance)) also has 
 
 **AttackResult**
 
-*Location:* *[src/core/combat/AttackResolver.ts](src/core/combat/AttackResolver.ts)*
+*Location:* *[src/core/combat/AttackResolver.ts](../src/core/combat/AttackResolver.ts)*
 
 | Property | Type | Description |
 |----------|------|-------------|
@@ -1152,7 +1151,7 @@ The `CombatInstance` interface (see [CombatInstance](#combatinstance)) also has 
 
 **AttackSimulationResult**
 
-*Location:* *[src/core/combat/AttackResolver.ts](src/core/combat/AttackResolver.ts)*
+*Location:* *[src/core/combat/AttackResolver.ts](../src/core/combat/AttackResolver.ts)*
 
 | Property | Type | Description |
 |----------|------|-------------|
@@ -1169,7 +1168,7 @@ The `CombatInstance` interface (see [CombatInstance](#combatinstance)) also has 
 
 **SpellSlots**
 
-*Location:* *[src/core/generation/SpellManager.ts](src/core/generation/SpellManager.ts)*
+*Location:* *[src/core/generation/SpellManager.ts](../src/core/generation/SpellManager.ts)*
 
 | Property | Type | Description |
 |----------|------|-------------|
@@ -1199,7 +1198,7 @@ Magical: `necrotic` | `radiant` | `psychic` | `force`
 
 #### Hashing & Seeds
 
-*Location:* *[src/utils/hash.ts](src/utils/hash.ts)*
+*Location:* *[src/utils/hash.ts](../src/utils/hash.ts)*
 
 Functions for deterministic seed generation and hashing from blockchain data.
 
@@ -1212,7 +1211,7 @@ Functions for deterministic seed generation and hashing from blockchain data.
 
 #### SeededRNG
 
-*Location:* *[src/utils/random.ts](src/utils/random.ts)*
+*Location:* *[src/utils/random.ts](../src/utils/random.ts)*
 
 Deterministic random number generator for reproducible results. The same seed always produces the same sequence of random values.
 
@@ -1230,7 +1229,7 @@ Deterministic random number generator for reproducible results. The same seed al
 
 *Also known as: Zod schemas, runtime validators, type validation*
 
-*Location:* *[src/utils/validators.ts](src/utils/validators.ts)*
+*Location:* *[src/utils/validators.ts](../src/utils/validators.ts)*
 
 Zod schemas for runtime type validation. Use `safeParse()` for validation.
 
@@ -1247,7 +1246,7 @@ Zod schemas for runtime type validation. Use `safeParse()` for validation.
 
 #### Logging
 
-*Location:* *[src/utils/logger.ts](src/utils/logger.ts)*
+*Location:* *[src/utils/logger.ts](../src/utils/logger.ts)*
 
 Centralized logging utility with configurable log levels and diagnostic modes.
 
@@ -1287,11 +1286,11 @@ Centralized logging utility with configurable log levels and diagnostic modes.
 | `Logger.disableDiagnosticMode()` | `void` | Disable diagnostic mode |
 | `Logger.isDiagnosticMode()` | `boolean` | Check if diagnostic mode is enabled |
 
-Status events (`logger.status()` / sinks) carry structured progress from long-running flows — the Arweave gateway resolution chain emits every step (`gateway.probe.start`, `gateway.probe.result`, `gateway.chain.resolved`, …) and model fetching emits `model.fetch`. See [GATEWAY_RESOLUTION.md](features/GATEWAY_RESOLUTION.md) → Status Events for the subscription example and the full event contract.
+Status events (`logger.status()` / sinks) carry structured progress from long-running flows — the Arweave gateway resolution chain emits every step (`gateway.probe.start`, `gateway.probe.result`, `gateway.chain.resolved`, …) and model fetching emits `model.fetch`. See [GATEWAY_RESOLUTION.md](features/core/GATEWAY_RESOLUTION.md) → Status Events for the subscription example and the full event contract.
 
 **Types**
 
-*Location:* *[src/utils/logger.ts](src/utils/logger.ts)*
+*Location:* *[src/utils/logger.ts](../src/utils/logger.ts)*
 
 | Type | Description |
 |------|-------------|
@@ -1302,7 +1301,7 @@ Status events (`logger.status()` / sinks) carry structured progress from long-ru
 
 #### ImageValidator
 
-*Location:* *[src/core/utils/ImageValidator.ts](src/core/utils/ImageValidator.ts)*
+*Location:* *[src/core/utils/ImageValidator.ts](../src/core/utils/ImageValidator.ts)*
 
 *Also known as: Image URL validator, icon validator, image field validation*
 
@@ -1325,7 +1324,7 @@ Validates icon and image URL fields for all entity types. Ensures URLs follow al
 
 #### Sensor Dashboard
 
-*Location:* *[src/utils/sensorDashboard.ts](src/utils/sensorDashboard.ts)*
+*Location:* *[src/utils/sensorDashboard.ts](../src/utils/sensorDashboard.ts)*
 
 Diagnostic tool for visual console output during development and debugging. Displays sensor status, health indicators, cache statistics, performance metrics, and recent failures.
 
@@ -1339,7 +1338,7 @@ Diagnostic tool for visual console output during development and debugging. Disp
 
 **Types**
 
-*Location:* *[src/utils/sensorDashboard.ts](src/utils/sensorDashboard.ts)*
+*Location:* *[src/utils/sensorDashboard.ts](../src/utils/sensorDashboard.ts)*
 
 | Type | Description |
 |------|-------------|
@@ -1349,7 +1348,7 @@ Diagnostic tool for visual console output during development and debugging. Disp
 
 ### Game Data Reference
 
-*Location:* *[src/utils/constants.ts](src/utils/constants.ts)*
+*Location:* *[src/utils/constants.ts](../src/utils/constants.ts)*
 
 *Also known as: Game constants, RPG data, D&D 5e data*
 
@@ -1373,19 +1372,19 @@ Barbarian, Bard, Cleric, Druid, Fighter, Monk, Paladin, Ranger, Rogue, Sorcerer,
 
 | Constant | Description | Source |
 |----------|-------------|--------|
-| `RACE_DATA` | Ability bonuses, speed, traits for each race | *[src/utils/constants.ts](src/utils/constants.ts)* |
-| `CLASS_DATA` | Hit dice, saving throws, skill options for each class | *[src/utils/constants.ts](src/utils/constants.ts)* |
-| `XP_THRESHOLDS` | Level (1-20) to XP required mapping | *[src/utils/constants.ts](src/utils/constants.ts)* |
-| `SPELL_DATABASE` | D&D 5e spells with details | *[src/utils/constants.ts](src/utils/constants.ts)* |
-| `DEFAULT_EQUIPMENT` | Weapons, armor, items stats (201 items) | *[src/utils/equipmentConstants.ts](src/utils/equipmentConstants.ts)* |
-| `MAGIC_ITEMS` | Example magic items (34 items) | *[src/utils/equipmentConstants.ts](src/utils/equipmentConstants.ts)* |
-| `ITEM_CREATION_TEMPLATES` | Templates for enchanting equipment (9 templates) | *[src/utils/equipmentConstants.ts](src/utils/equipmentConstants.ts)* |
-| `ENCHANTMENT_LIBRARY` | All enchantments and curses organized by category | *[src/utils/equipmentConstants.ts](src/utils/equipmentConstants.ts)* |
-| `CLASS_STARTING_EQUIPMENT` | Starting equipment by class (12 classes) | *[src/utils/equipmentConstants.ts](src/utils/equipmentConstants.ts)* |
+| `RACE_DATA` | Ability bonuses, speed, traits for each race | *[src/utils/constants.ts](../src/utils/constants.ts)* |
+| `CLASS_DATA` | Hit dice, saving throws, skill options for each class | *[src/utils/constants.ts](../src/utils/constants.ts)* |
+| `XP_THRESHOLDS` | Level (1-20) to XP required mapping | *[src/utils/constants.ts](../src/utils/constants.ts)* |
+| `SPELL_DATABASE` | D&D 5e spells with details | *[src/utils/constants.ts](../src/utils/constants.ts)* |
+| `DEFAULT_EQUIPMENT` | Weapons, armor, items stats (201 items) | *[src/utils/equipmentConstants.ts](../src/utils/equipmentConstants.ts)* |
+| `MAGIC_ITEMS` | Example magic items (34 items) | *[src/utils/equipmentConstants.ts](../src/utils/equipmentConstants.ts)* |
+| `ITEM_CREATION_TEMPLATES` | Templates for enchanting equipment (9 templates) | *[src/utils/equipmentConstants.ts](../src/utils/equipmentConstants.ts)* |
+| `ENCHANTMENT_LIBRARY` | All enchantments and curses organized by category | *[src/utils/equipmentConstants.ts](../src/utils/equipmentConstants.ts)* |
+| `CLASS_STARTING_EQUIPMENT` | Starting equipment by class (12 classes) | *[src/utils/equipmentConstants.ts](../src/utils/equipmentConstants.ts)* |
 
 #### Helper Functions
 
-*Location:* *[src/utils/constants.ts](src/utils/constants.ts)*
+*Location:* *[src/utils/constants.ts](../src/utils/constants.ts)*
 
 *Also known as: Data lookup functions, game data getters*
 
@@ -1403,7 +1402,7 @@ Retrieves data from default constants and custom extensions registered via Exten
 
 **RaceDataEntry**
 
-*Location:* *[src/utils/constants.ts](src/utils/constants.ts)* (31-43)
+*Location:* *[src/utils/constants.ts](../src/utils/constants.ts)* (31-43)
 
 *Also known as: Race definition, racial stats*
 
@@ -1418,7 +1417,7 @@ Retrieves data from default constants and custom extensions registered via Exten
 
 **ClassDataEntry**
 
-*Location:* *[src/utils/constants.ts](src/utils/constants.ts)* (243-342)
+*Location:* *[src/utils/constants.ts](../src/utils/constants.ts)* (243-342)
 
 *Also known as: Class definition, job stats*
 
@@ -1445,7 +1444,7 @@ Retrieves data from default constants and custom extensions registered via Exten
 
 Skills, spells, and features can have prerequisites: base skills/spells/features, ability scores, minimum level, class/race requirements, or custom conditions.
 
-**See [features/PREREQUISITES.md](features/PREREQUISITES.md)** for complete guide and examples.
+**See [features/PREREQUISITES.md](features/game/PREREQUISITES.md)** for complete guide and examples.
 
 #### Type Helper Functions
 
@@ -1462,7 +1461,7 @@ Skills, spells, and features can have prerequisites: base skills/spells/features
 
 ### PlaylistParser
 
-*Location:* *[src/core/parser/PlaylistParser.ts](src/core/parser/PlaylistParser.ts)*
+*Location:* *[src/core/parser/PlaylistParser.ts](../src/core/parser/PlaylistParser.ts)*
 
 Converts raw JSON data (Arweave) into standardized `ServerlessPlaylist` objects.
 
@@ -1485,7 +1484,7 @@ Converts raw JSON data (Arweave) into standardized `ServerlessPlaylist` objects.
 
 #### Helper: `MetadataExtractor`
 
-*Location:* *[src/core/parser/MetadataExtractor.ts](src/core/parser/MetadataExtractor.ts)*
+*Location:* *[src/core/parser/MetadataExtractor.ts](../src/core/parser/MetadataExtractor.ts)*
 
 *Also known as: Metadata parser, field extractor*
 
@@ -1515,7 +1514,7 @@ Extracts metadata fields from playlist track data. All methods are static.
 
 ### Playlist Utilities
 
-*Location:* *[src/utils/playlistUtils.ts](src/utils/playlistUtils.ts)*
+*Location:* *[src/utils/playlistUtils.ts](../src/utils/playlistUtils.ts)*
 
 Simple functions that return arrays of basic data from playlists. Works with both parsed (`ServerlessPlaylist`) and raw (`RawArweavePlaylist`) formats.
 
@@ -1555,7 +1554,7 @@ Simple functions that return arrays of basic data from playlists. Works with bot
 
 #### Types
 
-*Location:* *[src/utils/playlistUtils.ts](src/utils/playlistUtils.ts)*
+*Location:* *[src/utils/playlistUtils.ts](../src/utils/playlistUtils.ts)*
 
 | Type | Description |
 |------|-------------|
@@ -1568,13 +1567,13 @@ Simple functions that return arrays of basic data from playlists. Works with bot
 
 ### Track Extras
 
-*Location:* *[src/core/parser/TrackExtras.ts](src/core/parser/TrackExtras.ts)*
+*Location:* *[src/core/parser/TrackExtras.ts](../src/core/parser/TrackExtras.ts)*
 
 *Also known as: Stems and mixes, track extras, mix conditions*
 
 Extracts stem tracks and alternate mixes from parsed track metadata, and evaluates mix conditions against environmental sensor data and app state.
 
-For supported condition types, usage examples, and the full workflow, see [PLAYLIST_PARSING.md — Track Extras](features/PLAYLIST_PARSING.md#track-extras-stems-mixes-and-conditions).
+For supported condition types, usage examples, and the full workflow, see [PLAYLIST_PARSING.md — Track Extras](features/core/PLAYLIST_PARSING.md#track-extras-stems-mixes-and-conditions).
 
 #### Types
 
@@ -1611,13 +1610,13 @@ For supported condition types, usage examples, and the full workflow, see [PLAYL
 
 ### IPFS URL Utilities
 
-*Location:* *[src/utils/ipfsUtils.ts](src/utils/ipfsUtils.ts)*
+*Location:* *[src/utils/ipfsUtils.ts](../src/utils/ipfsUtils.ts)*
 
 *Also known as: IPFS resolver, IPFS detection*
 
 Detects IPFS URLs across multiple formats (native scheme, gateway URLs, subdomain) and resolves them to a specific gateway host.
 
-For supported URL formats, known gateway hosts, and usage examples, see [GATEWAY_RESOLUTION.md — IPFS URL Utilities](features/GATEWAY_RESOLUTION.md#ipfs-url-utilities).
+For supported URL formats, known gateway hosts, and usage examples, see [GATEWAY_RESOLUTION.md — IPFS URL Utilities](features/core/GATEWAY_RESOLUTION.md#ipfs-url-utilities).
 
 #### Constants
 
@@ -1636,7 +1635,7 @@ For supported URL formats, known gateway hosts, and usage examples, see [GATEWAY
 
 ### AudioAnalyzer
 
-*Location:* *[src/core/analysis/AudioAnalyzer.ts](src/core/analysis/AudioAnalyzer.ts)*
+*Location:* *[src/core/analysis/AudioAnalyzer.ts](../src/core/analysis/AudioAnalyzer.ts)*
 
 *Also known as: Audio fingerprinting, frequency analysis, sonic analyzer*
 
@@ -1662,7 +1661,7 @@ Extracts sonic fingerprints from audio files using Web Audio API. Analyzes frequ
 
 ### MusicClassifier
 
-*Location:* *[src/core/analysis/MusicClassifier.ts](src/core/analysis/MusicClassifier.ts)*
+*Location:* *[src/core/analysis/MusicClassifier.ts](../src/core/analysis/MusicClassifier.ts)*
 
 *Also known as: ML audio classifier, music analyzer*
 
@@ -1682,11 +1681,11 @@ Deep semantic analysis of music including genre, mood, and vibe metrics using mu
 | `analysisDurationSeconds` | number | — | Analyze only a segment of the song (e.g., 30 seconds). Full song when not set |
 | `analysisStartPosition` | number | `0.5` | Position within song to start analysis (0.0–1.0). Only applies when `analysisDurationSeconds` is set |
 
-For complete type definitions (`ModelConfig`, `SingleStepModelConfig`, `TwoStepModelConfig`, `ModelArchitecture`, `GenreListType`, `GenrePreset`, `MoodPreset`, `DanceabilityPreset`, `ClassifierPreset`), see [src/core/analysis/MusicClassifier.ts:15-122](src/core/analysis/MusicClassifier.ts#L15-L122).
+For complete type definitions (`ModelConfig`, `SingleStepModelConfig`, `TwoStepModelConfig`, `ModelArchitecture`, `GenreListType`, `GenrePreset`, `MoodPreset`, `DanceabilityPreset`, `ClassifierPreset`), see [src/core/analysis/MusicClassifier.ts:15-122](../src/core/analysis/MusicClassifier.ts#L15-L122).
 
 #### DEFAULT_ARWEAVE_MODELS
 
-Pre-configured Arweave-hosted models for zero-setup usage (see [source](src/core/analysis/MusicClassifier.ts#L379-L395)):
+Pre-configured Arweave-hosted models for zero-setup usage (see [source](../src/core/analysis/MusicClassifier.ts#L379-L395)):
 
 | Model | Architecture | Genre/Mood Type |
 |-------|--------------|-----------------|
@@ -1722,7 +1721,7 @@ Instead of providing raw model URLs, use preset names to select pre-configured m
 
 #### Architecture & Mel Bands
 
-Different architectures require different mel-band configurations (see [`ModelArchitecture`](src/core/analysis/MusicClassifier.ts#L15-L24)):
+Different architectures require different mel-band configurations (see [`ModelArchitecture`](../src/core/analysis/MusicClassifier.ts#L15-L24)):
 
 | Architecture | Mel Bands | Use Case |
 |--------------|-----------|----------|
@@ -1733,7 +1732,7 @@ Different architectures require different mel-band configurations (see [`ModelAr
 
 #### Genre Label Detection
 
-Genre models auto-detect their taxonomy from URL keywords (see [`GenreListType`](src/core/analysis/MusicClassifier.ts#L26-L35)):
+Genre models auto-detect their taxonomy from URL keywords (see [`GenreListType`](../src/core/analysis/MusicClassifier.ts#L26-L35)):
 
 | URL Keyword | Genre List | Count |
 |-------------|------------|-------|
@@ -1788,7 +1787,7 @@ The engine includes a built-in Arweave gateway manager (`arweaveGatewayManager`)
 
 **Gateway resolution strategy:** Sequential fallback — the original URL's host first, then the persisted gateway from localStorage, then arweave.net, then the remaining static gateways raced in parallel, then AR.IO Wayfinder (wider pool via `FastestPingRoutingStrategy` + `RandomRoutingStrategy` fallback). Each gateway is verified with a real fetch before being used. Dead persisted gateways are cleared automatically.
 
-**Wayfinder configuration:** Uses `NetworkGatewaysProvider` (top 50 gateways by `weights.compositeWeight` — AR.IO's protocol-level composite of performance, tenure, stake, and observer behavior) as the primary candidate pool with `FastestPingRoutingStrategy` (3s timeout). Falls back to a wider pool of 100 gateways via `RandomRoutingStrategy`. Requires both `@ar.io/wayfinder-core` and `@ar.io/sdk`. See [GATEWAY_RESOLUTION.md](./features/GATEWAY_RESOLUTION.md#tuning-the-gateway-pool) for the full list of `sortBy` options and routing strategy alternatives.
+**Wayfinder configuration:** Uses `NetworkGatewaysProvider` (top 50 gateways by `weights.compositeWeight` — AR.IO's protocol-level composite of performance, tenure, stake, and observer behavior) as the primary candidate pool with `FastestPingRoutingStrategy` (3s timeout). Falls back to a wider pool of 100 gateways via `RandomRoutingStrategy`. Requires both `@ar.io/wayfinder-core` and `@ar.io/sdk`. See [GATEWAY_RESOLUTION.md](features/core/GATEWAY_RESOLUTION.md#tuning-the-gateway-pool) for the full list of `sortBy` options and routing strategy alternatives.
 
 **Solana RPC dependency:** The ar.io SDK reads the gateway registry from Solana, so Wayfinder needs a Solana RPC URL. The default is `https://solana-rpc.publicnode.com` — public, CORS-enabled, no signup required, but rate-limited. For production use, override via the `solanaRpcUrl` config option with a dedicated RPC (Helius, QuickNode, Triton, Alchemy, etc.). **Do not use `https://api.mainnet-beta.solana.com`** — Solana Labs blocks browser-origin requests with HTTP 403, which breaks Wayfinder entirely.
 
@@ -1799,7 +1798,7 @@ The engine includes a built-in Arweave gateway manager (`arweaveGatewayManager`)
 | Method | Description |
 |--------|-------------|
 | `resolveUrl(url, signal?)` | Resolve an Arweave URL to a working gateway URL. Supports `AbortSignal` for cancellation. |
-| `fetchArweaveVerified(url, options)` | Corruption-aware fetch for arweave.net's AO multipart-envelope bug. Fetches real bytes, runs the caller's `validate`, and only on failure sniffs for the envelope — then recovers via `/raw/` (same host first, then arweave.net / a mirror, max 2 hosts), records an `AoExtraDataFinding`, and emits `gateway.ao-extra-data`. Sticky session verdicts make later fetches go straight to raw until the 24h TTL expires. See [GATEWAY_RESOLUTION.md — AO extra-data verified fetch](features/GATEWAY_RESOLUTION.md#ao-extra-data-verified-fetch). |
+| `fetchArweaveVerified(url, options)` | Corruption-aware fetch for arweave.net's AO multipart-envelope bug. Fetches real bytes, runs the caller's `validate`, and only on failure sniffs for the envelope — then recovers via `/raw/` (same host first, then arweave.net / a mirror, max 2 hosts), records an `AoExtraDataFinding`, and emits `gateway.ao-extra-data`. Sticky session verdicts make later fetches go straight to raw until the 24h TTL expires. See [GATEWAY_RESOLUTION.md — AO extra-data verified fetch](features/core/GATEWAY_RESOLUTION.md#ao-extra-data-verified-fetch). |
 | `getExtraDataFindings()` | AO extra-data detection records, newest first (bounded 50). Also on `getDiagnostics().extraDataFindings`. |
 | `reportGatewayFailure(url, options?)` | Report a failed fetch. Options: `{ signal?, reason?: 'load-error' \| 'user-cancel-slow' \| 'user-cancel-fast', excludeHost? }`. Fast user cancels preserve the active gateway. `excludeHost` skips a specific gateway during retry. |
 | `reportFetchSuccess(timingMs)` | Feed timing data back to the manager. Resets the slow-response counter on fast fetches; increments it on slow ones. Triggers proactive rotation after `maxSlowResponses` consecutive slow fetches. |
@@ -1815,10 +1814,10 @@ The engine includes a built-in Arweave gateway manager (`arweaveGatewayManager`)
 | `slowResponseThreshold` | `number` | `8000` | Threshold above which a fetch is "slow" (ms) |
 | `maxSlowResponses` | `number` | `3` | Consecutive slow responses before proactive gateway rotation |
 | `solanaRpcUrl` | `string` | `https://solana-rpc.publicnode.com` | Solana RPC URL for the ar.io SDK gateway registry. Override with a dedicated RPC (Helius, QuickNode, etc.) for production. |
-| `wayfinderSortBy` | `WayfinderSortBy` | `weights.compositeWeight` | How AR.IO ranks gateways before building the Wayfinder pool. See [Tuning the Gateway Pool](./features/GATEWAY_RESOLUTION.md#tuning-the-gateway-pool). |
+| `wayfinderSortBy` | `WayfinderSortBy` | `weights.compositeWeight` | How AR.IO ranks gateways before building the Wayfinder pool. See [Tuning the Gateway Pool](features/core/GATEWAY_RESOLUTION.md#tuning-the-gateway-pool). |
 | `wayfinderPrimaryLimit` | `number` | `50` | Primary (FastestPing) Wayfinder pool size. |
 | `wayfinderFallbackLimit` | `number` | `100` | Fallback (Random) Wayfinder pool size. |
-| `wayfinderStrategy` | `WayfinderStrategy` | `composite-ping-random` | Wayfinder routing strategy preset. See [Wayfinder Strategy Presets](./features/GATEWAY_RESOLUTION.md#wayfinder-strategy-presets). |
+| `wayfinderStrategy` | `WayfinderStrategy` | `composite-ping-random` | Wayfinder routing strategy preset. See [Wayfinder Strategy Presets](features/core/GATEWAY_RESOLUTION.md#wayfinder-strategy-presets). |
 
 **Persisted gateway:** The active gateway is saved to `localStorage` with a 2-hour TTL. Expired persisted gateways are ignored on the next session, forcing fresh discovery.
 
@@ -1828,13 +1827,13 @@ All model loading includes exponential backoff retries (1s, 2s, 4s) on transient
 
 ### PitchAnalyzer
 
-*Location:* *[src/core/analysis/PitchAnalyzer.ts](src/core/analysis/PitchAnalyzer.ts)*
+*Location:* *[src/core/analysis/PitchAnalyzer.ts](../src/core/analysis/PitchAnalyzer.ts)*
 
 *Also known as: pitch analysis, standalone pitch detection, full-track pitch*
 
 Full-track pitch detection that operates on raw audio with zero dependency on beat detection or rhythm generation. Returns per-frame pitch results, melody contour analysis, and summary statistics.
 
-**For comprehensive documentation including usage examples, see [features/AUDIO_ANALYSIS.md](features/AUDIO_ANALYSIS.md#pitch-analysis)**
+**For comprehensive documentation including usage examples, see [features/AUDIO_ANALYSIS.md](features/audio/AUDIO_ANALYSIS.md#pitch-analysis)**
 
 #### Constructor Options
 
@@ -1869,7 +1868,7 @@ Use `PitchAnalyzer` when you need pitch analysis without rhythm generation. Use 
 
 *Also known as: Color palette extractor, dominant colors, k-means color analyzer*
 
-*Location:* *[src/core/analysis/ColorExtractor.ts](src/core/analysis/ColorExtractor.ts)*
+*Location:* *[src/core/analysis/ColorExtractor.ts](../src/core/analysis/ColorExtractor.ts)*
 
 Extracts dominant colors from image URLs using K-Means clustering (k=4) with Median Cut fallback.
 
@@ -1881,7 +1880,7 @@ Extracts dominant colors from image URLs using K-Means clustering (k=4) with Med
 
 *Also known as: Frequency band separator, FFT band analyzer*
 
-*Location:* *[src/core/analysis/SpectrumScanner.ts](src/core/analysis/SpectrumScanner.ts)*
+*Location:* *[src/core/analysis/SpectrumScanner.ts](../src/core/analysis/SpectrumScanner.ts)*
 
 Separates raw frequency data into bands using rebalanced v2 ranges (prevents treble dominance).
 
@@ -1894,7 +1893,7 @@ Separates raw frequency data into bands using rebalanced v2 ranges (prevents tre
 
 ### CharacterGenerator
 
-*Location:* *[src/core/generation/CharacterGenerator.ts](src/core/generation/CharacterGenerator.ts)*
+*Location:* *[src/core/generation/CharacterGenerator.ts](../src/core/generation/CharacterGenerator.ts)*
 
 *Also known as: Character builder, hero generator, PC creator, D&D character generator*
 
@@ -1935,13 +1934,13 @@ Creates deterministic D&D 5e character sheets from a seed and audio profile.
 
 | Type | Source | Description |
 |------|--------|-------------|
-| `CharacterSheet` | *[src/core/types/Character.ts](src/core/types/Character.ts)* | Complete character data structure |
-| `CharacterGeneratorOptions` | *[src/core/generation/CharacterGenerator.ts](src/core/generation/CharacterGenerator.ts)* | Generation options interface |
-| `CharacterGeneratorExtensions` | *[src/core/generation/CharacterGenerator.ts](src/core/generation/CharacterGenerator.ts)* | Custom content extensions |
+| `CharacterSheet` | *[src/core/types/Character.ts](../src/core/types/Character.ts)* | Complete character data structure |
+| `CharacterGeneratorOptions` | *[src/core/generation/CharacterGenerator.ts](../src/core/generation/CharacterGenerator.ts)* | Generation options interface |
+| `CharacterGeneratorExtensions` | *[src/core/generation/CharacterGenerator.ts](../src/core/generation/CharacterGenerator.ts)* | Custom content extensions |
 
 #### Helper: `RaceSelector`
 
-*Location:* *[src/core/generation/RaceSelector.ts](src/core/generation/RaceSelector.ts)*
+*Location:* *[src/core/generation/RaceSelector.ts](../src/core/generation/RaceSelector.ts)*
 
 *Also known as: Race picker, ancestry selector*
 
@@ -1955,7 +1954,7 @@ Deterministically selects a race based on the seed.
 
 #### Helper: `ClassSuggester`
 
-*Location:* *[src/core/generation/ClassSuggester.ts](src/core/generation/ClassSuggester.ts)*
+*Location:* *[src/core/generation/ClassSuggester.ts](../src/core/generation/ClassSuggester.ts)*
 
 *Also known as: Class recommender, job suggester*
 
@@ -1969,7 +1968,7 @@ Suggests a class based on audio frequency dominance.
 
 #### Helper: `AbilityScoreCalculator`
 
-*Location:* *[src/core/generation/AbilityScoreCalculator.ts](src/core/generation/AbilityScoreCalculator.ts)*
+*Location:* *[src/core/generation/AbilityScoreCalculator.ts](../src/core/generation/AbilityScoreCalculator.ts)*
 
 *Also known as: Stat calculator, ability mapper*
 
@@ -1991,7 +1990,7 @@ Maps audio profile to ability scores (STR, DEX, CON, INT, WIS, CHA) using a rand
 
 #### Helper: `SkillAssigner`
 
-*Location:* *[src/core/generation/SkillAssigner.ts](src/core/generation/SkillAssigner.ts)*
+*Location:* *[src/core/generation/SkillAssigner.ts](../src/core/generation/SkillAssigner.ts)*
 
 *Also known as: Proficiency assigner, skill selector*
 
@@ -2005,7 +2004,7 @@ Assigns skill proficiencies based on class.
 
 #### Helper: `SpellManager`
 
-*Location:* *[src/core/generation/SpellManager.ts](src/core/generation/SpellManager.ts)*
+*Location:* *[src/core/generation/SpellManager.ts](../src/core/generation/SpellManager.ts)*
 
 *Also known as: Spell manager, magic system, spell slot manager*
 
@@ -2027,11 +2026,11 @@ Manages spells for spellcasting classes.
 
 #### Helper: `EquipmentGenerator`
 
-*Location:* *[src/core/generation/EquipmentGenerator.ts](src/core/generation/EquipmentGenerator.ts)*
+*Location:* *[src/core/generation/EquipmentGenerator.ts](../src/core/generation/EquipmentGenerator.ts)*
 
 *Also known as: Inventory manager, gear generator*
 
-Manages inventory and starting gear. For equipment properties, enchanting, and custom equipment, see [EQUIPMENT_SYSTEM.md](EQUIPMENT_SYSTEM.md).
+Manages inventory and starting gear. For equipment properties, enchanting, and custom equipment, see [EQUIPMENT_SYSTEM.md](features/game/EQUIPMENT_SYSTEM.md).
 
 **Methods:**
 
@@ -2047,7 +2046,7 @@ Manages inventory and starting gear. For equipment properties, enchanting, and c
 
 #### Helper: `AppearanceGenerator`
 
-*Location:* *[src/core/generation/AppearanceGenerator.ts](src/core/generation/AppearanceGenerator.ts)*
+*Location:* *[src/core/generation/AppearanceGenerator.ts](../src/core/generation/AppearanceGenerator.ts)*
 
 *Also known as: Visual generator, appearance builder*
 
@@ -2061,7 +2060,7 @@ Generates visual traits.
 
 #### Helper: `NamingEngine`
 
-*Location:* *[src/core/generation/NamingEngine.ts](src/core/generation/NamingEngine.ts)*
+*Location:* *[src/core/generation/NamingEngine.ts](../src/core/generation/NamingEngine.ts)*
 
 *Also known as: Name generator, character namer*
 
@@ -2082,11 +2081,11 @@ Generates RPG-style character names from track metadata using 7 naming formats w
 
 Beat detection system based on the Ellis Dynamic Programming algorithm. Provides pre-analysis beat map generation and real-time beat event streaming synchronized with audio playback.
 
-**For comprehensive documentation including usage examples, see [features/AUDIO_ANALYSIS.md](features/AUDIO_ANALYSIS.md)**
+**For comprehensive documentation including usage examples, see [features/AUDIO_ANALYSIS.md](features/audio/AUDIO_ANALYSIS.md)**
 
 ### Beat Types
 
-*Location:* *[src/core/types/BeatMap.ts](src/core/types/BeatMap.ts)*
+*Location:* *[src/core/types/BeatMap.ts](../src/core/types/BeatMap.ts)*
 
 | Type | Description | Key Properties |
 |------|-------------|----------------|
@@ -2139,7 +2138,7 @@ Beat detection system based on the Ellis Dynamic Programming algorithm. Provides
 
 ### BeatMapGenerator
 
-*Location:* *[src/core/analysis/beat/BeatMapGenerator.ts](src/core/analysis/beat/BeatMapGenerator.ts)*
+*Location:* *[src/core/analysis/beat/BeatMapGenerator.ts](../src/core/analysis/beat/BeatMapGenerator.ts)*
 
 Generates beat maps from audio using the Ellis DP algorithm. Analyzes entire track to detect beats and apply measure labels from optional `downbeatConfig`.
 
@@ -2186,7 +2185,7 @@ constructor(options?: BeatMapGeneratorOptions)
 
 ### BeatStream
 
-*Location:* *[src/core/analysis/beat/BeatStream.ts](src/core/analysis/beat/BeatStream.ts)*
+*Location:* *[src/core/analysis/beat/BeatStream.ts](../src/core/analysis/beat/BeatStream.ts)*
 
 Real-time beat event streaming synchronized with audio playback. Emits upcoming, exact, and passed beat events.
 
@@ -2243,7 +2242,7 @@ constructor(beatMap: BeatMap | InterpolatedBeatMap | SubdividedBeatMap, audioCon
 
 ### Beat Key Helper Functions
 
-*Location:* *[src/core/analysis/beat/beatKeyHelpers.ts](src/core/analysis/beat/beatKeyHelpers.ts)*
+*Location:* *[src/core/analysis/beat/beatKeyHelpers.ts](../src/core/analysis/beat/beatKeyHelpers.ts)*
 
 Utility functions for assigning and managing required keys on beat maps. Used for rhythm game chart creation where specific keys must be pressed for specific beats.
 
@@ -2277,7 +2276,7 @@ The engine performs simple string comparison for key matching. The frontend is r
 
 ### GrooveAnalyzer
 
-*Location:* *[src/core/analysis/beat/GrooveAnalyzer.ts](src/core/analysis/beat/GrooveAnalyzer.ts)*
+*Location:* *[src/core/analysis/beat/GrooveAnalyzer.ts](../src/core/analysis/beat/GrooveAnalyzer.ts)*
 
 A "groove meter" system that rewards **consistency in timing feel** rather than proximity to perfect center. Inspired by Devil May Cry's style meter - it's not about being mechanically perfect, it's about establishing and maintaining a consistent "pocket."
 
@@ -2368,7 +2367,7 @@ The `tier` field is included in both `GrooveResult` and `GrooveState` for easy U
 | `getGrooveWindowMs(hotness)` | Get pocket window in milliseconds |
 | `getMinHotnessForTier(tier)` | Get minimum hotness for a tier |
 
-**For detailed formulas (BPM-aware window calculation, consistency quadratic falloff) and examples:** See [features/AUDIO_ANALYSIS.md#groove-meter](features/AUDIO_ANALYSIS.md#groove-meter)
+**For detailed formulas (BPM-aware window calculation, consistency quadratic falloff) and examples:** See [features/AUDIO_ANALYSIS.md#groove-meter](features/audio/AUDIO_ANALYSIS.md#groove-meter)
 
 **Design Notes:**
 
@@ -2379,7 +2378,7 @@ The `tier` field is included in both `GrooveResult` and `GrooveState` for easy U
 
 ### OnsetStrengthEnvelope
 
-*Location:* *[src/core/analysis/beat/OnsetStrengthEnvelope.ts](src/core/analysis/beat/OnsetStrengthEnvelope.ts)*
+*Location:* *[src/core/analysis/beat/OnsetStrengthEnvelope.ts](../src/core/analysis/beat/OnsetStrengthEnvelope.ts)*
 
 Calculates perceptual onset strength envelope using Mel spectrogram as described in Ellis Section 3.1.
 
@@ -2420,7 +2419,7 @@ constructor(config?: OSEConfig)
 
 ### BeatTracker
 
-*Location:* *[src/core/analysis/beat/BeatTracker.ts](src/core/analysis/beat/BeatTracker.ts)*
+*Location:* *[src/core/analysis/beat/BeatTracker.ts](../src/core/analysis/beat/BeatTracker.ts)*
 
 Dynamic Programming beat tracker implementing the Ellis algorithm. Finds globally optimal beat sequence.
 
@@ -2454,7 +2453,7 @@ constructor(config?: BeatTrackerConfig)
 
 ### TempoDetector
 
-*Location:* *[src/core/analysis/beat/TempoDetector.ts](src/core/analysis/beat/TempoDetector.ts)*
+*Location:* *[src/core/analysis/beat/TempoDetector.ts](../src/core/analysis/beat/TempoDetector.ts)*
 
 Estimates global tempo using autocorrelation with perceptual weighting (Ellis Section 3.2).
 
@@ -2483,7 +2482,7 @@ constructor(config?: TempoDetectorConfig)
 
 ### reapplyDownbeatConfig
 
-*Location:* *[src/core/types/BeatMap.ts](src/core/types/BeatMap.ts)*
+*Location:* *[src/core/types/BeatMap.ts](../src/core/types/BeatMap.ts)*
 
 Standalone function that recalculates measure labels based on a new `DownbeatConfig`. This is the primary way to set downbeat configuration - the typical workflow is to generate the beat map first with default config, examine it to identify the correct downbeat position, then call this function to apply the correct configuration.
 
@@ -2506,11 +2505,11 @@ function reapplyDownbeatConfig(beatMap: BeatMap, newConfig: DownbeatConfig): Bea
 
 **Throws:** Error if configuration is invalid or `downbeatBeatIndex` exceeds total beats
 
-**For usage examples:** See [features/AUDIO_ANALYSIS.md#downbeat-configuration](features/AUDIO_ANALYSIS.md#downbeat-configuration)
+**For usage examples:** See [features/AUDIO_ANALYSIS.md#downbeat-configuration](features/audio/AUDIO_ANALYSIS.md#downbeat-configuration)
 
 ### BeatInterpolator
 
-*Location:* *[src/core/analysis/beat/BeatInterpolator.ts](src/core/analysis/beat/BeatInterpolator.ts)*
+*Location:* *[src/core/analysis/beat/BeatInterpolator.ts](../src/core/analysis/beat/BeatInterpolator.ts)*
 
 Post-processing pass that fills gaps in beat maps with interpolated beats. Uses the **Pace + Anchors model** with **dense section priority** to determine the quarter note interval, then generates a complete beat grid.
 
@@ -2556,7 +2555,7 @@ constructor(options?: BeatInterpolationOptions)
 | `static saveToFile(interpolatedBeatMap, filePath)` | `Promise<void>` | Save to disk (Node.js only) |
 | `static loadFromFile(filePath)` | `Promise<InterpolatedBeatMap>` | Load from disk (Node.js only) |
 
-**For usage examples:** See [features/AUDIO_ANALYSIS.md#beat-interpolation](features/AUDIO_ANALYSIS.md#beat-interpolation)
+**For usage examples:** See [features/AUDIO_ANALYSIS.md#beat-interpolation](features/audio/AUDIO_ANALYSIS.md#beat-interpolation)
 
 **Confidence Model:**
 
@@ -2576,7 +2575,7 @@ Interpolated beat confidence is calculated from three components:
 
 ### BeatSubdivider
 
-*Location:* *[src/core/analysis/beat/BeatSubdivider.ts](src/core/analysis/beat/BeatSubdivider.ts)*
+*Location:* *[src/core/analysis/beat/BeatSubdivider.ts](../src/core/analysis/beat/BeatSubdivider.ts)*
 
 Transforms a UnifiedBeatMap into a SubdividedBeatMap by applying rhythmic subdivision patterns. Supports half notes, eighth notes, sixteenth notes, triplets, and dotted patterns. Each beat can have its own subdivision type for fine-grained control.
 
@@ -2625,7 +2624,7 @@ constructor(options?: BeatSubdividerOptions)
 
 **2-Beat Structure Types:** `triplet4` and `dotted4` are 2-beat structures that only process beats at even `beatInMeasure` positions (0, 2, 4, 6...). This allows proper triplet and dotted patterns across beat pairs.
 
-**For usage examples:** See [features/AUDIO_ANALYSIS.md#beat-subdivision](features/AUDIO_ANALYSIS.md#beat-subdivision)
+**For usage examples:** See [features/AUDIO_ANALYSIS.md#beat-subdivision](features/audio/AUDIO_ANALYSIS.md#beat-subdivision)
 
 **Per-Beat Configuration:**
 
@@ -2651,7 +2650,7 @@ The `beatSubdivisions` map allows assigning different subdivisions to specific b
 
 ### unifyBeatMap
 
-*Location:* *[src/core/analysis/beat/utils/unifyBeatMap.ts](src/core/analysis/beat/utils/unifyBeatMap.ts)*
+*Location:* *[src/core/analysis/beat/utils/unifyBeatMap.ts](../src/core/analysis/beat/utils/unifyBeatMap.ts)*
 
 Standalone function that converts an InterpolatedBeatMap into a UnifiedBeatMap. This flattens detected + interpolated beats into a single unified list, preparing the beat map for subdivision.
 
@@ -2669,11 +2668,11 @@ function unifyBeatMap(interpolatedBeatMap: InterpolatedBeatMap): UnifiedBeatMap
 
 **Returns:** `UnifiedBeatMap` ready for subdivision
 
-**For usage examples:** See [features/AUDIO_ANALYSIS.md#beat-subdivision](features/AUDIO_ANALYSIS.md#beat-subdivision)
+**For usage examples:** See [features/AUDIO_ANALYSIS.md#beat-subdivision](features/audio/AUDIO_ANALYSIS.md#beat-subdivision)
 
 ### subdivideBeatMap
 
-*Location:* *[src/core/analysis/beat/utils/subdivideBeatMap.ts](src/core/analysis/beat/utils/subdivideBeatMap.ts)*
+*Location:* *[src/core/analysis/beat/utils/subdivideBeatMap.ts](../src/core/analysis/beat/utils/subdivideBeatMap.ts)*
 
 Convenience function that combines unification and subdivision into a single step. Takes an InterpolatedBeatMap and SubdivisionConfig, returns a SubdividedBeatMap.
 
@@ -2697,11 +2696,11 @@ function subdivideBeatMap(
 
 **Returns:** `SubdividedBeatMap` with subdivision applied
 
-**For usage examples:** See [features/AUDIO_ANALYSIS.md#beat-subdivision](features/AUDIO_ANALYSIS.md#beat-subdivision)
+**For usage examples:** See [features/AUDIO_ANALYSIS.md#beat-subdivision](features/audio/AUDIO_ANALYSIS.md#beat-subdivision)
 
 ### SubdivisionPlaybackController
 
-*Location:* *[src/core/playback/SubdivisionPlaybackController.ts](src/core/playback/SubdivisionPlaybackController.ts)*
+*Location:* *[src/core/playback/SubdivisionPlaybackController.ts](../src/core/playback/SubdivisionPlaybackController.ts)*
 
 Real-time subdivision controller for practice mode. Enables instant switching between subdivision types during playback, allowing users to practice with different rhythmic densities (e.g., start with quarter notes, then switch to eighth notes).
 
@@ -2775,7 +2774,7 @@ constructor(
 | `'next-downbeat'` | Wait for the next downbeat before switching |
 | `'next-measure'` | Wait for the next measure before switching |
 
-**For usage examples:** See [features/AUDIO_ANALYSIS.md#real-time-subdivision-playground-practice-mode](features/AUDIO_ANALYSIS.md#real-time-subdivision-playground-practice-mode)
+**For usage examples:** See [features/AUDIO_ANALYSIS.md#real-time-subdivision-playground-practice-mode](features/audio/AUDIO_ANALYSIS.md#real-time-subdivision-playground-practice-mode)
 
 **Event Types:**
 
@@ -2797,7 +2796,7 @@ The `SubdivisionBeatEvent` includes:
 
 ### Beat Detection Utilities
 
-*Location:* *[src/core/analysis/beat/utils/audioUtils.ts](src/core/analysis/beat/utils/audioUtils.ts)*
+*Location:* *[src/core/analysis/beat/utils/audioUtils.ts](../src/core/analysis/beat/utils/audioUtils.ts)*
 
 | Function | Description |
 |----------|-------------|
@@ -2813,7 +2812,7 @@ The `SubdivisionBeatEvent` includes:
 
 ### Beat Detection Constants
 
-*Location:* *[src/core/types/BeatMap.ts](src/core/types/BeatMap.ts)*
+*Location:* *[src/core/types/BeatMap.ts](../src/core/types/BeatMap.ts)*
 
 | Constant | Value | Description |
 |----------|-------|-------------|
@@ -2841,7 +2840,7 @@ The `SubdivisionBeatEvent` includes:
 
 The Onset Strength Envelope (OSE) calculation uses several parameters that affect beat detection quality and performance. To make these parameters more accessible, the engine provides a **tiered mode system** that maps user-friendly mode names to optimized technical values.
 
-**For comprehensive documentation including usage examples, see [features/AUDIO_ANALYSIS.md](features/AUDIO_ANALYSIS.md#ose-parameter-modes)**
+**For comprehensive documentation including usage examples, see [features/AUDIO_ANALYSIS.md](features/audio/AUDIO_ANALYSIS.md#ose-parameter-modes)**
 
 #### Tier 1: Primary Controls (Hop Size)
 
@@ -2880,7 +2879,7 @@ Gaussian smoothing determines how much the onset envelope is smoothed. More smoo
 
 #### OSE Parameter Mode Constants
 
-*Location:* *[src/core/types/BeatMap.ts](src/core/types/BeatMap.ts)*
+*Location:* *[src/core/types/BeatMap.ts](../src/core/types/BeatMap.ts)*
 
 | Constant | Value | Description |
 |----------|-------|-------------|
@@ -2890,7 +2889,7 @@ Gaussian smoothing determines how much the onset envelope is smoothed. More smoo
 
 #### OSE Parameter Mode Helper Functions
 
-*Location:* *[src/core/types/BeatMap.ts](src/core/types/BeatMap.ts)*
+*Location:* *[src/core/types/BeatMap.ts](../src/core/types/BeatMap.ts)*
 
 | Function | Returns | Description |
 |----------|---------|-------------|
@@ -2898,7 +2897,7 @@ Gaussian smoothing determines how much the onset envelope is smoothed. More smoo
 | `getMelBands(config?: MelBandsConfig)` | `number` | Convert mel bands mode to actual count |
 | `getGaussianSmoothMs(config?: GaussianSmoothConfig)` | `number` | Convert gaussian smooth mode to actual milliseconds value |
 
-**For detailed examples (mode-based configuration, helper functions, precedence rules):** See [features/AUDIO_ANALYSIS.md#ose-parameter-modes](features/AUDIO_ANALYSIS.md#ose-parameter-modes)
+**For detailed examples (mode-based configuration, helper functions, precedence rules):** See [features/AUDIO_ANALYSIS.md#ose-parameter-modes](features/audio/AUDIO_ANALYSIS.md#ose-parameter-modes)
 
 ## Procedural Rhythm Generation
 
@@ -2906,15 +2905,15 @@ System for generating procedural rhythm patterns from audio. Takes a `UnifiedBea
 
 **Pipeline flow:** `MultiBandAnalyzer` → `TransientDetector` → `RhythmQuantizer` → `PhraseAnalyzer` → `DensityAnalyzer` → `StreamScorer` → `CompositeStreamGenerator` → **`RhythmicBalancer`** → `DifficultyVariantGenerator`
 
-**For comprehensive documentation including usage examples, see [features/AUDIO_ANALYSIS.md](features/AUDIO_ANALYSIS.md)**
+**For comprehensive documentation including usage examples, see [features/AUDIO_ANALYSIS.md](features/audio/AUDIO_ANALYSIS.md)**
 
-**For algorithm details (multi-band analysis, transient detection strategies, quantization, scoring, phrase detection), see [features/BEAT_DETECTION.md#procedural-rhythm-generation](features/BEAT_DETECTION.md#procedural-rhythm-generation)**
+**For algorithm details (multi-band analysis, transient detection strategies, quantization, scoring, phrase detection), see [features/BEAT_DETECTION.md#procedural-rhythm-generation](features/audio/BEAT_DETECTION.md#procedural-rhythm-generation)**
 
 **Also known as:** *Rhythm synthesis, procedural beat generation, auto-chart generation*
 
 ### Frequency Bands Reference
 
-*Location:* *[src/core/analysis/beat/utils/audioUtils.ts](src/core/analysis/beat/utils/audioUtils.ts)*
+*Location:* *[src/core/analysis/beat/utils/audioUtils.ts](../src/core/analysis/beat/utils/audioUtils.ts)*
 
 | Band | Range | Typical Content |
 |------|-------|------------------|
@@ -2933,7 +2932,7 @@ System for generating procedural rhythm patterns from audio. Takes a `UnifiedBea
 
 ### RhythmGenerator
 
-*Location:* *[src/core/generation/RhythmGenerator.ts](src/core/generation/RhythmGenerator.ts)*
+*Location:* *[src/core/generation/RhythmGenerator.ts](../src/core/generation/RhythmGenerator.ts)*
 
 Main orchestrator for procedural rhythm generation. Coordinates multi-band analysis, transient detection, quantization, phrase analysis, density analysis, scoring, composite generation, and difficulty variant generation.
 
@@ -3005,11 +3004,11 @@ constructor(options?: RhythmGenerationOptions)
 | `bass` | medium | low | Focus on bass/low-frequency rhythms |
 
 ### MultiBandAnalyzer
-*Location:* *[src/core/analysis/MultiBandAnalyzer.ts](src/core/analysis/MultiBandAnalyzer.ts)*
+*Location:* *[src/core/analysis/MultiBandAnalyzer.ts](../src/core/analysis/MultiBandAnalyzer.ts)*
 
 Splits audio into multiple frequency bands and analyzes each band separately for transient detection. Each band is processed independently to detect band-specific rhythmic elements.
 
-**For multi-band analysis approach and diagrams, see [features/BEAT_DETECTION.md#transient-detection](features/BEAT_DETECTION.md#transient-detection)**
+**For multi-band analysis approach and diagrams, see [features/BEAT_DETECTION.md#transient-detection](features/audio/BEAT_DETECTION.md#transient-detection)**
 
 **Constructor:**
 
@@ -3035,11 +3034,11 @@ constructor(config?: MultiBandAnalyzerConfig)
 | `analyze(audioBuffer)` | `MultiBandResult` | Analyze audio across all frequency bands |
 
 ### TransientDetector
-*Location:* *[src/core/analysis/beat/TransientDetector.ts](src/core/analysis/beat/TransientDetector.ts)*
+*Location:* *[src/core/analysis/beat/TransientDetector.ts](../src/core/analysis/beat/TransientDetector.ts)*
 
 Detects transients (onsets) in audio using band-specific detection strategies. Each frequency band uses a different algorithm optimized for its typical content.
 
-**For detection strategies (Energy, Spectral Flux, HFC) and adaptive thresholding, see [features/BEAT_DETECTION.md#detection-strategies](features/BEAT_DETECTION.md#detection-strategies)**
+**For detection strategies (Energy, Spectral Flux, HFC) and adaptive thresholding, see [features/BEAT_DETECTION.md#detection-strategies](features/audio/BEAT_DETECTION.md#detection-strategies)**
 
 **Detection Strategies:**
 
@@ -3078,7 +3077,7 @@ constructor(config?: TransientDetectorConfig)
 
 Within a buffer window (per-band `minInterval`), only the strongest transient is kept. Weaker transients are suppressed. This prevents multiple detections for the same acoustic event.
 
- (see [features/BEAT_DETECTION.md#transient-detection](features/BEAT_DETECTION.md#transient-detection) for details)
+ (see [features/BEAT_DETECTION.md#transient-detection](features/audio/BEAT_DETECTION.md#transient-detection) for details)
 
 **Methods:**
 
@@ -3087,11 +3086,11 @@ Within a buffer window (per-band `minInterval`), only the strongest transient is
 | `detect(multiBandResult)` | `TransientAnalysis` | Detect transients from multi-band analysis |
 
 ### RhythmQuantizer
-*Location:* *[src/core/analysis/beat/RhythmQuantizer.ts](src/core/analysis/beat/RhythmQuantizer.ts)*
+*Location:* *[src/core/analysis/beat/RhythmQuantizer.ts](../src/core/analysis/beat/RhythmQuantizer.ts)*
 
 Translates raw transients into quantized rhythmic subdivisions that align with the beat map grid. Uses a **decide-then-quantize** architecture: grid decisions are made first (per-beat detection of 16th vs triplet), then transients are snapped from their original timestamps to the chosen grid positions. This separation allows BPM-aware rules (via [TempoAwareQuantizer](#tempoawarequantizer)) to modify grid decisions before quantization occurs, avoiding double-quantization error.
 
-**For per-beat grid detection, density validation, and intensity filtering, see [features/BEAT_DETECTION.md#rhythm-quantization](features/BEAT_DETECTION.md#rhythm-quantization)**
+**For per-beat grid detection, density validation, and intensity filtering, see [features/BEAT_DETECTION.md#rhythm-quantization](features/audio/BEAT_DETECTION.md#rhythm-quantization)**
 
 **Constructor:**
 
@@ -3126,7 +3125,7 @@ constructor(config?: QuantizationConfig)
 | `triplet_8th` | 8th note triplet grid (3 divisions per beat) |
 
 ### TempoAwareQuantizer
-*Location:* *[src/core/analysis/beat/TempoAwareQuantizer.ts](src/core/analysis/beat/TempoAwareQuantizer.ts)*
+*Location:* *[src/core/analysis/beat/TempoAwareQuantizer.ts](../src/core/analysis/beat/TempoAwareQuantizer.ts)*
 
 Extends the [RhythmQuantizer](#rhythmquantizer)'s decide-then-quantize architecture with BPM-aware rules that constrain grid decisions for fundamental playability. At high tempos, certain subdivisions become physically unplayable (e.g., 16th notes at 180 BPM = 83ms apart). This quantizer applies configurable rules before quantization occurs, ensuring the grid respects tempo constraints.
 
@@ -3186,11 +3185,11 @@ Thresholds are configurable via `HighBpmGridRestrictionConfig`.
 **Default Config:** `DEFAULT_TEMPO_AWARE_CONFIG` exports a ready-to-use config with the built-in high BPM rule at default thresholds.
 
 ### PhraseAnalyzer
-*Location:* *[src/core/analysis/beat/PhraseAnalyzer.ts](src/core/analysis/beat/PhraseAnalyzer.ts)*
+*Location:* *[src/core/analysis/beat/PhraseAnalyzer.ts](../src/core/analysis/beat/PhraseAnalyzer.ts)*
 
 Analyzes quantized rhythm streams to detect duplicate multi-beat phrases. These detected phrases form a song-specific pattern library used for density enhancement.
 
-**For phrase detection algorithm and significance scoring, see [features/BEAT_DETECTION.md#phrase-detection](features/BEAT_DETECTION.md#phrase-detection)**
+**For phrase detection algorithm and significance scoring, see [features/BEAT_DETECTION.md#phrase-detection](features/audio/BEAT_DETECTION.md#phrase-detection)**
 
 **Constructor:**
 
@@ -3239,14 +3238,14 @@ Single occurrence of a detected phrase. Timestamps enable pitch analysis of spec
 | `startTimestamp` | `number` | Start time in seconds (for pitch analysis reference) |
 | `endTimestamp` | `number` | End time in seconds (for pitch analysis reference) |
 
-**For phrase-level pitch correlation, see [features/BEAT_DETECTION.md#phrase-level-pitch-correlation](features/BEAT_DETECTION.md#phrase-level-pitch-correlation)**
+**For phrase-level pitch correlation, see [features/BEAT_DETECTION.md#phrase-level-pitch-correlation](features/audio/BEAT_DETECTION.md#phrase-level-pitch-correlation)**
 
 ### DensityAnalyzer
-*Location:* *[src/core/analysis/beat/DensityAnalyzer.ts](src/core/analysis/beat/DensityAnalyzer.ts)*
+*Location:* *[src/core/analysis/beat/DensityAnalyzer.ts](../src/core/analysis/beat/DensityAnalyzer.ts)*
 
 Analyzes quantized rhythm streams to measure density and determine natural difficulty. Calculates notes per second (tempo-adjusted density) and categorizes streams as sparse, moderate, or dense. Requires BPM to convert per-beat transient counts to a tempo-independent metric.
 
-**For density analysis and natural difficulty detection, see [features/BEAT_DETECTION.md#natural-difficulty-detection](features/BEAT_DETECTION.md#natural-difficulty-detection)**
+**For density analysis and natural difficulty detection, see [features/BEAT_DETECTION.md#natural-difficulty-detection](features/audio/BEAT_DETECTION.md#natural-difficulty-detection)**
 
 **Methods:**
 
@@ -3263,11 +3262,11 @@ Analyzes quantized rhythm streams to measure density and determine natural diffi
 | dense | hard |
 
 ### StreamScorer
-*Location:* *[src/core/analysis/beat/StreamScorer.ts](src/core/analysis/beat/StreamScorer.ts)*
+*Location:* *[src/core/analysis/beat/StreamScorer.ts](../src/core/analysis/beat/StreamScorer.ts)*
 
 Scores each band stream section for rhythmic interest. Uses IOI variance, syncopation, phrase significance, and density factors.
 
-**For scoring factors and section scoring algorithm, see [features/BEAT_DETECTION.md#scoring-and-composite-generation](features/BEAT_DETECTION.md#scoring-and-composite-generation)**
+**For scoring factors and section scoring algorithm, see [features/BEAT_DETECTION.md#scoring-and-composite-generation](features/audio/BEAT_DETECTION.md#scoring-and-composite-generation)**
 
 **Constructor:**
 
@@ -3335,11 +3334,11 @@ Factor weights vary per controller mode (band bias weights are shared):
 | `densityFactor` | BPM-aware bell curve for optimal density scoring (notes/sec). Optimal density ~1.0 notes/sec when BPM is configured. |
 
 ### CompositeStreamGenerator
-*Location:* *[src/core/analysis/beat/CompositeStreamGenerator.ts](src/core/analysis/beat/CompositeStreamGenerator.ts)*
+*Location:* *[src/core/analysis/beat/CompositeStreamGenerator.ts](../src/core/analysis/beat/CompositeStreamGenerator.ts)*
 
 Creates a composite stream by slicing together the highest-scoring sections from each band. The composite represents the most interesting rhythm patterns across all frequency bands. Density is calculated as `totalBeats / trackDurationSeconds` using the actual audio duration from `unifiedBeatMap.duration`.
 
-**For composite stream generation algorithm, see [features/BEAT_DETECTION.md#composite-stream-generation](features/BEAT_DETECTION.md#composite-stream-generation)**
+**For composite stream generation algorithm, see [features/BEAT_DETECTION.md#composite-stream-generation](features/audio/BEAT_DETECTION.md#composite-stream-generation)**
 
 **Methods:**
 
@@ -3348,7 +3347,7 @@ Creates a composite stream by slicing together the highest-scoring sections from
 | `generate(streams, scoringResult, densityAnalysis)` | `CompositeStream` | Generate composite from best sections |
 
 ### RhythmicBalancer
-*Location:* *[src/core/analysis/beat/RhythmicBalancer.ts](src/core/analysis/beat/RhythmicBalancer.ts)*
+*Location:* *[src/core/analysis/beat/RhythmicBalancer.ts](../src/core/analysis/beat/RhythmicBalancer.ts)*
 
 Post-processing step that enforces metric structure and downbeat anchoring on the composite stream. Operates between `CompositeStreamGenerator` and `DifficultyVariantGenerator` in the pipeline. Ensures every chart has a solid rhythmic foundation — downbeats where players expect them, and density reduction that preserves structural beats over decorative ones.
 
@@ -3443,11 +3442,11 @@ Describes what action the balancer took on a beat (tagged on `CompositeBeat.bala
 | Tap | `'natural'` | `1.5` | `true` | `0.45` |
 
 ### DifficultyVariantGenerator
-*Location:* *[src/core/analysis/beat/DifficultyVariantGenerator.ts](src/core/analysis/beat/DifficultyVariantGenerator.ts)*
+*Location:* *[src/core/analysis/beat/DifficultyVariantGenerator.ts](../src/core/analysis/beat/DifficultyVariantGenerator.ts)*
 
 Generates preset difficulty variants (easy/medium/hard/natural) and density-based custom variants from the composite stream. Uses **global target-based density control** that calculates the exact beat count needed from the target density range, then distributes across indices. Employs a grid lock mechanism to ensure all density operations respect the single-grid-per-beat rule. Density is measured in notes per second as `beats.length / unifiedBeatMap.duration`.
 
-**For variant generation strategy, simplification rules, and density enhancement, see [features/BEAT_DETECTION.md#difficulty-variant-generation](features/BEAT_DETECTION.md#difficulty-variant-generation)**
+**For variant generation strategy, simplification rules, and density enhancement, see [features/BEAT_DETECTION.md#difficulty-variant-generation](features/audio/BEAT_DETECTION.md#difficulty-variant-generation)**
 
 **For density-based generation, see [Density-Based Generation](#density-based-generation)**
 
@@ -3595,13 +3594,13 @@ This section covers pitch detection, melody analysis, button mapping, and level 
 >
 > For rhythm game chart generation that requires pitch aligned to beats, use `PitchBeatLinker` + `MelodyContourAnalyzer` (documented in this section).
 
-**For pitch detection algorithms (pYIN with HMM), see [features/BEAT_DETECTION.md#pitch-detection](features/BEAT_DETECTION.md#pitch-detection)**
+**For pitch detection algorithms (pYIN with HMM), see [features/BEAT_DETECTION.md#pitch-detection](features/audio/BEAT_DETECTION.md#pitch-detection)**
 
-**For controller mode strategies (DDR, Guitar Hero), see [features/BEAT_DETECTION.md#button-mapping-strategies](features/BEAT_DETECTION.md#button-mapping-strategies)**
+**For controller mode strategies (DDR, Guitar Hero), see [features/BEAT_DETECTION.md#button-mapping-strategies](features/audio/BEAT_DETECTION.md#button-mapping-strategies)**
 
-**For melody contour analysis approach, see [features/BEAT_DETECTION.md#melody-contour](features/BEAT_DETECTION.md#melody-contour)**
+**For melody contour analysis approach, see [features/BEAT_DETECTION.md#melody-contour](features/audio/BEAT_DETECTION.md#melody-contour)**
 
-**For usage examples, see [features/BEAT_DETECTION.md#level-generation-examples](features/BEAT_DETECTION.md#level-generation-examples)**
+**For usage examples, see [features/BEAT_DETECTION.md#level-generation-examples](features/audio/BEAT_DETECTION.md#level-generation-examples)**
 
 ### Controller Modes
 
@@ -3609,13 +3608,13 @@ The button mapper supports three controller styles:
 
 | Mode | Buttons | Axes | Pitch Expression | See Details |
 |------|---------|------|------------------|-------------|
-| DDR | up, down, left, right | 2 (vertical + horizontal) | Vertical: up→high, down→low; Horizontal: left→low, right→high | [BEAT_DETECTION.md#ddr-mode](features/BEAT_DETECTION.md#ddr-mode) |
-| Guitar Hero | 1, 2, 3, 4, 5 | 1 (horizontal only) | Fretboard metaphor: 1→lowest pitch, 5→highest pitch | [BEAT_DETECTION.md#guitar-hero-mode](features/BEAT_DETECTION.md#guitar-hero-mode) |
-| Tap | tap | 0 | None — skips pitch detection entirely, all beats are simple taps | [BEAT_DETECTION.md#tap-mode](features/BEAT_DETECTION.md#tap-mode) |
+| DDR | up, down, left, right | 2 (vertical + horizontal) | Vertical: up→high, down→low; Horizontal: left→low, right→high | [BEAT_DETECTION.md#ddr-mode](features/audio/BEAT_DETECTION.md#ddr-mode) |
+| Guitar Hero | 1, 2, 3, 4, 5 | 1 (horizontal only) | Fretboard metaphor: 1→lowest pitch, 5→highest pitch | [BEAT_DETECTION.md#guitar-hero-mode](features/audio/BEAT_DETECTION.md#guitar-hero-mode) |
+| Tap | tap | 0 | None — skips pitch detection entirely, all beats are simple taps | [BEAT_DETECTION.md#tap-mode](features/audio/BEAT_DETECTION.md#tap-mode) |
 
 ### PitchDetector
 
-*Location:* *[src/core/analysis/PitchDetector.ts](src/core/analysis/PitchDetector.ts)*
+*Location:* *[src/core/analysis/PitchDetector.ts](../src/core/analysis/PitchDetector.ts)*
 
 Detects the fundamental frequency (pitch) of audio signals over time using the pYIN algorithm (probabilistic YIN with HMM tracking).
 
@@ -3663,7 +3662,7 @@ new PitchDetector(config?: Partial<PitchDetectorConfig>)
 
 ### EssentiaPitchDetector
 
-*Location:* *[src/core/analysis/EssentiaPitchDetector.ts](src/core/analysis/EssentiaPitchDetector.ts)*
+*Location:* *[src/core/analysis/EssentiaPitchDetector.ts](../src/core/analysis/EssentiaPitchDetector.ts)*
 
 Pitch detection using Essentia.js WebAssembly algorithms. Provides 6 different algorithms including industry-standard options for polyphonic music (PredominantPitchMelodia) and neural network models (CREPE).
 
@@ -3739,13 +3738,13 @@ Uses a static factory pattern (same as `MusicClassifier`) to handle async WASM m
 
 ### PitchBeatLinker
 
-*Location:* *[src/core/generation/PitchBeatLinker.ts](src/core/generation/PitchBeatLinker.ts)*
+*Location:* *[src/core/generation/PitchBeatLinker.ts](../src/core/generation/PitchBeatLinker.ts)*
 
 Links pitch detection to rhythm beat timestamps. Performs full-spectrum pitch detection on the unfiltered audio signal, then matches pitch frames to composite beat timestamps.
 
 *Also known as: beat-timestamped pitch detection, pitch-to-rhythm linking*
 
-**For pitch detection approach, see [features/BEAT_DETECTION.md#beat-timestamped-pitch](features/BEAT_DETECTION.md#beat-timestamped-pitch)**
+**For pitch detection approach, see [features/BEAT_DETECTION.md#beat-timestamped-pitch](features/audio/BEAT_DETECTION.md#beat-timestamped-pitch)**
 
 #### Class: `PitchBeatLinker`
 
@@ -3776,13 +3775,13 @@ new PitchBeatLinker(config?: PitchBeatLinkerConfig)
 
 ### MelodyContourAnalyzer
 
-*Location:* *[src/core/analysis/MelodyContourAnalyzer.ts](src/core/analysis/MelodyContourAnalyzer.ts)*
+*Location:* *[src/core/analysis/MelodyContourAnalyzer.ts](../src/core/analysis/MelodyContourAnalyzer.ts)*
 
 Analyzes pitch data to extract melodic contour information for button mapping. Calculates direction, interval categories, and segment detection.
 
 *Also known as: pitch direction analysis, interval analysis, melody segment detection*
 
-**For pitch-to-pitch comparison approach, see [features/BEAT_DETECTION.md#melody-contour](features/BEAT_DETECTION.md#melody-contour)**
+**For pitch-to-pitch comparison approach, see [features/BEAT_DETECTION.md#melody-contour](features/audio/BEAT_DETECTION.md#melody-contour)**
 
 #### Class: `MelodyContourAnalyzer`
 
@@ -3818,13 +3817,13 @@ new MelodyContourAnalyzer(config?: Partial<MelodyContourAnalyzerConfig>)
 
 ### ButtonMapper
 
-*Location:* *[src/core/generation/ButtonMapper.ts](src/core/generation/ButtonMapper.ts)*
+*Location:* *[src/core/generation/ButtonMapper.ts](../src/core/generation/ButtonMapper.ts)*
 
 Maps pitch analysis to button assignments for rhythm games. Uses pitch detection, pattern library, and probability-based blending to assign buttons.
 
 *Also known as: key assignment, chart generation, button pattern mapping*
 
-**For DDR and Guitar Hero strategies, see [features/BEAT_DETECTION.md#button-mapping-strategies](features/BEAT_DETECTION.md#button-mapping-strategies)**
+**For DDR and Guitar Hero strategies, see [features/BEAT_DETECTION.md#button-mapping-strategies](features/audio/BEAT_DETECTION.md#button-mapping-strategies)**
 
 #### Class: `ButtonMapper`
 
@@ -3868,7 +3867,7 @@ new ButtonMapper(config: Partial<ButtonMappingConfig>)
 
 ### Button Mapping Configuration
 
-*Location:* *[src/core/types/ButtonMapping.ts](src/core/types/ButtonMapping.ts)*
+*Location:* *[src/core/types/ButtonMapping.ts](../src/core/types/ButtonMapping.ts)*
 
 **Deterministic behavior:** When a `seed` is provided in the config, all random choices (pattern selection, variation button picks) become deterministic via MurmurHash. The same seed + same rhythm + same config always produces identical button assignments. When no seed is provided, `Math.random()` is used (non-deterministic).
 
@@ -3896,13 +3895,13 @@ new ButtonMapper(config: Partial<ButtonMappingConfig>)
 
 ### LevelGenerator
 
-*Location:* *[src/core/generation/LevelGenerator.ts](src/core/generation/LevelGenerator.ts)*
+*Location:* *[src/core/generation/LevelGenerator.ts](../src/core/generation/LevelGenerator.ts)*
 
 Main orchestrator for complete rhythm game level generation. Combines rhythm generation, pitch analysis, button mapping, and conversion into a complete playable level.
 
 *Also known as: chart generator, level orchestrator*
 
-**For full workflow example, see [features/BEAT_DETECTION.md#level-generation-examples](features/BEAT_DETECTION.md#level-generation-examples)**
+**For full workflow example, see [features/BEAT_DETECTION.md#level-generation-examples](features/audio/BEAT_DETECTION.md#level-generation-examples)**
 
 #### Class: `LevelGenerator`
 
@@ -3944,7 +3943,7 @@ new LevelGenerator(options: LevelGenerationOptions)
 
 ### BeatConverter
 
-*Location:* *[src/core/generation/BeatConverter.ts](src/core/generation/BeatConverter.ts)*
+*Location:* *[src/core/generation/BeatConverter.ts](../src/core/generation/BeatConverter.ts)*
 
 Converts procedural generation output (GeneratedBeat[]) to ChartedBeatMap format for compatibility with BeatStream.
 
@@ -3974,13 +3973,13 @@ Converts procedural generation output (GeneratedBeat[]) to ChartedBeatMap format
 
 ### LevelSerializer
 
-*Location:* *[src/core/analysis/LevelSerializer.ts](src/core/analysis/LevelSerializer.ts)*
+*Location:* *[src/core/analysis/LevelSerializer.ts](../src/core/analysis/LevelSerializer.ts)*
 
 Serializes and deserializes generated levels. Converts between engine internal format and FullBeatMapExportData format compatible with the showcase app.
 
 *Also known as: level export, chart serialization*
 
-**For serialization format details, see [features/BEAT_DETECTION.md#serialization-format](features/BEAT_DETECTION.md#serialization-format)**
+**For serialization format details, see [features/BEAT_DETECTION.md#serialization-format](features/audio/BEAT_DETECTION.md#serialization-format)**
 
 #### Class: `LevelSerializer` (static methods)
 
@@ -4055,7 +4054,7 @@ Returns a `TrackMatchResult` with `matches: boolean`, `mismatchDetails: string[]
 
 ### SessionTracker
 
-*Location:* *[src/core/progression/SessionTracker.ts](src/core/progression/SessionTracker.ts)*
+*Location:* *[src/core/progression/SessionTracker.ts](../src/core/progression/SessionTracker.ts)*
 
 Manages active listening sessions and records history.
 
@@ -4095,7 +4094,7 @@ Manages active listening sessions and records history.
 
 ### ISessionTracker
 
-*Location:* *[src/core/types/ISessionTracker.ts](src/core/types/ISessionTracker.ts)*
+*Location:* *[src/core/types/ISessionTracker.ts](../src/core/types/ISessionTracker.ts)*
 
 Interface for session tracking operations required by the prestige system. Allows consumers using different state management approaches (Zustand, Redux, etc.) to provide adapters for `CharacterUpdater.resetCharacterForPrestige()`.
 
@@ -4105,11 +4104,11 @@ Interface for session tracking operations required by the prestige system. Allow
 | `getTrackXPTotal(trackUuid)` | `number` | Get the total XP earned for a specific track |
 | `clearTrackSessions(trackUuid)` | `number` | Clear all listening sessions for a track; returns count removed |
 
-**For usage examples (Zustand adapter, mock for testing):** See [features/XP_AND_STATS.md#isessiontracker-adapter](features/XP_AND_STATS.md#isessiontracker-adapter)
+**For usage examples (Zustand adapter, mock for testing):** See [features/XP_AND_STATS.md#isessiontracker-adapter](features/game/XP_AND_STATS.md#isessiontracker-adapter)
 
 ### ListeningSession
 
-*Location:* *[src/core/types/Progression.ts](src/core/types/Progression.ts)* (60-71)
+*Location:* *[src/core/types/Progression.ts](../src/core/types/Progression.ts)* (60-71)
 
 Record of a single listening session.
 
@@ -4130,7 +4129,7 @@ Record of a single listening session.
 
 ### XPCalculator
 
-*Location:* *[src/core/progression/XPCalculator.ts](src/core/progression/XPCalculator.ts)*
+*Location:* *[src/core/progression/XPCalculator.ts](../src/core/progression/XPCalculator.ts)*
 
 Calculates XP based on duration, activity, environment, and gaming context.
 
@@ -4144,7 +4143,7 @@ Calculates XP based on duration, activity, environment, and gaming context.
 
 ### ExperienceSystem
 
-*Location:* *[src/core/types/Progression.ts](src/core/types/Progression.ts)*
+*Location:* *[src/core/types/Progression.ts](../src/core/types/Progression.ts)*
 
 Configuration for XP calculation.
 
@@ -4190,13 +4189,13 @@ Configuration for XP calculation.
 
 ### CharacterUpdater
 
-*Location:* *[src/core/progression/CharacterUpdater.ts](src/core/progression/CharacterUpdater.ts)*
+*Location:* *[src/core/progression/CharacterUpdater.ts](../src/core/progression/CharacterUpdater.ts)*
 
 *Also known as: Character progression, XP handler, level-up manager, character advancement*
 
 Orchestrates applying session results to a character, handling leveling up and mastery.
 
-**For usage examples, see [XP_AND_STATS.md](features/XP_AND_STATS.md)**
+**For usage examples, see [XP_AND_STATS.md](features/game/XP_AND_STATS.md)**
 
 #### Method Reference
 
@@ -4221,21 +4220,21 @@ Orchestrates applying session results to a character, handling leveling up and m
 | `standard` (capped at 20) | `dnD5e` (manual) | 2-step level-up: XP adds HP/proficiency/features, stats require manual selection via `applyPendingStatIncrease()` |
 | `uncapped` | `dnD5e_smart` (auto) | 1-step level-up: Everything applied automatically, intelligently boosts primary/lowest stats |
 
-**For custom StatManager configuration and strategy options:** See [features/XP_AND_STATS.md#stat-increase-strategies](features/XP_AND_STATS.md#stat-increase-strategies)
+**For custom StatManager configuration and strategy options:** See [features/XP_AND_STATS.md#stat-increase-strategies](features/game/XP_AND_STATS.md#stat-increase-strategies)
 
 #### Types
 
 | Type | Location | Description |
 |------|----------|-------------|
-| `CharacterUpdateResult` | [src/core/progression/CharacterUpdater.ts](src/core/progression/CharacterUpdater.ts) (11-20) | Result of character update with XP, level-up, and mastery data |
-| `LevelUpDetail` | [src/core/types/Progression.ts](src/core/types/Progression.ts) | Detailed breakdown of individual level-up (HP, proficiency, stats, features, spell slots) |
-| `ApplyPendingStatIncreaseResult` | [src/core/types/Progression.ts](src/core/types/Progression.ts) | Result of applying pending stat increase with stat change details |
+| `CharacterUpdateResult` | [src/core/progression/CharacterUpdater.ts](../src/core/progression/CharacterUpdater.ts) (11-20) | Result of character update with XP, level-up, and mastery data |
+| `LevelUpDetail` | [src/core/types/Progression.ts](../src/core/types/Progression.ts) | Detailed breakdown of individual level-up (HP, proficiency, stats, features, spell slots) |
+| `ApplyPendingStatIncreaseResult` | [src/core/types/Progression.ts](../src/core/types/Progression.ts) | Result of applying pending stat increase with stat change details |
 
 ---
 
 ### LevelUpProcessor
 
-*Location:* *[src/core/progression/LevelUpProcessor.ts](src/core/progression/LevelUpProcessor.ts)*
+*Location:* *[src/core/progression/LevelUpProcessor.ts](../src/core/progression/LevelUpProcessor.ts)*
 
 *Also known as: Level-up handler, character advancement*
 
@@ -4260,14 +4259,14 @@ Handles the mechanics of leveling up a character.
 
 | Type | Location | Description |
 |------|----------|-------------|
-| `LevelUpBenefits` | [src/core/progression/LevelUpProcessor.ts](src/core/progression/LevelUpProcessor.ts) | Benefits granted by leveling up (HP, proficiency, stats, spell slots, features) |
-| `UncappedProgressionConfig` | [src/core/progression/LevelUpProcessor.ts](src/core/progression/LevelUpProcessor.ts) | Custom formulas for uncapped mode XP thresholds and proficiency bonuses |
+| `LevelUpBenefits` | [src/core/progression/LevelUpProcessor.ts](../src/core/progression/LevelUpProcessor.ts) | Benefits granted by leveling up (HP, proficiency, stats, spell slots, features) |
+| `UncappedProgressionConfig` | [src/core/progression/LevelUpProcessor.ts](../src/core/progression/LevelUpProcessor.ts) | Custom formulas for uncapped mode XP thresholds and proficiency bonuses |
 
 ---
 
 ### PrestigeSystem
 
-*Location:* *[src/core/progression/PrestigeSystem.ts](src/core/progression/PrestigeSystem.ts)*
+*Location:* *[src/core/progression/PrestigeSystem.ts](../src/core/progression/PrestigeSystem.ts)*
 
 *Also known as: Track mastery, prestige system, mastery progression*
 
@@ -4332,10 +4331,10 @@ Handles the prestige mechanic where players reset their character after masterin
 
 | Type | Location | Description |
 |------|----------|-------------|
-| `PrestigeLevel` | [src/core/types/Prestige.ts](src/core/types/Prestige.ts) | Union type: 0 \| 1 \| 2 \| 3 \| 4 \| 5 \| 6 \| 7 \| 8 \| 9 \| 10 |
-| `PrestigeInfo` | [src/core/types/Prestige.ts](src/core/types/Prestige.ts) | Complete prestige info with progress, thresholds, and status |
-| `PrestigeResult` | [src/core/types/Prestige.ts](src/core/types/Prestige.ts) | Result of prestige operation with success/failure info |
-| `CustomThresholds` | [src/core/types/Prestige.ts](src/core/types/Prestige.ts) | Custom threshold overrides (playsThreshold, xpThreshold) |
+| `PrestigeLevel` | [src/core/types/Prestige.ts](../src/core/types/Prestige.ts) | Union type: 0 \| 1 \| 2 \| 3 \| 4 \| 5 \| 6 \| 7 \| 8 \| 9 \| 10 |
+| `PrestigeInfo` | [src/core/types/Prestige.ts](../src/core/types/Prestige.ts) | Complete prestige info with progress, thresholds, and status |
+| `PrestigeResult` | [src/core/types/Prestige.ts](../src/core/types/Prestige.ts) | Result of prestige operation with success/failure info |
+| `CustomThresholds` | [src/core/types/Prestige.ts](../src/core/types/Prestige.ts) | Custom threshold overrides (playsThreshold, xpThreshold) |
 
 #### Helper Functions
 
@@ -4348,7 +4347,7 @@ Handles the prestige mechanic where players reset their character after masterin
 
 ### RhythmXPCalculator
 
-*Location:* *[src/core/progression/RhythmXPCalculator.ts](src/core/progression/RhythmXPCalculator.ts)*
+*Location:* *[src/core/progression/RhythmXPCalculator.ts](../src/core/progression/RhythmXPCalculator.ts)*
 
 *Also known as: Rhythm game XP, beat game XP, music game XP calculator*
 
@@ -4358,7 +4357,7 @@ The system supports two parallel XP systems:
 1. **Per-button-press XP** (this class) - rewards timing accuracy, combos, groove
 2. **Listening session XP boost** (XPCalculator) - boosts background listening XP while playing
 
-**For usage examples, see [XP_AND_STATS.md](features/XP_AND_STATS.md#rhythm-game-xp)**
+**For usage examples, see [XP_AND_STATS.md](features/game/XP_AND_STATS.md#rhythm-game-xp)**
 
 #### Constructor
 
@@ -4393,23 +4392,23 @@ The calculator supports two modes:
 
 | Type | Location | Description |
 |------|----------|-------------|
-| `RhythmXPConfig` | [src/core/types/RhythmXP.ts](src/core/types/RhythmXP.ts) | Complete rhythm XP configuration (baseXP, xpRatio, combo, groove, maxMultiplier) |
-| `RhythmBaseXPConfig` | [src/core/types/RhythmXP.ts](src/core/types/RhythmXP.ts) | Base XP values for each accuracy level (perfect, great, good, ok, miss, wrongKey) |
-| `RhythmComboConfig` | [src/core/types/RhythmXP.ts](src/core/types/RhythmXP.ts) | Combo multiplier configuration (enabled, cap, formula, endBonus) |
-| `RhythmGrooveConfig` | [src/core/types/RhythmXP.ts](src/core/types/RhythmXP.ts) | Groove XP configuration (perHitMultiplier, perHitScale, endBonus) |
-| `ComboEndBonusConfig` | [src/core/types/RhythmXP.ts](src/core/types/RhythmXP.ts) | Combo end bonus configuration (enabled, formula) |
-| `GrooveEndBonusConfig` | [src/core/types/RhythmXP.ts](src/core/types/RhythmXP.ts) | Groove end bonus configuration (enabled, weights) |
+| `RhythmXPConfig` | [src/core/types/RhythmXP.ts](../src/core/types/RhythmXP.ts) | Complete rhythm XP configuration (baseXP, xpRatio, combo, groove, maxMultiplier) |
+| `RhythmBaseXPConfig` | [src/core/types/RhythmXP.ts](../src/core/types/RhythmXP.ts) | Base XP values for each accuracy level (perfect, great, good, ok, miss, wrongKey) |
+| `RhythmComboConfig` | [src/core/types/RhythmXP.ts](../src/core/types/RhythmXP.ts) | Combo multiplier configuration (enabled, cap, formula, endBonus) |
+| `RhythmGrooveConfig` | [src/core/types/RhythmXP.ts](../src/core/types/RhythmXP.ts) | Groove XP configuration (perHitMultiplier, perHitScale, endBonus) |
+| `ComboEndBonusConfig` | [src/core/types/RhythmXP.ts](../src/core/types/RhythmXP.ts) | Combo end bonus configuration (enabled, formula) |
+| `GrooveEndBonusConfig` | [src/core/types/RhythmXP.ts](../src/core/types/RhythmXP.ts) | Groove end bonus configuration (enabled, weights) |
 
 #### Result Types
 
 | Type | Location | Description |
 |------|----------|-------------|
-| `RhythmXPResult` | [src/core/types/RhythmXP.ts](src/core/types/RhythmXP.ts) | Result of calculating XP for a button press (scorePoints, baseXP, multipliers, finalScore, finalXP) |
-| `ComboEndBonusResult` | [src/core/types/RhythmXP.ts](src/core/types/RhythmXP.ts) | Result of combo end bonus (comboLength, bonusScore, bonusXP) |
-| `GrooveEndBonusResult` | [src/core/types/RhythmXP.ts](src/core/types/RhythmXP.ts) | Result of groove end bonus (bonusScore, bonusXP) |
-| `GrooveEndStats` | [src/core/types/RhythmXP.ts](src/core/types/RhythmXP.ts) | Input stats for groove end bonus (maxStreak, avgHotness, duration, totalHits) |
-| `GrooveStats` | [src/core/types/RhythmXP.ts](src/core/types/RhythmXP.ts) | Full groove statistics from GrooveAnalyzer |
-| `RhythmSessionTotals` | [src/core/types/RhythmXP.ts](src/core/types/RhythmXP.ts) | Cumulative session statistics (totalScore, totalXP, maxCombo, accuracyDistribution, accuracyPercentage, duration) |
+| `RhythmXPResult` | [src/core/types/RhythmXP.ts](../src/core/types/RhythmXP.ts) | Result of calculating XP for a button press (scorePoints, baseXP, multipliers, finalScore, finalXP) |
+| `ComboEndBonusResult` | [src/core/types/RhythmXP.ts](../src/core/types/RhythmXP.ts) | Result of combo end bonus (comboLength, bonusScore, bonusXP) |
+| `GrooveEndBonusResult` | [src/core/types/RhythmXP.ts](../src/core/types/RhythmXP.ts) | Result of groove end bonus (bonusScore, bonusXP) |
+| `GrooveEndStats` | [src/core/types/RhythmXP.ts](../src/core/types/RhythmXP.ts) | Input stats for groove end bonus (maxStreak, avgHotness, duration, totalHits) |
+| `GrooveStats` | [src/core/types/RhythmXP.ts](../src/core/types/RhythmXP.ts) | Full groove statistics from GrooveAnalyzer |
+| `RhythmSessionTotals` | [src/core/types/RhythmXP.ts](../src/core/types/RhythmXP.ts) | Cumulative session statistics (totalScore, totalXP, maxCombo, accuracyDistribution, accuracyPercentage, duration) |
 
 #### Constants
 
@@ -4424,7 +4423,7 @@ The calculator supports two modes:
 | `mergeRhythmXPConfig(userConfig?)` | `RhythmXPConfig` | Merge user config with defaults |
 | `shouldAccuracyBreakCombo(accuracy, okBreaksCombo?)` | `boolean` | Check if accuracy should break combo streak. Returns `true` for 'miss' and 'wrongKey', always. For 'ok', returns `true` by default (configurable). Perfect/great/good never break combo. |
 
-**For configuration details, session tracking, and stateless usage examples:** See [features/XP_AND_STATS.md#rhythm-game-xp](features/XP_AND_STATS.md#rhythm-game-xp)
+**For configuration details, session tracking, and stateless usage examples:** See [features/XP_AND_STATS.md#rhythm-game-xp](features/game/XP_AND_STATS.md#rhythm-game-xp)
 
 ---
 
@@ -4432,7 +4431,7 @@ The calculator supports two modes:
 
 *Also known as: Stat boosts, ability score increases, stat progression, attribute increases*
 
-*Location:* *[src/core/progression/stat/StatManager.ts](src/core/progression/stat/StatManager.ts)*
+*Location:* *[src/core/progression/stat/StatManager.ts](../src/core/progression/stat/StatManager.ts)*
 
 Manages D&D 5e-style stat increases for character progression with flexible strategies for level-ups, items, and custom formulas.
 
@@ -4458,11 +4457,11 @@ Manages D&D 5e-style stat increases for character progression with flexible stra
 
 | Type | Location | Description |
 |------|----------|-------------|
-| `StatIncreaseConfig` | [src/core/types/Progression.ts](src/core/types/Progression.ts) | Configuration with maxStatCap, strategy, autoApply, statIncreaseLevels |
-| `StatIncreaseResult` | [src/core/types/Progression.ts](src/core/types/Progression.ts) | Result with updated character, increases array, capped array, source, timestamp |
-| `StatSelectionValidationError` | [src/core/types/Progression.ts](src/core/types/Progression.ts) | Validation error with reason (invalid_ability, invalid_amount, exceeds_cap, wrong_pattern, duplicate_ability) |
+| `StatIncreaseConfig` | [src/core/types/Progression.ts](../src/core/types/Progression.ts) | Configuration with maxStatCap, strategy, autoApply, statIncreaseLevels |
+| `StatIncreaseResult` | [src/core/types/Progression.ts](../src/core/types/Progression.ts) | Result with updated character, increases array, capped array, source, timestamp |
+| `StatSelectionValidationError` | [src/core/types/Progression.ts](../src/core/types/Progression.ts) | Validation error with reason (invalid_ability, invalid_amount, exceeds_cap, wrong_pattern, duplicate_ability) |
 
-For complete stat increase examples (manual selection, auto-selection, custom formulas, potions/curses), see [XP_AND_STATS.md](features/XP_AND_STATS.md#stat-increase-strategies).
+For complete stat increase examples (manual selection, auto-selection, custom formulas, potions/curses), see [XP_AND_STATS.md](features/game/XP_AND_STATS.md#stat-increase-strategies).
 
 ### Built-in Strategies
 
@@ -4480,7 +4479,7 @@ For complete stat increase examples (manual selection, auto-selection, custom fo
 
 **Type:** `StatIncreaseStrategyType`
 
-*Location:* *[src/core/types/Progression.ts](src/core/types/Progression.ts)*
+*Location:* *[src/core/types/Progression.ts](../src/core/types/Progression.ts)*
 
 | Strategy Value | Description |
 |----------------|-------------|
@@ -4511,7 +4510,7 @@ The engine supports two game modes for character progression:
 
 The `gameMode` is stored on the character and automatically used during level-ups.
 
-**For usage examples and progression configuration:** See [features/XP_AND_STATS.md#game-mode-selection](features/XP_AND_STATS.md#game-mode-selection)
+**For usage examples and progression configuration:** See [features/XP_AND_STATS.md#game-mode-selection](features/game/XP_AND_STATS.md#game-mode-selection)
 
 ---
 
@@ -4527,7 +4526,7 @@ The engine provides centralized configuration options for sensors and progressio
 
 *Also known as: Sensor settings, environment configuration, runtime configuration*
 
-*Location:* *[src/core/config/sensorConfig.ts](src/core/config/sensorConfig.ts)*
+*Location:* *[src/core/config/sensorConfig.ts](../src/core/config/sensorConfig.ts)*
 
 Centralized configuration for sensors, XP modifiers, and retry logic.
 
@@ -4570,7 +4569,7 @@ Centralized configuration for sensors, XP modifiers, and retry logic.
 
 *Also known as: XP settings, level-up configuration, progression rules*
 
-*Location:* *[src/core/config/progressionConfig.ts](src/core/config/progressionConfig.ts)*
+*Location:* *[src/core/config/progressionConfig.ts](../src/core/config/progressionConfig.ts)*
 
 Configuration for XP thresholds, stat increases, and level-up behavior.
 
@@ -4598,9 +4597,9 @@ Configuration for XP thresholds, stat increases, and level-up behavior.
 ## Environmental Sensors
 *Also known as: IRL sensors, real-world sensors, environmental context, GPS/weather integration*
 
-*Location:* *[src/core/sensors/EnvironmentalSensors.ts](src/core/sensors/EnvironmentalSensors.ts)*
+*Location:* *[src/core/sensors/EnvironmentalSensors.ts](../src/core/sensors/EnvironmentalSensors.ts)*
 
-**For usage examples, see [features/IRL_SENSORS.md](features/IRL_SENSORS.md)**
+**For usage examples, see [features/IRL_SENSORS.md](features/game/IRL_SENSORS.md)**
 
 Integrates real-world data (GPS, Weather, Motion, Light) to influence XP generation.
 
@@ -4636,7 +4635,7 @@ Integrates real-world data (GPS, Weather, Motion, Light) to influence XP generat
 
 #### Helper: `GeolocationProvider`
 
-*Location:* *[src/core/sensors/GeolocationProvider.ts](src/core/sensors/GeolocationProvider.ts)*
+*Location:* *[src/core/sensors/GeolocationProvider.ts](../src/core/sensors/GeolocationProvider.ts)*
 
 Handles GPS data and biome detection with caching support.
 
@@ -4664,7 +4663,7 @@ Handles GPS data and biome detection with caching support.
 
 #### Helper: `MotionDetector`
 
-*Location:* *[src/core/sensors/MotionDetector.ts](src/core/sensors/MotionDetector.ts)*
+*Location:* *[src/core/sensors/MotionDetector.ts](../src/core/sensors/MotionDetector.ts)*
 
 Handles accelerometer and gyroscope data for activity detection.
 
@@ -4679,7 +4678,7 @@ Handles accelerometer and gyroscope data for activity detection.
 
 #### Helper: `WeatherAPIClient`
 
-*Location:* *[src/core/sensors/WeatherAPIClient.ts](src/core/sensors/WeatherAPIClient.ts)*
+*Location:* *[src/core/sensors/WeatherAPIClient.ts](../src/core/sensors/WeatherAPIClient.ts)*
 
 Fetches weather data and forecasts from OpenWeatherMap API.
 
@@ -4719,7 +4718,7 @@ Fetches weather data and forecasts from OpenWeatherMap API.
 
 ##### Solar Information (`getSolarInfo`)
 
-*[src/core/sensors/WeatherAPIClient.ts](src/core/sensors/WeatherAPIClient.ts)*
+*[src/core/sensors/WeatherAPIClient.ts](../src/core/sensors/WeatherAPIClient.ts)*
 
 Astronomical calculations for sunrise, sunset, and day stage. **Works without an API key** using pure astronomical math (NOAA algorithm).
 
@@ -4744,14 +4743,14 @@ Astronomical calculations for sunrise, sunset, and day stage. **Works without an
 | `day` | Between sunrise and sunset |
 | `dusk` | Between sunset and civil dusk (~30 min) |
 
-*For usage examples, see [IRL_SENSORS.md](features/IRL_SENSORS.md#solar-information-no-api-key-required).*
+*For usage examples, see [IRL_SENSORS.md](features/game/IRL_SENSORS.md#solar-information-no-api-key-required).*
 
 ---
 
 ## Gaming Integration
 *Also known as: Gaming sensors, platform detection, game activity monitoring, Steam integration*
 
-*Location:* *[src/core/sensors/GamingPlatformSensors.ts](src/core/sensors/GamingPlatformSensors.ts)*
+*Location:* *[src/core/sensors/GamingPlatformSensors.ts](../src/core/sensors/GamingPlatformSensors.ts)*
 
 Monitors Steam activity to award gaming bonuses.
 
@@ -4771,7 +4770,7 @@ Monitors Steam activity to award gaming bonuses.
 | `printDashboard(config?)` | Prints formatted gaming sensor dashboard to console |
 
 ### SteamAPIClient
-*Location:* *[src/core/sensors/SteamAPIClient.ts](src/core/sensors/SteamAPIClient.ts)*
+*Location:* *[src/core/sensors/SteamAPIClient.ts](../src/core/sensors/SteamAPIClient.ts)*
 
 | Method | Description |
 |--------|-------------|
@@ -4788,11 +4787,11 @@ Monitors Steam activity to award gaming bonuses.
 
 *Also known as: D&D 5e combat, turn-based combat, battle system, encounter system*
 
-**For usage examples, see [COMBAT_SYSTEM.md](features/COMBAT_SYSTEM.md)**
+**For usage examples, see [COMBAT_SYSTEM.md](features/game/COMBAT_SYSTEM.md)**
 
 ### CombatEngine
 
-*Location:* *[src/core/combat/CombatEngine.ts](src/core/combat/CombatEngine.ts)*
+*Location:* *[src/core/combat/CombatEngine.ts](../src/core/combat/CombatEngine.ts)*
 
 D&D 5e turn-based combat engine with initiative, attacks, spell casting, and damage mechanics.
 
@@ -4837,7 +4836,7 @@ D&D 5e turn-based combat engine with initiative, attacks, spell casting, and dam
 
 *Also known as: Turn order manager, initiative tracker*
 
-*Location:* *[src/core/combat/InitiativeRoller.ts](src/core/combat/InitiativeRoller.ts)*
+*Location:* *[src/core/combat/InitiativeRoller.ts](../src/core/combat/InitiativeRoller.ts)*
 
 > **Note:** Instance class - create with `new InitiativeRoller()`
 
@@ -4857,7 +4856,7 @@ Manages D&D 5e initiative system (rolling, sorting, turn progression).
 
 *Also known as: Dice system, RNG, random number generator, d20 roller*
 
-*Location:* *[src/core/combat/DiceRoller.ts](src/core/combat/DiceRoller.ts)*
+*Location:* *[src/core/combat/DiceRoller.ts](../src/core/combat/DiceRoller.ts)*
 
 > **Note:** Static class - call methods directly without instantiation: `DiceRoller.rollD20()`
 
@@ -4917,7 +4916,7 @@ Utility class for D&D-style dice rolling mechanics.
 
 *Also known as: Attack handler, melee/ranged attacks, to-hit calculator*
 
-*Location:* *[src/core/combat/AttackResolver.ts](src/core/combat/AttackResolver.ts)*
+*Location:* *[src/core/combat/AttackResolver.ts](../src/core/combat/AttackResolver.ts)*
 
 > **Note:** Instance class - create with `new AttackResolver(diceRoller?, hitMode?)`
 
@@ -4947,7 +4946,7 @@ The `damageScale` field on `AttackRoll` indicates the multiplier applied (1.0 = 
 
 *Also known as: Spell system, magic casting, spell slot manager*
 
-*Location:* *[src/core/combat/SpellCaster.ts](src/core/combat/SpellCaster.ts)*
+*Location:* *[src/core/combat/SpellCaster.ts](../src/core/combat/SpellCaster.ts)*
 
 > **Note:** Instance class - create with `new SpellCaster()`
 
@@ -4969,11 +4968,11 @@ Handles spell casting mechanics (spell slots, saving throws, spell damage).
 
 *Also known as: Deterministic dice roller, simulation dice, seeded RNG*
 
-*Location:* *[src/core/combat/SeededDiceRoller.ts](src/core/combat/SeededDiceRoller.ts)*
+*Location:* *[src/core/combat/SeededDiceRoller.ts](../src/core/combat/SeededDiceRoller.ts)*
 
 > **Note:** Instance class — create with `new SeededDiceRoller(seed)` or `createSeededRoller(seed)`
 >
-> **For full documentation, see [Seeded Dice Roller](features/ROLLS_AND_SEEDS.md#seeded-dice-roller) and [Seeded RNG in Combat Simulations](features/ROLLS_AND_SEEDS.md#seeded-rng-in-combat-simulations) in ROLLS_AND_SEEDS.md.**
+> **For full documentation, see [Seeded Dice Roller](features/game/ROLLS_AND_SEEDS.md#seeded-dice-roller) and [Seeded RNG in Combat Simulations](features/game/ROLLS_AND_SEEDS.md#seeded-rng-in-combat-simulations) in ROLLS_AND_SEEDS.md.**
 
 Deterministic D&D-style dice rolling for reproducible combat simulations. Implements the same API as `DiceRoller` but uses `SeededRNG` internally, producing deterministic results given the same seed and call sequence.
 
@@ -4989,13 +4988,13 @@ Deterministic D&D-style dice rolling for reproducible combat simulations. Implem
 |----------|-------------|
 | `createSeededRoller(seed: string): SeededDiceRoller` | Create a seeded roller from a seed string (convenience factory) |
 
-**Methods:** Mirrors the static `DiceRoller` API — see [ROLLS_AND_SEEDS.md](features/ROLLS_AND_SEEDS.md#api-reference) for the full table.
+**Methods:** Mirrors the static `DiceRoller` API — see [ROLLS_AND_SEEDS.md](features/game/ROLLS_AND_SEEDS.md#api-reference) for the full table.
 
 ### CombatAI
 
 *Also known as: AI decision engine, combat AI, NPC AI*
 
-*Location:* *[src/core/combat/AI/CombatAI.ts](src/core/combat/AI/CombatAI.ts)*
+*Location:* *[src/core/combat/AI/CombatAI.ts](../src/core/combat/AI/CombatAI.ts)*
 
 > **Note:** Instance class — create with `new CombatAI(config)`
 
@@ -5026,7 +5025,7 @@ Decision engine for AI-controlled combatants. Produces an `AIDecision` for each 
 
 #### Combat AI Types
 
-*Location:* *[src/core/types/CombatAI.ts](src/core/types/CombatAI.ts)*
+*Location:* *[src/core/types/CombatAI.ts](../src/core/types/CombatAI.ts)*
 
 | Type | Description | Key Properties |
 |------|-------------|----------------|
@@ -5040,7 +5039,7 @@ Decision engine for AI-controlled combatants. Produces an `AIDecision` for each 
 
 *Also known as: AI combat orchestrator, simulation runner*
 
-*Location:* *[src/core/combat/AI/AICombatRunner.ts](src/core/combat/AI/AICombatRunner.ts)*
+*Location:* *[src/core/combat/AI/AICombatRunner.ts](../src/core/combat/AI/AICombatRunner.ts)*
 
 > **Note:** Instance class — create with `new AICombatRunner()`
 
@@ -5062,7 +5061,7 @@ Orchestrates full combat encounters with AI decision-making. Bridges `CombatAI` 
 
 *Also known as: Combat statistics analyzer, metrics computer*
 
-*Location:* *[src/core/combat/AI/CombatMetricsTracker.ts](src/core/combat/AI/CombatMetricsTracker.ts)*
+*Location:* *[src/core/combat/AI/CombatMetricsTracker.ts](../src/core/combat/AI/CombatMetricsTracker.ts)*
 
 > **Note:** Instance class — create with `new CombatMetricsTracker()`
 
@@ -5082,11 +5081,11 @@ Post-hoc analysis that computes per-combatant statistics from a completed `Comba
 
 *Also known as: Monte Carlo simulator, combat simulation engine*
 
-*Location:* *[src/core/combat/Simulation/CombatSimulator.ts](src/core/combat/Simulation/CombatSimulator.ts)*
+*Location:* *[src/core/combat/Simulation/CombatSimulator.ts](../src/core/combat/Simulation/CombatSimulator.ts)*
 
 > **Note:** Instance class — create with `new CombatSimulator()`
 >
-> **For usage examples and detailed explanation, see [Monte Carlo Simulation](features/COMBAT_SYSTEM.md#monte-carlo-simulation) in COMBAT_SYSTEM.md.**
+> **For usage examples and detailed explanation, see [Monte Carlo Simulation](features/game/COMBAT_SYSTEM.md#monte-carlo-simulation) in COMBAT_SYSTEM.md.**
 
 Monte Carlo combat simulation engine. Runs N independent combat simulations with seeded RNG, aggregates statistical results, and returns structured data for balance analysis. Each run gets a unique seed (`baseSeed-runIndex`). Stateless between `run()` calls.
 
@@ -5125,11 +5124,11 @@ Monte Carlo combat simulation engine. Runs N independent combat simulations with
 
 *Also known as: Encounter balance checker, difficulty validator*
 
-*Location:* *[src/core/combat/Analysis/BalanceValidator.ts](src/core/combat/Analysis/BalanceValidator.ts)*
+*Location:* *[src/core/combat/Analysis/BalanceValidator.ts](../src/core/combat/Analysis/BalanceValidator.ts)*
 
 > **Note:** Instance class — create with `new BalanceValidator()`
 >
-> **For usage examples and detailed explanation, see [Simulation-Based Balance Validation](features/ENEMY_GENERATION.md#simulation-based-balance-validation) in ENEMY_GENERATION.md.**
+> **For usage examples and detailed explanation, see [Simulation-Based Balance Validation](features/game/ENEMY_GENERATION.md#simulation-based-balance-validation) in ENEMY_GENERATION.md.**
 
 Validates encounter balance using Monte Carlo simulation results. Compares actual player win rate against expected win rates per difficulty tier. Produces a `BalanceReport` with balance score, variance classification, and actionable recommendations.
 
@@ -5158,11 +5157,11 @@ Validates encounter balance using Monte Carlo simulation results. Compares actua
 
 *Also known as: Parameter sweep, sweep analysis*
 
-*Location:* *[src/core/combat/Analysis/ParameterSweep.ts](src/core/combat/Analysis/ParameterSweep.ts)*
+*Location:* *[src/core/combat/Analysis/ParameterSweep.ts](../src/core/combat/Analysis/ParameterSweep.ts)*
 
 > **Note:** Instance class — create with `new ParameterSweep()`
 >
-> **For usage examples and detailed explanation, see [Parameter Sweep](features/ENEMY_GENERATION.md#parameter-sweep) in ENEMY_GENERATION.md.**
+> **For usage examples and detailed explanation, see [Parameter Sweep](features/game/ENEMY_GENERATION.md#parameter-sweep) in ENEMY_GENERATION.md.**
 
 Varies a single encounter parameter across a range and runs simulations at each data point. Produces `SweepResults` with one data point per parameter value, useful for finding difficulty sweet spots. Stateless between `sweep()` calls.
 
@@ -5197,11 +5196,11 @@ Varies a single encounter parameter across a range and runs simulations at each 
 
 *Also known as: A/B comparison, config comparison*
 
-*Location:* *[src/core/combat/Analysis/ComparativeAnalyzer.ts](src/core/combat/Analysis/ComparativeAnalyzer.ts)*
+*Location:* *[src/core/combat/Analysis/ComparativeAnalyzer.ts](../src/core/combat/Analysis/ComparativeAnalyzer.ts)*
 
 > **Note:** Instance class — create with `new ComparativeAnalyzer()`
 >
-> **For usage examples and detailed explanation, see [Comparative Analysis](features/ENEMY_GENERATION.md#comparative-analysis) in ENEMY_GENERATION.md.**
+> **For usage examples and detailed explanation, see [Comparative Analysis](features/game/ENEMY_GENERATION.md#comparative-analysis) in ENEMY_GENERATION.md.**
 
 Compares two encounter configurations using identical-seed simulation. Both configs are simulated with the same seed sequence, eliminating dice roll variance so outcome differences are attributable to the configuration change. Stateless between `compare()` calls.
 
@@ -5236,11 +5235,11 @@ Compares two encounter configurations using identical-seed simulation. Both conf
 
 *Also known as: CR suggestion engine, difficulty finder*
 
-*Location:* *[src/core/combat/Analysis/DifficultyCalculator.ts](src/core/combat/Analysis/DifficultyCalculator.ts)*
+*Location:* *[src/core/combat/Analysis/DifficultyCalculator.ts](../src/core/combat/Analysis/DifficultyCalculator.ts)*
 
 > **Note:** Instance class — create with `new DifficultyCalculator()`
 >
-> **For usage examples and detailed explanation, see [Difficulty Calculator](features/ENEMY_GENERATION.md#difficulty-calculator) in ENEMY_GENERATION.md.**
+> **For usage examples and detailed explanation, see [Difficulty Calculator](features/game/ENEMY_GENERATION.md#difficulty-calculator) in ENEMY_GENERATION.md.**
 
 Suggests enemy CR for a target difficulty using simulation-driven binary search. Two-phase approach: (1) XP-budget initial CR estimate, (2) simulation-driven refinement adjusting CR up/down until win rate converges. Stateless between `suggest()` calls.
 
@@ -5276,11 +5275,11 @@ Suggests enemy CR for a target difficulty using simulation-driven binary search.
 
 ## Enemy Generation
 
-**For usage examples, see [ENEMY_GENERATION.md](ENEMY_GENERATION.md)**
+**For usage examples, see [ENEMY_GENERATION.md](features/game/ENEMY_GENERATION.md)**
 
 ### EnemyGenerator
 
-*Location:* *[src/core/generation/EnemyGenerator.ts](src/core/generation/EnemyGenerator.ts)*
+*Location:* *[src/core/generation/EnemyGenerator.ts](../src/core/generation/EnemyGenerator.ts)*
 
 Deterministic enemy generator that creates balanced encounters based on party strength or target CR. All generation is seeded for reproducibility.
 
@@ -5295,7 +5294,7 @@ Deterministic enemy generator that creates balanced encounters based on party st
 
 ### CR/Level Conversion
 
-*Location:* *[src/core/generation/CRLevelConverter.ts](src/core/generation/CRLevelConverter.ts)*
+*Location:* *[src/core/generation/CRLevelConverter.ts](../src/core/generation/CRLevelConverter.ts)*
 
 Bidirectional conversion between Challenge Rating (CR) and character level for enemy generation and encounter balancing.
 
@@ -5309,7 +5308,7 @@ Bidirectional conversion between Challenge Rating (CR) and character level for e
 | `formatCR(cr: number)` | `string` | Format CR with fractional notation (e.g., "1/4", "1/2") |
 | `createCRTuning(options?: Partial<CRTuningConfig>)` | `CRTuningConfig` | Create custom CR tuning configuration |
 
-**For usage examples (single enemy generation, encounter generation, audio influence):** See [features/ENEMY_GENERATION.md](features/ENEMY_GENERATION.md#enemy-generation)
+**For usage examples (single enemy generation, encounter generation, audio influence):** See [features/ENEMY_GENERATION.md](features/game/ENEMY_GENERATION.md#enemy-generation)
 
 **Generation Options (EnemyGenerationOptions):**
 
@@ -5365,7 +5364,7 @@ Bidirectional conversion between Challenge Rating (CR) and character level for e
 
 ### PartyAnalyzer
 
-*Location:* *[src/core/combat/PartyAnalyzer.ts](src/core/combat/PartyAnalyzer.ts)*
+*Location:* *[src/core/combat/PartyAnalyzer.ts](../src/core/combat/PartyAnalyzer.ts)*
 
 Analyzes party strength for encounter generation using D&D 5e encounter building rules.
 
@@ -5399,7 +5398,7 @@ Analyzes party strength for encounter generation using D&D 5e encounter building
 
 ### Encounter Balance Constants
 
-*Location:* *[src/constants/EncounterBalance.ts](src/constants/EncounterBalance.ts)*
+*Location:* *[src/constants/EncounterBalance.ts](../src/constants/EncounterBalance.ts)*
 
 D&D 5e official encounter building tables for balanced encounters.
 
@@ -5437,7 +5436,7 @@ D&D 5e official encounter building tables for balanced encounters.
 ### EnemyEquipmentGenerator
 *Also known as: Enemy equipment manager, gear generator*
 
-*Location:* *[src/core/generation/EnemyEquipmentGenerator.ts](src/core/generation/EnemyEquipmentGenerator.ts)*
+*Location:* *[src/core/generation/EnemyEquipmentGenerator.ts](../src/core/generation/EnemyEquipmentGenerator.ts)*
 
 Generates equipment for enemy characters based on archetype and rarity. Equipment selection is deterministic and uses seeded RNG for reproducibility.
 
@@ -5473,7 +5472,7 @@ Generates equipment for enemy characters based on archetype and rarity. Equipmen
 ### SpellcastingGenerator
 *Also known as: Enemy spell system, caster generator*
 
-*Location:* *[src/core/generation/SpellcastingGenerator.ts](src/core/generation/SpellcastingGenerator.ts)*
+*Location:* *[src/core/generation/SpellcastingGenerator.ts](../src/core/generation/SpellcastingGenerator.ts)*
 
 Generates innate spellcasting abilities for enemy casters. Unlike player spellcasting, enemies use a simplified system with predefined spell lists.
 
@@ -5519,7 +5518,7 @@ Generates innate spellcasting abilities for enemy casters. Unlike player spellca
 ### LegendaryGenerator
 *Also known as: Boss action system, legendary action generator*
 
-*Location:* *[src/core/generation/LegendaryGenerator.ts](src/core/generation/LegendaryGenerator.ts)*
+*Location:* *[src/core/generation/LegendaryGenerator.ts](../src/core/generation/LegendaryGenerator.ts)*
 
 Generates legendary actions and resistances for boss-tier enemies. Bosses receive 3 legendary actions per round and 3 legendary resistances per day.
 
@@ -5604,7 +5603,7 @@ Audio profile affects enemy stat distribution during generation. This is a subtl
 
 ### Enemy Type Definitions
 
-*Location:* *[src/core/types/Enemy.ts](src/core/types/Enemy.ts)*
+*Location:* *[src/core/types/Enemy.ts](../src/core/types/Enemy.ts)*
 
 **EnemyCategory:**
 
@@ -5665,34 +5664,34 @@ Audio profile affects enemy stat distribution during generation. This is a subtl
 
 ### Enemy Template Files
 
-**For usage examples, see [ENEMY_GENERATION.md](ENEMY_GENERATION.md)**
+**For usage examples, see [ENEMY_GENERATION.md](features/game/ENEMY_GENERATION.md)**
 
 The following template files contain enemy definitions organized by category:
 
 | Template File | Location | Description |
 |---------------|----------|-------------|
-| **Humanoid** | [`src/constants/EnemyTemplates/Humanoid.ts`](src/constants/EnemyTemplates/Humanoid.ts) | Basic civilized enemies (orc, goblin, etc.) |
-| **Beast** | [`src/constants/EnemyTemplates/Beast.ts`](src/constants/EnemyTemplates/Beast.ts) | Natural animals and magical creatures |
-| **Undead** | [`src/constants/EnemyTemplates/Undead.ts`](src/constants/EnemyTemplates/Undead.ts) | Undead creatures with necrotic resistance and poison immunity |
-| **Fiend** | [`src/constants/EnemyTemplates/Fiend.ts`](src/constants/EnemyTemplates/Fiend.ts) | Fiendish creatures with fire/cold resistance and poison immunity |
-| **Elemental** | [`src/constants/EnemyTemplates/Elemental.ts`](src/constants/EnemyTemplates/Elemental.ts) | Elemental creatures with immunity to their element type |
-| **Construct** | [`src/constants/EnemyTemplates/Construct.ts`](src/constants/EnemyTemplates/Construct.ts) | Construct creatures with poison/psychic immunity and no healing |
-| **Dragon** | [`src/constants/EnemyTemplates/Dragon.ts`](src/constants/EnemyTemplates/Dragon.ts) | Dragon type creatures with elemental immunities and breath weapons |
-| **Monstrosity** | [`src/constants/EnemyTemplates/Monstrosity.ts`](src/constants/EnemyTemplates/Monstrosity.ts) | Monstrosities with varied unique abilities |
+| **Humanoid** | [`src/constants/EnemyTemplates/Humanoid.ts`](../src/constants/EnemyTemplates/Humanoid.ts) | Basic civilized enemies (orc, goblin, etc.) |
+| **Beast** | [`src/constants/EnemyTemplates/Beast.ts`](../src/constants/EnemyTemplates/Beast.ts) | Natural animals and magical creatures |
+| **Undead** | [`src/constants/EnemyTemplates/Undead.ts`](../src/constants/EnemyTemplates/Undead.ts) | Undead creatures with necrotic resistance and poison immunity |
+| **Fiend** | [`src/constants/EnemyTemplates/Fiend.ts`](../src/constants/EnemyTemplates/Fiend.ts) | Fiendish creatures with fire/cold resistance and poison immunity |
+| **Elemental** | [`src/constants/EnemyTemplates/Elemental.ts`](../src/constants/EnemyTemplates/Elemental.ts) | Elemental creatures with immunity to their element type |
+| **Construct** | [`src/constants/EnemyTemplates/Construct.ts`](../src/constants/EnemyTemplates/Construct.ts) | Construct creatures with poison/psychic immunity and no healing |
+| **Dragon** | [`src/constants/EnemyTemplates/Dragon.ts`](../src/constants/EnemyTemplates/Dragon.ts) | Dragon type creatures with elemental immunities and breath weapons |
+| **Monstrosity** | [`src/constants/EnemyTemplates/Monstrosity.ts`](../src/constants/EnemyTemplates/Monstrosity.ts) | Monstrosities with varied unique abilities |
 
 ---
 
 ## Equipment System
 
-*Location:* *[src/core/equipment/](src/core/equipment/)*, `src/core/types/Equipment.ts`, `src/core/generation/EquipmentGenerator.ts`
+*Location:* *[src/core/equipment/](../src/core/equipment/)*, `src/core/types/Equipment.ts`, `src/core/generation/EquipmentGenerator.ts`
 
-**For comprehensive documentation, see [EQUIPMENT_SYSTEM.md](features/EQUIPMENT_SYSTEM.md)**
+**For comprehensive documentation, see [EQUIPMENT_SYSTEM.md](features/game/EQUIPMENT_SYSTEM.md)**
 
 ### Equipment Types
 
 *Also known as: Item mods, enchantments, affixes, bonuses*
 
-*Location:* *[src/core/types/Equipment.ts](src/core/types/Equipment.ts)*
+*Location:* *[src/core/types/Equipment.ts](../src/core/types/Equipment.ts)*
 
 #### EquipmentPropertyType
 
@@ -5727,23 +5726,23 @@ Conditional property triggers:
 
 | Type | Description | Location |
 |------|-------------|----------|
-| `EquipmentProperty` | Single property with type, target, value, optional condition | [src/core/types/Equipment.ts](src/core/types/Equipment.ts) |
-| `EnhancedEquipment` | Full equipment definition with properties, features, skills, spells, damage, AC, icon, image | [src/core/types/Equipment.ts](src/core/types/Equipment.ts) |
-| `EquipmentModification` | Enchantment/curse applied to equipment with properties and additions | [src/core/types/Equipment.ts](src/core/types/Equipment.ts) |
-| `EnhancedInventoryItem` | Inventory item with quantity, equipped status, modifications | [src/core/types/Equipment.ts](src/core/types/Equipment.ts) |
-| `EffectApplicationResult` | Result of applying/removing equipment effects | [src/core/types/Equipment.ts](src/core/types/Equipment.ts) |
-| `EquipmentValidationResult` | Result of validating equipment data | [src/core/types/Equipment.ts](src/core/types/Equipment.ts) |
-| `SpawnRandomOptions` | Options for filtering random equipment spawns | [src/core/types/Equipment.ts](src/core/types/Equipment.ts) |
-| `TreasureHoardResult` | Result of generating treasure hoard | [src/core/types/Equipment.ts](src/core/types/Equipment.ts) |
-| `BoxDropPool` | Single entry in a box drop pool (weight, itemName, quantity, gold) | [src/core/types/Equipment.ts](src/core/types/Equipment.ts) |
-| `BoxDrop` | A single drop slot containing a weighted pool of possible items | [src/core/types/Equipment.ts](src/core/types/Equipment.ts) |
-| `BoxContents` | Box configuration (drops array and consumeOnOpen flag) | [src/core/types/Equipment.ts](src/core/types/Equipment.ts) |
-| `BoxOpenResult` | Result of opening a box (items array, gold total, consumeBox flag) | [src/core/types/Equipment.ts](src/core/types/Equipment.ts) |
+| `EquipmentProperty` | Single property with type, target, value, optional condition | [src/core/types/Equipment.ts](../src/core/types/Equipment.ts) |
+| `EnhancedEquipment` | Full equipment definition with properties, features, skills, spells, damage, AC, icon, image | [src/core/types/Equipment.ts](../src/core/types/Equipment.ts) |
+| `EquipmentModification` | Enchantment/curse applied to equipment with properties and additions | [src/core/types/Equipment.ts](../src/core/types/Equipment.ts) |
+| `EnhancedInventoryItem` | Inventory item with quantity, equipped status, modifications | [src/core/types/Equipment.ts](../src/core/types/Equipment.ts) |
+| `EffectApplicationResult` | Result of applying/removing equipment effects | [src/core/types/Equipment.ts](../src/core/types/Equipment.ts) |
+| `EquipmentValidationResult` | Result of validating equipment data | [src/core/types/Equipment.ts](../src/core/types/Equipment.ts) |
+| `SpawnRandomOptions` | Options for filtering random equipment spawns | [src/core/types/Equipment.ts](../src/core/types/Equipment.ts) |
+| `TreasureHoardResult` | Result of generating treasure hoard | [src/core/types/Equipment.ts](../src/core/types/Equipment.ts) |
+| `BoxDropPool` | Single entry in a box drop pool (weight, itemName, quantity, gold) | [src/core/types/Equipment.ts](../src/core/types/Equipment.ts) |
+| `BoxDrop` | A single drop slot containing a weighted pool of possible items | [src/core/types/Equipment.ts](../src/core/types/Equipment.ts) |
+| `BoxContents` | Box configuration (drops array and consumeOnOpen flag) | [src/core/types/Equipment.ts](../src/core/types/Equipment.ts) |
+| `BoxOpenResult` | Result of opening a box (items array, gold total, consumeBox flag) | [src/core/types/Equipment.ts](../src/core/types/Equipment.ts) |
 
 ### EquipmentEffectApplier
 *Also known as: Equipment effects manager, item bonus applier, equip/unequip handler*
 
-*Location:* *[src/core/equipment/EquipmentEffectApplier.ts](src/core/equipment/EquipmentEffectApplier.ts)*
+*Location:* *[src/core/equipment/EquipmentEffectApplier.ts](../src/core/equipment/EquipmentEffectApplier.ts)*
 
 Static class for applying and removing equipment effects when equipping/unequipping items. All equipment effects stack by default.
 
@@ -5758,7 +5757,7 @@ Static class for applying and removing equipment effects when equipping/unequipp
 ### EquipmentValidator
 *Also known as: Equipment validation, equipment data checker, property validator*
 
-*Location:* *[src/core/equipment/EquipmentValidator.ts](src/core/equipment/EquipmentValidator.ts)*
+*Location:* *[src/core/equipment/EquipmentValidator.ts](../src/core/equipment/EquipmentValidator.ts)*
 
 Validates equipment data structures including complete equipment objects, individual properties, feature/skill references, damage info, spawn weights, and modifications.
 
@@ -5793,7 +5792,7 @@ Validates equipment data structures including complete equipment objects, indivi
 ### EquipmentModifier
 *Also known as: Equipment enchantment system, item modification API, equipment curse/upgrade handler*
 
-*Location:* *[src/core/equipment/EquipmentModifier.ts](src/core/equipment/EquipmentModifier.ts)*
+*Location:* *[src/core/equipment/EquipmentModifier.ts](../src/core/equipment/EquipmentModifier.ts)*
 
 Static class for equipment modification including enchanting (positive effects), cursing (negative effects), upgrading (improving properties), and template application.
 
@@ -5828,13 +5827,13 @@ Static class for equipment modification including enchanting (positive effects),
 | `createModification(id, name, properties, source)` | `EquipmentModification` | Create EquipmentModification object |
 | `generateModificationId(prefix?)` | `string` | Generate unique modification ID (timestamp-based) |
 
-For usage examples, see [EQUIPMENT_SYSTEM.md](features/EQUIPMENT_SYSTEM.md#equipment-modification).
+For usage examples, see [EQUIPMENT_SYSTEM.md](features/game/EQUIPMENT_SYSTEM.md#equipment-modification).
 
 ### EquipmentSpawnHelper
 
 *Also known as: Loot spawner, equipment batch generator, treasure hoard system*
 
-*Location:* *[src/core/equipment/EquipmentSpawnHelper.ts](src/core/equipment/EquipmentSpawnHelper.ts)*
+*Location:* *[src/core/equipment/EquipmentSpawnHelper.ts](../src/core/equipment/EquipmentSpawnHelper.ts)*
 
 Batch spawning utilities for equipment. Spawns from lists, by rarity, by tags, randomly, from templates, and treasure hoards.
 
@@ -5849,13 +5848,13 @@ Batch spawning utilities for equipment. Spawns from lists, by rarity, by tags, r
 | `addToCharacter(character: CharacterSheet, items: EnhancedEquipment[], equip?: boolean)` | `CharacterSheet` | Add spawned equipment to character inventory |
 | `openBoxForCharacter(character: CharacterSheet, boxName: string, rng: SeededRNG)` | `{ character, result } \| null` | Open a named box in the character's inventory, remove it, add contents — see [BoxOpener](#boxopener) |
 
-For usage examples, see [EQUIPMENT_SYSTEM.md](features/EQUIPMENT_SYSTEM.md#batch-spawning).
+For usage examples, see [EQUIPMENT_SYSTEM.md](features/game/EQUIPMENT_SYSTEM.md#batch-spawning).
 
 ### BoxOpener
 
 *Also known as: Loot box opener, pack unboxer, drop generator*
 
-*Location:* *[src/core/equipment/BoxOpener.ts](src/core/equipment/BoxOpener.ts)*
+*Location:* *[src/core/equipment/BoxOpener.ts](../src/core/equipment/BoxOpener.ts)*
 
 Static utility class for opening `type: 'box'` equipment items and generating their contents. Supports guaranteed containers (like adventure packs), probability-based loot boxes, gold drops, quantity parameters for bulk items, and nested boxes (which are added unopened). All results are deterministic when given the same `SeededRNG` seed.
 
@@ -5891,7 +5890,7 @@ Static utility class for opening `type: 'box'` equipment items and generating th
 | `BoxOpenRequirement` | `itemName`, `quantity?` | A single requirement to open a box. `itemName` is the item to consume, `quantity` defaults to 1. Gold requirements use `"Gold Coin"` as itemName. |
 | `BoxOpenError` | `code`, `message`, `requirement?` | Error returned when box cannot be opened. `code` is `'MISSING_ITEM'`, `'INSUFFICIENT_QUANTITY'`, or `'NO_BOX_CONTENTS'`. |
 
-**For usage examples (openBox, isBox, previewContents, locked boxes with requirements):** See [EQUIPMENT_SYSTEM.md](features/EQUIPMENT_SYSTEM.md#boxopener-class)
+**For usage examples (openBox, isBox, previewContents, locked boxes with requirements):** See [EQUIPMENT_SYSTEM.md](features/game/EQUIPMENT_SYSTEM.md#boxopener-class)
 
 #### Box Behavior Rules
 
@@ -5903,12 +5902,12 @@ Static utility class for opening `type: 'box'` equipment items and generating th
 - **Deterministic**: Same seed + same box = same result every time.
 - **Opening requirements**: Boxes with `openRequirements` require consuming items from inventory. All requirements must be met (atomic operation). Gold requirements use `"Gold Coin"` as itemName with quantity.
 
-For comprehensive examples and all box definitions, see [EQUIPMENT_SYSTEM.md](features/EQUIPMENT_SYSTEM.md#box-equipment-type).
+For comprehensive examples and all box definitions, see [EQUIPMENT_SYSTEM.md](features/game/EQUIPMENT_SYSTEM.md#box-equipment-type).
 
 ### EquipmentGenerator
 *Also known as: Equipment manager, inventory system, gear handler, starting equipment provider*
 
-*Location:* *[src/core/generation/EquipmentGenerator.ts](src/core/generation/EquipmentGenerator.ts)*
+*Location:* *[src/core/generation/EquipmentGenerator.ts](../src/core/generation/EquipmentGenerator.ts)*
 
 Manages equipment assignment, inventory, and equipped items for characters. Supports extensibility through ExtensionManager for custom equipment. All equipment lookups check both default and custom equipment databases.
 
@@ -5944,7 +5943,7 @@ Manages equipment assignment, inventory, and equipped items for characters. Supp
 |--------|---------|-------------|
 | `getEquipmentDataStatic(itemName)` | `EnhancedEquipment \| undefined` | Get equipment data from extended database (defaults + custom) |
 
-For equipment properties, enchanting, and custom equipment examples, see [EQUIPMENT_SYSTEM.md](features/EQUIPMENT_SYSTEM.md).
+For equipment properties, enchanting, and custom equipment examples, see [EQUIPMENT_SYSTEM.md](features/game/EQUIPMENT_SYSTEM.md).
 
 ---
 
@@ -5952,7 +5951,7 @@ For equipment properties, enchanting, and custom equipment examples, see [EQUIPM
 
 *Also known as: Enchantment registry, curse library, equipment buff system*
 
-*Location:* *[src/utils/enchantmentLibrary.ts](src/utils/enchantmentLibrary.ts)*
+*Location:* *[src/utils/enchantmentLibrary.ts](../src/utils/enchantmentLibrary.ts)*
 
 The Enchantment Library provides a comprehensive collection of predefined enchantments and curses that can be applied to equipment at runtime using `EquipmentModifier`. All enchantments are `EquipmentModification` objects designed to be applied via `EquipmentModifier.enchant()` for positive effects or `EquipmentModifier.curse()` for negative curses.
 
@@ -6047,7 +6046,7 @@ Functions that create stat-boosting enchantments with configurable bonus levels 
 | `createWisdomEnchantment` | `bonus: 1 \| 2 \| 3 \| 4` | `EquipmentModification` | Enchantment adding +bonus to WIS |
 | `createCharismaEnchantment` | `bonus: 1 \| 2 \| 3 \| 4` | `EquipmentModification` | Enchantment adding +bonus to CHA |
 
-**For usage examples:** See [features/EQUIPMENT_SYSTEM.md#creating-stat-boosting-enchantments](features/EQUIPMENT_SYSTEM.md#creating-stat-boosting-enchantments)
+**For usage examples:** See [features/EQUIPMENT_SYSTEM.md#creating-stat-boosting-enchantments](features/game/EQUIPMENT_SYSTEM.md#creating-stat-boosting-enchantments)
 
 ### Query Functions
 
@@ -6059,7 +6058,7 @@ Functions that create stat-boosting enchantments with configurable bonus levels 
 | `getAllCurses` | - | `EquipmentModification[]` | Get all curses |
 | `getEnchantmentsByType` | `type: 'weapon' \| 'armor' \| 'resistance' \| 'combo'` | `EquipmentModification[]` | Get enchantments filtered by type |
 
-**For usage examples (applying enchantments, curses, stat boosts):** See [features/EQUIPMENT_SYSTEM.md#applying-enchantments](features/EQUIPMENT_SYSTEM.md#applying-enchantments)
+**For usage examples (applying enchantments, curses, stat boosts):** See [features/EQUIPMENT_SYSTEM.md#applying-enchantments](features/game/EQUIPMENT_SYSTEM.md#applying-enchantments)
 
 ---
 
@@ -6067,7 +6066,7 @@ Functions that create stat-boosting enchantments with configurable bonus levels 
 
 *Also known as: Magic item library, prebuilt equipment catalog, equipment template system*
 
-*Location:* *[src/utils/equipmentConstants.ts](src/utils/equipmentConstants.ts)*
+*Location:* *[src/utils/equipmentConstants.ts](../src/utils/equipmentConstants.ts)*
 
 The equipment library provides a comprehensive collection of 34 pre-built magic items and 9 item creation templates that demonstrate all capabilities of the Advanced Equipment System. These examples serve as both reference implementations and test fixtures for the equipment system.
 
@@ -6178,15 +6177,15 @@ Templates that can be applied to base equipment to create magic variants:
 | `getItemsWithProperty` | `propertyType: string` | `EnhancedEquipment[]` | Get all items with a specific property type |
 | `applyTemplate` | `baseEquipment: EnhancedEquipment, templateId: string` | `EnhancedEquipment \| null` | Apply a template to base equipment, returns enhanced item or null if template not found |
 
-**For usage examples (querying items, applying templates, registration with ExtensionManager):** See [features/EQUIPMENT_SYSTEM.md](features/EQUIPMENT_SYSTEM.md#magic-items-and-templates)
+**For usage examples (querying items, applying templates, registration with ExtensionManager):** See [features/EQUIPMENT_SYSTEM.md](features/game/EQUIPMENT_SYSTEM.md#magic-items-and-templates)
 
 ---
 
 ## Extensibility System
 
-*Location:* *[src/core/extensions/](src/core/extensions/)*
+*Location:* *[src/core/extensions/](../src/core/extensions/)*
 
-**For comprehensive extensibility documentation, see [EXTENSIBILITY_GUIDE.md](features/EXTENSIBILITY_GUIDE.md)**
+**For comprehensive extensibility documentation, see [EXTENSIBILITY_GUIDE.md](features/game/EXTENSIBILITY_GUIDE.md)**
 
 The extensibility system allows runtime customization of ALL procedural generation lists with spawn rate control.
 
@@ -6211,11 +6210,11 @@ The extensibility system allows runtime customization of ALL procedural generati
 
 *Also known as: Content registry, customization manager, spawn rate controller, mod registration system*
 
-*Location:* *[src/core/extensions/ExtensionManager.ts](src/core/extensions/ExtensionManager.ts)*
+*Location:* *[src/core/extensions/ExtensionManager.ts](../src/core/extensions/ExtensionManager.ts)*
 
 Singleton registry for managing runtime customization of procedural generation lists with spawn rate control.
 
-**For usage examples and detailed guides:** See [features/EXTENSIBILITY_GUIDE.md](features/EXTENSIBILITY_GUIDE.md)
+**For usage examples and detailed guides:** See [features/EXTENSIBILITY_GUIDE.md](features/game/EXTENSIBILITY_GUIDE.md)
 
 ---
 
@@ -6291,17 +6290,17 @@ The following categories support `icon` and `image` fields for batch operations:
 | `races.data` | RaceDataEntry | `name` (race name) |
 | `classes.data` | ClassDataEntry | `name` (class name) |
 
-**For batch image usage examples (batchAddIcons, batchUpdateImages, batchByCategory):** See [features/EXTENSIBILITY_GUIDE.md#batch-image-operations](features/EXTENSIBILITY_GUIDE.md#batch-image-operations)
+**For batch image usage examples (batchAddIcons, batchUpdateImages, batchByCategory):** See [features/EXTENSIBILITY_GUIDE.md#batch-image-operations](features/game/EXTENSIBILITY_GUIDE.md#batch-image-operations)
 
 ### FeatureQuery
 
 *Also known as: Feature registry, class feature system, racial trait system*
 
-*Location:* *[src/core/features/FeatureQuery.ts](src/core/features/FeatureQuery.ts)*
+*Location:* *[src/core/features/FeatureQuery.ts](../src/core/features/FeatureQuery.ts)*
 
 Query and validation layer for class features and racial traits stored in ExtensionManager.
 
-**For usage examples and detailed guides:** See [features/EXTENSIBILITY_GUIDE.md](features/EXTENSIBILITY_GUIDE.md)
+**For usage examples and detailed guides:** See [features/EXTENSIBILITY_GUIDE.md](features/game/EXTENSIBILITY_GUIDE.md)
 
 ---
 
@@ -6352,11 +6351,11 @@ Query and validation layer for class features and racial traits stored in Extens
 
 *Also known as: Feature validation system, class feature validator, racial trait validator*
 
-*Location:* *[src/core/features/FeatureValidator.ts](src/core/features/FeatureValidator.ts)*
+*Location:* *[src/core/features/FeatureValidator.ts](../src/core/features/FeatureValidator.ts)*
 
 Utility class for validating class features and racial traits against strict schemas. All methods are static.
 
-**For detailed validation rules and runtime behavior:** See [features/PREREQUISITES.md#validation-system](features/PREREQUISITES.md#validation-system)
+**For detailed validation rules and runtime behavior:** See [features/PREREQUISITES.md#validation-system](features/game/PREREQUISITES.md#validation-system)
 
 ---
 
@@ -6385,7 +6384,7 @@ Utility class for validating class features and racial traits against strict sch
 
 *Also known as: Weighted random selector, spawn probability calculator*
 
-*Location:* *[src/core/extensions/WeightedSelector.ts](src/core/extensions/WeightedSelector.ts)*
+*Location:* *[src/core/extensions/WeightedSelector.ts](../src/core/extensions/WeightedSelector.ts)*
 
 Utility class for weighted random selection supporting different spawn modes for probability calculation.
 
@@ -6419,25 +6418,25 @@ Utility class for weighted random selection supporting different spawn modes for
 
 ### SkillQuery
 
-*Location:* *[src/core/skills/SkillQuery.ts](src/core/skills/SkillQuery.ts)*
+*Location:* *[src/core/skills/SkillQuery.ts](../src/core/skills/SkillQuery.ts)*
 
 *Also known as: Skill registry, custom skill system, proficiency manager*
 
 Query and validation layer for character skills stored in ExtensionManager.
 
-**For comprehensive guide, examples, and best practices:** See [features/EXTENSIBILITY_GUIDE.md](features/EXTENSIBILITY_GUIDE.md)
+**For comprehensive guide, examples, and best practices:** See [features/EXTENSIBILITY_GUIDE.md](features/game/EXTENSIBILITY_GUIDE.md)
 
 #### Types
 
 | Type | Description | Location |
 |------|-------------|----------|
-| `CustomSkill` | Registered skill with ID, name, ability, source, prerequisites, icon, image | [src/core/skills/SkillQuery.ts](src/core/skills/SkillQuery.ts) |
-| `SkillPrerequisite` | Prerequisites for skills (level, abilities, class, race, skills, features, spells) | [src/core/skills/SkillQuery.ts](src/core/skills/SkillQuery.ts) |
-| `SkillValidationResult` | Validation result with valid flag and errors array | [src/core/skills/SkillValidator.ts](src/core/skills/SkillValidator.ts) |
-| `SkillQueryStats` | Statistics about registered skills (totals, by ability, categories) | [src/core/skills/SkillQuery.ts](src/core/skills/SkillQuery.ts) |
-| `SkillProficiency` | Character skill proficiency with level and source | [src/core/types/Character.ts](src/core/types/Character.ts) |
-| `SkillListDefinition` | Class skill list with count, available skills, selection weights, and expertise settings. Register via `manager.register('skillLists', [...])` to control skill selection weights per class | [src/core/skills/SkillTypes.ts](src/core/skills/SkillTypes.ts) |
-| `SkillSelectionWeights` | Weighted skill selection with spawn mode (`'relative'`, `'absolute'`, `'default'`) and skill weight multipliers. Higher weight = more likely to be selected. Weight of 0 excludes skill from selection | [src/core/skills/SkillTypes.ts](src/core/skills/SkillTypes.ts) |
+| `CustomSkill` | Registered skill with ID, name, ability, source, prerequisites, icon, image | [src/core/skills/SkillQuery.ts](../src/core/skills/SkillQuery.ts) |
+| `SkillPrerequisite` | Prerequisites for skills (level, abilities, class, race, skills, features, spells) | [src/core/skills/SkillQuery.ts](../src/core/skills/SkillQuery.ts) |
+| `SkillValidationResult` | Validation result with valid flag and errors array | [src/core/skills/SkillValidator.ts](../src/core/skills/SkillValidator.ts) |
+| `SkillQueryStats` | Statistics about registered skills (totals, by ability, categories) | [src/core/skills/SkillQuery.ts](../src/core/skills/SkillQuery.ts) |
+| `SkillProficiency` | Character skill proficiency with level and source | [src/core/types/Character.ts](../src/core/types/Character.ts) |
+| `SkillListDefinition` | Class skill list with count, available skills, selection weights, and expertise settings. Register via `manager.register('skillLists', [...])` to control skill selection weights per class | [src/core/skills/SkillTypes.ts](../src/core/skills/SkillTypes.ts) |
+| `SkillSelectionWeights` | Weighted skill selection with spawn mode (`'relative'`, `'absolute'`, `'default'`) and skill weight multipliers. Higher weight = more likely to be selected. Weight of 0 excludes skill from selection | [src/core/skills/SkillTypes.ts](../src/core/skills/SkillTypes.ts) |
 
 #### Method Reference
 
@@ -6461,7 +6460,7 @@ Query and validation layer for character skills stored in ExtensionManager.
 
 ### SkillValidator
 
-*Location:* *[src/core/skills/SkillValidator.ts](src/core/skills/SkillValidator.ts)*
+*Location:* *[src/core/skills/SkillValidator.ts](../src/core/skills/SkillValidator.ts)*
 
 *Also known as: Skill validation system, proficiency validator*
 
@@ -6480,13 +6479,13 @@ Utility class for validating custom skills, skill proficiencies, and skill list 
 | `isValidAbility(ability: string)` | `ability is Ability` | Check if valid ability score (STR, DEX, CON, INT, WIS, CHA) |
 | `isValidSkillId(id: string)` | `boolean` | Check if skill ID follows lowercase_with_underscores format |
 
-**Note:** For detailed prerequisite validation rules, see [features/PREREQUISITES.md](features/PREREQUISITES.md).
+**Note:** For detailed prerequisite validation rules, see [features/PREREQUISITES.md](features/game/PREREQUISITES.md).
 
 ---
 
 ### Skill Prerequisites
 
-**For comprehensive guide, examples, and best practices:** See [features/PREREQUISITES.md](features/PREREQUISITES.md)
+**For comprehensive guide, examples, and best practices:** See [features/PREREQUISITES.md](features/game/PREREQUISITES.md)
 
 Skills can have prerequisites that must be met before a character can gain proficiency in them. This allows for advanced skills that require base skills, specific features, spells, ability scores, level, class, or race.
 
@@ -6498,23 +6497,23 @@ Skills can have prerequisites that must be met before a character can gain profi
 
 ### SpellQuery
 
-*Location:* *[src/core/spells/SpellQuery.ts](src/core/spells/SpellQuery.ts)*
+*Location:* *[src/core/spells/SpellQuery.ts](../src/core/spells/SpellQuery.ts)*
 
 *Also known as: Spell registry, magic system, spellcaster manager*
 
 Query and validation layer for spells stored in ExtensionManager.
 
-**For comprehensive guide, examples, and best practices:** See [features/EXTENSIBILITY_GUIDE.md](features/EXTENSIBILITY_GUIDE.md)
+**For comprehensive guide, examples, and best practices:** See [features/EXTENSIBILITY_GUIDE.md](features/game/EXTENSIBILITY_GUIDE.md)
 
 #### Types
 
 | Type | Description | Location |
 |------|-------------|----------|
-| `RegisteredSpell` | Registered spell with ID, name, level, school, source, prerequisites, icon, image | [src/core/spells/SpellQuery.ts](src/core/spells/SpellQuery.ts) |
-| `Spell` | Base spell interface with name, level, school, properties | [src/core/spells/SpellTypes.ts](src/core/spells/SpellTypes.ts) |
-| `SpellPrerequisite` | Prerequisites for spells (level, abilities, class, features, spells, skills) | [src/core/spells/SpellTypes.ts](src/core/spells/SpellTypes.ts) |
-| `ValidationResult` | Validation result with valid flag, errors, and warnings | [src/core/spells/SpellValidator.ts](src/core/spells/SpellValidator.ts) |
-| `SpellSchool` | Magic schools: Abjuration, Conjuration, Divination, Enchantment, Evocation, Illusion, Necromancy, Transmutation | [src/core/spells/SpellTypes.ts](src/core/spells/SpellTypes.ts) |
+| `RegisteredSpell` | Registered spell with ID, name, level, school, source, prerequisites, icon, image | [src/core/spells/SpellQuery.ts](../src/core/spells/SpellQuery.ts) |
+| `Spell` | Base spell interface with name, level, school, properties | [src/core/spells/SpellTypes.ts](../src/core/spells/SpellTypes.ts) |
+| `SpellPrerequisite` | Prerequisites for spells (level, abilities, class, features, spells, skills) | [src/core/spells/SpellTypes.ts](../src/core/spells/SpellTypes.ts) |
+| `ValidationResult` | Validation result with valid flag, errors, and warnings | [src/core/spells/SpellValidator.ts](../src/core/spells/SpellValidator.ts) |
+| `SpellSchool` | Magic schools: Abjuration, Conjuration, Divination, Enchantment, Evocation, Illusion, Necromancy, Transmutation | [src/core/spells/SpellTypes.ts](../src/core/spells/SpellTypes.ts) |
 
 #### Method Reference
 
@@ -6540,7 +6539,7 @@ Query and validation layer for spells stored in ExtensionManager.
 
 ### SpellValidator
 
-*Location:* *[src/core/spells/SpellValidator.ts](src/core/spells/SpellValidator.ts)*
+*Location:* *[src/core/spells/SpellValidator.ts](../src/core/spells/SpellValidator.ts)*
 
 *Also known as: Spell validation system, magic validator*
 
@@ -6558,13 +6557,13 @@ Utility class for validating spells and their prerequisites. All methods are sta
 | `isValidSchool(school: string)` | `school is Spell['school']` | Check if valid spell school |
 | `isValidSpellLevel(level: number)` | `boolean` | Check if valid spell level (0-9) |
 
-**Note:** For detailed prerequisite validation rules, see [features/PREREQUISITES.md](features/PREREQUISITES.md).
+**Note:** For detailed prerequisite validation rules, see [features/PREREQUISITES.md](features/game/PREREQUISITES.md).
 
 ---
 
 ### Spell Prerequisites
 
-**For comprehensive guide, examples, and best practices:** See [features/PREREQUISITES.md](features/PREREQUISITES.md)
+**For comprehensive guide, examples, and best practices:** See [features/PREREQUISITES.md](features/game/PREREQUISITES.md)
 
 Spells can have prerequisites that must be met before a spellcaster can learn them. This allows for specialized spells that require specific features, abilities, spells, skills, level, or class.
 
@@ -6578,15 +6577,15 @@ Spells can have prerequisites that must be met before a spellcaster can learn th
 
 *Also known as: Race customization system, custom race registration*
 
-**For comprehensive guide, examples, and best practices:** See [features/CUSTOM_CONTENT.md](features/CUSTOM_CONTENT.md)
+**For comprehensive guide, examples, and best practices:** See [features/CUSTOM_CONTENT.md](features/game/CUSTOM_CONTENT.md)
 
 The engine supports custom races through the ExtensionManager. Custom races can define ability score bonuses, speed, traits, and available subraces.
 
 #### API Interfaces
 
-*Location:* *[src/utils/constants.ts](src/utils/constants.ts)*
+*Location:* *[src/utils/constants.ts](../src/utils/constants.ts)*
 
-**RaceDataEntry** - Complete interface definition: [features/CUSTOM_CONTENT.md](features/CUSTOM_CONTENT.md#racedataentry-interface)
+**RaceDataEntry** - Complete interface definition: [features/CUSTOM_CONTENT.md](features/game/CUSTOM_CONTENT.md#racedataentry-interface)
 
 | Property | Type | Description |
 |----------|------|-------------|
@@ -6602,7 +6601,7 @@ The engine supports custom races through the ExtensionManager. Custom races can 
 
 ### Subrace Support
 
-**For comprehensive guide, examples, and best practices:** See [features/CUSTOM_CONTENT.md](features/CUSTOM_CONTENT.md)
+**For comprehensive guide, examples, and best practices:** See [features/CUSTOM_CONTENT.md](features/game/CUSTOM_CONTENT.md)
 
 Characters can have a subrace property (e.g., 'High Elf', 'Hill Dwarf'). Subraces allow for more granular racial trait assignment and prerequisite validation.
 
@@ -6610,9 +6609,9 @@ Characters can have a subrace property (e.g., 'High Elf', 'Hill Dwarf'). Subrace
 
 | Type | Location | Description |
 |------|----------|-------------|
-| `CharacterSheet` | [src/core/types/Character.ts](src/core/types/Character.ts) | Has optional `subrace?: string` property |
-| `FeaturePrerequisite` | [src/core/types/Character.ts](src/core/types/Character.ts) | Can include `subrace?: string` requirement |
-| `RacialTrait` | [src/core/features/FeatureQuery.ts](src/core/features/FeatureQuery.ts) | Optional `subrace?: string` for subrace-specific traits |
+| `CharacterSheet` | [src/core/types/Character.ts](../src/core/types/Character.ts) | Has optional `subrace?: string` property |
+| `FeaturePrerequisite` | [src/core/types/Character.ts](../src/core/types/Character.ts) | Can include `subrace?: string` requirement |
+| `RacialTrait` | [src/core/features/FeatureQuery.ts](../src/core/features/FeatureQuery.ts) | Optional `subrace?: string` for subrace-specific traits |
 
 **FeatureQuery Methods:**
 
@@ -6627,15 +6626,15 @@ Characters can have a subrace property (e.g., 'High Elf', 'Hill Dwarf'). Subrace
 
 *Also known as: Class customization system, custom class registration, template-based classes*
 
-**For comprehensive guide, examples, and best practices:** See [features/CUSTOM_CONTENT.md](features/CUSTOM_CONTENT.md)
+**For comprehensive guide, examples, and best practices:** See [features/CUSTOM_CONTENT.md](features/game/CUSTOM_CONTENT.md)
 
 The engine supports template-based custom classes through the ExtensionManager. Custom classes can extend existing D&D 5e base classes or be defined from scratch.
 
 #### API Interfaces
 
-*Location:* *[src/utils/constants.ts](src/utils/constants.ts)*
+*Location:* *[src/utils/constants.ts](../src/utils/constants.ts)*
 
-**ClassDataEntry** - Complete interface definition with JSDoc comments: [features/CUSTOM_CONTENT.md](features/CUSTOM_CONTENT.md#classdataentry-interface)
+**ClassDataEntry** - Complete interface definition with JSDoc comments: [features/CUSTOM_CONTENT.md](features/game/CUSTOM_CONTENT.md#classdataentry-interface)
 
 | Property | Type | Description |
 |----------|------|-------------|
@@ -6662,21 +6661,20 @@ The engine supports template-based custom classes through the ExtensionManager. 
 ---
 ## Style Guide
 
-Documentation Style Guide for DATA_ENGINE_REFERENCE.md: This API reference prioritizes efficiency over exhaustiveness by organizing content into navigable sections (Quick Export Reference → Data Types → Core Modules → Specialized Systems). Key conventions: (1) Location links using italicized [src/path/file.ts](src/path/file.ts) format for all major definitions; (2) "Also known as" aliases in italics for discoverability under alternate search terms; (3) Structured tables for properties, methods, and options rather than copying raw TypeScript interfaces; (4) Cross-references to related docs (SPEC.md, USAGE_IN_OTHER_PROJECTS.md, specialized guides) rather than duplicating content; (5) Method reference tables with "Returns" and "Description" columns for APIs; (6) No code examples or implementation code blocks—usage examples belong in USAGE_IN_OTHER_PROJECTS.md, algorithm details belong in specialized guides like AUDIO_ANALYSIS.md. The goal is a scannable reference that directs readers to source files for complete implementations while providing sufficient context for most queries. (7) **No hardcoded numeric or string values**—do not duplicate magic numbers, thresholds, defaults, or counts from source code (e.g., `timeout: 5000`, `maxRetries: 3`, `bpmRange: 60-200`). These drift silently from source. Describe what the value controls and let readers follow the location link. TypeScript type signatures, union types (e.g., `'standard' | 'uncapped'`), property names, and enum member names shown in table columns are fine—those define API shape, not runtime values.
+Documentation Style Guide for DATA_ENGINE_REFERENCE.md: This API reference prioritizes efficiency over exhaustiveness by organizing content into navigable sections (Quick Export Reference → Data Types → Core Modules → Specialized Systems). Key conventions: (1) Location links using italicized [src/path/file.ts](../src/path/file.ts) format for all major definitions; (2) "Also known as" aliases in italics for discoverability under alternate search terms; (3) Structured tables for properties, methods, and options rather than copying raw TypeScript interfaces; (4) Cross-references to related docs (SPEC.md, USAGE_IN_OTHER_PROJECTS.md, specialized guides) rather than duplicating content; (5) Method reference tables with "Returns" and "Description" columns for APIs; (6) No code examples or implementation code blocks—usage examples belong in USAGE_IN_OTHER_PROJECTS.md, algorithm details belong in specialized guides like AUDIO_ANALYSIS.md. The goal is a scannable reference that directs readers to source files for complete implementations while providing sufficient context for most queries. (7) **No hardcoded numeric or string values**—do not duplicate magic numbers, thresholds, defaults, or counts from source code (e.g., `timeout: 5000`, `maxRetries: 3`, `bpmRange: 60-200`). These drift silently from source. Describe what the value controls and let readers follow the location link. TypeScript type signatures, union types (e.g., `'standard' | 'uncapped'`), property names, and enum member names shown in table columns are fine—those define API shape, not runtime values.
 
 ---
 
 ## Cross-References
 
-- For quick overview, see [specs/001-core-engine/SPEC.md](specs/001-core-engine/SPEC.md)
 - For usage examples, see [USAGE_IN_OTHER_PROJECTS.md](USAGE_IN_OTHER_PROJECTS.md)
-- For equipment system guide, see [features/EQUIPMENT_SYSTEM.md](features/EQUIPMENT_SYSTEM.md)
-- For prerequisites guide, see [features/PREREQUISITES.md](features/PREREQUISITES.md)
-- For custom content guide, see [features/CUSTOM_CONTENT.md](features/CUSTOM_CONTENT.md)
-- For extensibility guide, see [features/EXTENSIBILITY_GUIDE.md](features/EXTENSIBILITY_GUIDE.md)
-- For XP and stat system guide, see [features/XP_AND_STATS.md](features/XP_AND_STATS.md)
-- For combat system guide, see [features/COMBAT_SYSTEM.md](features/COMBAT_SYSTEM.md)
-- For IRL sensors guide, see [features/IRL_SENSORS.md](features/IRL_SENSORS.md)
-- For rolls and seeds guide, see [features/ROLLS_AND_SEEDS.md](features/ROLLS_AND_SEEDS.md)
-- For playlist parsing and mix selection guide, see [features/PLAYLIST_PARSING.md](features/PLAYLIST_PARSING.md)
-- For gateway resolution guide, see [features/GATEWAY_RESOLUTION.md](features/GATEWAY_RESOLUTION.md)
+- For equipment system guide, see [features/EQUIPMENT_SYSTEM.md](features/game/EQUIPMENT_SYSTEM.md)
+- For prerequisites guide, see [features/PREREQUISITES.md](features/game/PREREQUISITES.md)
+- For custom content guide, see [features/CUSTOM_CONTENT.md](features/game/CUSTOM_CONTENT.md)
+- For extensibility guide, see [features/EXTENSIBILITY_GUIDE.md](features/game/EXTENSIBILITY_GUIDE.md)
+- For XP and stat system guide, see [features/XP_AND_STATS.md](features/game/XP_AND_STATS.md)
+- For combat system guide, see [features/COMBAT_SYSTEM.md](features/game/COMBAT_SYSTEM.md)
+- For IRL sensors guide, see [features/IRL_SENSORS.md](features/game/IRL_SENSORS.md)
+- For rolls and seeds guide, see [features/ROLLS_AND_SEEDS.md](features/game/ROLLS_AND_SEEDS.md)
+- For playlist parsing and mix selection guide, see [features/PLAYLIST_PARSING.md](features/core/PLAYLIST_PARSING.md)
+- For gateway resolution guide, see [features/GATEWAY_RESOLUTION.md](features/core/GATEWAY_RESOLUTION.md)

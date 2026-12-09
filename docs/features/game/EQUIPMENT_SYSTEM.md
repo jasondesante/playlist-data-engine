@@ -137,7 +137,7 @@ The `EnhancedEquipment` interface extends the base equipment with advanced capab
 
 ### EnhancedEquipment Interface
 
-**Location:** [src/core/types/Equipment.ts](../src/core/types/Equipment.ts)
+**Location:** [src/core/types/Equipment.ts](../../src/core/types/Equipment.ts)
 
 Primary equipment type with advanced properties support. Extends base equipment with properties, granted features/skills/spells, and spawn weights.
 
@@ -163,11 +163,11 @@ Equipment properties define how items affect gameplay. Each property has a type,
 
 ### EquipmentPropertyType
 
-**Location:** [src/core/types/Equipment.ts](../src/core/types/Equipment.ts)
+**Location:** [src/core/types/Equipment.ts](../../src/core/types/Equipment.ts)
 
 Equipment properties define how items affect gameplay. Each property has a type, target, value, optional condition, and optional description.
 
-**For complete reference**, see [DATA_ENGINE_REFERENCE.md - EquipmentPropertyType](../DATA_ENGINE_REFERENCE.md#equipmentpropertytype).
+**For complete reference**, see [DATA_ENGINE_REFERENCE.md - EquipmentPropertyType](../../DATA_ENGINE_REFERENCE.md#equipmentpropertytype).
 
 | Type | Description |
 |------|-------------|
@@ -181,9 +181,9 @@ Equipment properties define how items affect gameplay. Each property has a type,
 
 ### EquipmentCondition
 
-**Location:** [src/core/types/Equipment.ts](../src/core/types/Equipment.ts)
+**Location:** [src/core/types/Equipment.ts](../../src/core/types/Equipment.ts)
 
-**For complete reference**, see [DATA_ENGINE_REFERENCE.md - EquipmentCondition](../DATA_ENGINE_REFERENCE.md#equipmentcondition).
+**For complete reference**, see [DATA_ENGINE_REFERENCE.md - EquipmentCondition](../../DATA_ENGINE_REFERENCE.md#equipmentcondition).
 
 | Type | Value Format | Description |
 |------|--------------|-------------|
@@ -198,7 +198,7 @@ Equipment properties define how items affect gameplay. Each property has a type,
 
 ### EquipmentProperty
 
-**Location:** [src/core/types/Equipment.ts](../src/core/types/Equipment.ts)
+**Location:** [src/core/types/Equipment.ts](../../src/core/types/Equipment.ts)
 
 Defines how equipment affects gameplay.
 
@@ -214,7 +214,7 @@ For property examples, see [Examples - Property Examples](#examples).
 
 ### EquipmentMiniFeature
 
-**Location:** [src/core/types/Equipment.ts](../src/core/types/Equipment.ts)
+**Location:** [src/core/types/Equipment.ts](../../src/core/types/Equipment.ts)
 
 Equipment-specific features defined inline. Used in `EnhancedEquipment.grantsFeatures`.
 
@@ -306,7 +306,7 @@ Remove from character.equipment_effects[]
 
 ### Character Equipment Effects Structure
 
-**Location:** [CharacterSheet.equipment_effects](../src/core/types/Character.ts)
+**Location:** [CharacterSheet.equipment_effects](../../src/core/types/Character.ts)
 
 Equipment effects are tracked separately on the character for proper removal when unequipping.
 
@@ -325,7 +325,7 @@ For examples of equipment effects in use, see [Example 2: Enchanting Equipment](
 
 ## Equipment Modification
 
-**Location:** [src/core/equipment/EquipmentModifier.ts](../src/core/equipment/EquipmentModifier.ts)
+**Location:** [src/core/equipment/EquipmentModifier.ts](../../src/core/equipment/EquipmentModifier.ts)
 
 The `EquipmentModifier` class handles runtime equipment modifications including enchanting, cursing, and upgrading.
 
@@ -340,7 +340,7 @@ The `EquipmentModifier` class handles runtime equipment modifications including 
 
 ### EquipmentModification Interface
 
-**Location:** [src/core/types/Equipment.ts](../src/core/types/Equipment.ts)
+**Location:** [src/core/types/Equipment.ts](../../src/core/types/Equipment.ts)
 
 Runtime modification for enchanting, cursing, or upgrading equipment.
 
@@ -354,7 +354,7 @@ Runtime modification for enchanting, cursing, or upgrading equipment.
 | `addsSpells` | Array<{spellId, level?, uses?, recharge?}> | Spells granted |
 | `source` | string | Source type ('enchantment', 'curse', 'upgrade', 'template') |
 
-**For complete method reference**, see [DATA_ENGINE_REFERENCE.md - EquipmentModifier](../DATA_ENGINE_REFERENCE.md#equipmentmodifier) or [API Reference - EquipmentModifier](#api-reference).
+**For complete method reference**, see [DATA_ENGINE_REFERENCE.md - EquipmentModifier](../../DATA_ENGINE_REFERENCE.md#equipmentmodifier) or [API Reference - EquipmentModifier](#api-reference).
 
 ### Templates vs Instances
 
@@ -405,7 +405,7 @@ For spawning examples, see [Examples - Spawn Weights](#examples).
 
 The Enchantment Library provides a comprehensive collection of predefined enchantments and curses that can be applied to equipment at runtime. All enchantments are `EquipmentModification` objects designed to work with `EquipmentModifier`.
 
-**For complete API documentation with all enchantment tables**, see [DATA_ENGINE_REFERENCE.md - Enchantment Library](../DATA_ENGINE_REFERENCE.md#enchantment-library).
+**For complete API documentation with all enchantment tables**, see [DATA_ENGINE_REFERENCE.md - Enchantment Library](../../DATA_ENGINE_REFERENCE.md#enchantment-library).
 
 **Collections:** `WEAPON_ENCHANTMENTS`, `ARMOR_ENCHANTMENTS`, `RESISTANCE_ENCHANTMENTS`, `CURSES`, `ALL_ENCHANTMENTS`
 
@@ -421,7 +421,7 @@ For usage examples, see [Examples - Enchantment Library](#examples).
 
 The Magic Item Examples library provides 38 pre-built magic items that demonstrate all capabilities of the Advanced Equipment System. These include weapons, armor, wondrous items, cursed items, conditional items, and template-based items. They serve as reference implementations and test fixtures.
 
-**For complete API documentation with all item tables**, see [DATA_ENGINE_REFERENCE.md - Magic Items and Equipment Templates](../DATA_ENGINE_REFERENCE.md#magic-items-and-equipment-templates).
+**For complete API documentation with all item tables**, see [DATA_ENGINE_REFERENCE.md - Magic Items and Equipment Templates](../../DATA_ENGINE_REFERENCE.md#magic-items-and-equipment-templates).
 
 **Collections:** `MAGIC_ITEMS` (34 items: weapons, armor, stat bonuses, skills, movement, defense, vision, spells, curses, conditional, template-based), `ITEM_CREATION_TEMPLATES` (9 templates)
 
@@ -454,7 +454,7 @@ The `'box'` equipment type represents containers that hold other items. Boxes su
 
 ### Box Interfaces
 
-**Location:** [src/core/types/Equipment.ts](../src/core/types/Equipment.ts)
+**Location:** [src/core/types/Equipment.ts](../../src/core/types/Equipment.ts)
 
 #### BoxDropPool
 
@@ -519,7 +519,7 @@ The result returned by `BoxOpener.openBox()`.
 
 ### BoxOpener Class
 
-**Location:** [src/core/equipment/BoxOpener.ts](../src/core/equipment/BoxOpener.ts)
+**Location:** [src/core/equipment/BoxOpener.ts](../../src/core/equipment/BoxOpener.ts)
 
 Static utility class for opening box-type equipment.
 
@@ -1031,24 +1031,24 @@ manager.register('equipment', [goblinChest, dragonHoard, treasureCache]);
 
 ## API Reference
 
-**For complete API documentation with all method signatures**, see [DATA_ENGINE_REFERENCE.md - Equipment System](../DATA_ENGINE_REFERENCE.md#equipment-system).
+**For complete API documentation with all method signatures**, see [DATA_ENGINE_REFERENCE.md - Equipment System](../../DATA_ENGINE_REFERENCE.md#equipment-system).
 
 ### Quick Class Reference
 
 | Class | Location | Description |
 |-------|----------|-------------|
-| `EquipmentEffectApplier` | [src/core/equipment/EquipmentEffectApplier.ts](../src/core/equipment/EquipmentEffectApplier.ts) | Apply/remove equipment effects when equipping/unequipping |
-| `EquipmentValidator` | [src/core/equipment/EquipmentValidator.ts](../src/core/equipment/EquipmentValidator.ts) | Validate equipment data structures |
-| `EquipmentModifier` | [src/core/equipment/EquipmentModifier.ts](../src/core/equipment/EquipmentModifier.ts) | Enchant, curse, upgrade, and modify equipment |
-| `EquipmentSpawnHelper` | [src/core/equipment/EquipmentSpawnHelper.ts](../src/core/equipment/EquipmentSpawnHelper.ts) | Batch spawn equipment by rarity, tags, or templates |
-| `EquipmentGenerator` | [src/core/generation/EquipmentGenerator.ts](../src/core/generation/EquipmentGenerator.ts) | Manage inventory and starting gear |
-| `BoxOpener` | [src/core/equipment/BoxOpener.ts](../src/core/equipment/BoxOpener.ts) | Open box-type items and generate their contents |
+| `EquipmentEffectApplier` | [src/core/equipment/EquipmentEffectApplier.ts](../../src/core/equipment/EquipmentEffectApplier.ts) | Apply/remove equipment effects when equipping/unequipping |
+| `EquipmentValidator` | [src/core/equipment/EquipmentValidator.ts](../../src/core/equipment/EquipmentValidator.ts) | Validate equipment data structures |
+| `EquipmentModifier` | [src/core/equipment/EquipmentModifier.ts](../../src/core/equipment/EquipmentModifier.ts) | Enchant, curse, upgrade, and modify equipment |
+| `EquipmentSpawnHelper` | [src/core/equipment/EquipmentSpawnHelper.ts](../../src/core/equipment/EquipmentSpawnHelper.ts) | Batch spawn equipment by rarity, tags, or templates |
+| `EquipmentGenerator` | [src/core/generation/EquipmentGenerator.ts](../../src/core/generation/EquipmentGenerator.ts) | Manage inventory and starting gear |
+| `BoxOpener` | [src/core/equipment/BoxOpener.ts](../../src/core/equipment/BoxOpener.ts) | Open box-type items and generate their contents |
 
 ### EquipmentEffectApplier
 
-**Location:** [src/core/equipment/EquipmentEffectApplier.ts](../src/core/equipment/EquipmentEffectApplier.ts)
+**Location:** [src/core/equipment/EquipmentEffectApplier.ts](../../src/core/equipment/EquipmentEffectApplier.ts)
 
-**For complete method reference**, see [DATA_ENGINE_REFERENCE.md - EquipmentEffectApplier](../DATA_ENGINE_REFERENCE.md#equipmenteffectapplier).
+**For complete method reference**, see [DATA_ENGINE_REFERENCE.md - EquipmentEffectApplier](../../DATA_ENGINE_REFERENCE.md#equipmenteffectapplier).
 
 **Key Methods:**
 - `equipItem(character, equipment, instanceId?)` - Apply all effects from equipping an item. Returns `EffectApplicationResult` with `applied: boolean` (false if stat requirements not met)
@@ -1059,9 +1059,9 @@ manager.register('equipment', [goblinChest, dragonHoard, treasureCache]);
 
 ### EquipmentValidator
 
-**Location:** [src/core/equipment/EquipmentValidator.ts](../src/core/equipment/EquipmentValidator.ts)
+**Location:** [src/core/equipment/EquipmentValidator.ts](../../src/core/equipment/EquipmentValidator.ts)
 
-**For complete method reference**, see [DATA_ENGINE_REFERENCE.md - EquipmentValidator](../DATA_ENGINE_REFERENCE.md#equipmentvalidator).
+**For complete method reference**, see [DATA_ENGINE_REFERENCE.md - EquipmentValidator](../../DATA_ENGINE_REFERENCE.md#equipmentvalidator).
 
 **Key Methods:**
 - `validateEquipment(equipment)` - Validate complete equipment object
@@ -1073,9 +1073,9 @@ manager.register('equipment', [goblinChest, dragonHoard, treasureCache]);
 
 ### EquipmentModifier
 
-**Location:** [src/core/equipment/EquipmentModifier.ts](../src/core/equipment/EquipmentModifier.ts)
+**Location:** [src/core/equipment/EquipmentModifier.ts](../../src/core/equipment/EquipmentModifier.ts)
 
-**For complete method reference**, see [DATA_ENGINE_REFERENCE.md - EquipmentModifier](../DATA_ENGINE_REFERENCE.md#equipmentmodifier).
+**For complete method reference**, see [DATA_ENGINE_REFERENCE.md - EquipmentModifier](../../DATA_ENGINE_REFERENCE.md#equipmentmodifier).
 
 **Modification Operations:**
 - `enchant(equipment, itemName, enchantment, character?)` - Enchant equipment with new properties
@@ -1094,9 +1094,9 @@ manager.register('equipment', [goblinChest, dragonHoard, treasureCache]);
 
 ### EquipmentSpawnHelper
 
-**Location:** [src/core/equipment/EquipmentSpawnHelper.ts](../src/core/equipment/EquipmentSpawnHelper.ts)
+**Location:** [src/core/equipment/EquipmentSpawnHelper.ts](../../src/core/equipment/EquipmentSpawnHelper.ts)
 
-**For complete method reference**, see [DATA_ENGINE_REFERENCE.md - EquipmentSpawnHelper](../DATA_ENGINE_REFERENCE.md#equipmentspawnhelper).
+**For complete method reference**, see [DATA_ENGINE_REFERENCE.md - EquipmentSpawnHelper](../../DATA_ENGINE_REFERENCE.md#equipmentspawnhelper).
 
 **Key Methods:**
 - `spawnFromList(itemNames, rng?)` - Spawn items from list of names
@@ -1109,7 +1109,7 @@ manager.register('equipment', [goblinChest, dragonHoard, treasureCache]);
 
 ### BoxOpener
 
-**Location:** [src/core/equipment/BoxOpener.ts](../src/core/equipment/BoxOpener.ts)
+**Location:** [src/core/equipment/BoxOpener.ts](../../src/core/equipment/BoxOpener.ts)
 
 Static class for opening box-type equipment. See [Box Equipment Type](#box-equipment-type) for full documentation.
 
@@ -1120,9 +1120,9 @@ Static class for opening box-type equipment. See [Box Equipment Type](#box-equip
 
 ### FeatureQuery (Equipment-Related)
 
-**Location:** [src/core/features/FeatureQuery.ts](../src/core/features/FeatureQuery.ts)
+**Location:** [src/core/features/FeatureQuery.ts](../../src/core/features/FeatureQuery.ts)
 
-**For complete method reference**, see [DATA_ENGINE_REFERENCE.md - FeatureQuery](../DATA_ENGINE_REFERENCE.md#featurequery).
+**For complete method reference**, see [DATA_ENGINE_REFERENCE.md - FeatureQuery](../../DATA_ENGINE_REFERENCE.md#featurequery).
 
 **Key Methods:**
 - `getEquipmentFeatures(equipmentName)` - Get features grantable by equipment
@@ -2270,10 +2270,9 @@ function bossLoot(character: CharacterSheet, bossCR: number) {
 
 ## Related Documentation
 
-- [DATA_ENGINE_REFERENCE.md](../DATA_ENGINE_REFERENCE.md) - Complete API reference
-- [USAGE_IN_OTHER_PROJECTS.md](../USAGE_IN_OTHER_PROJECTS.md) - Usage examples
+- [DATA_ENGINE_REFERENCE.md](../../DATA_ENGINE_REFERENCE.md) - Complete API reference
+- [USAGE_IN_OTHER_PROJECTS.md](../../USAGE_IN_OTHER_PROJECTS.md) - Usage examples
 - [EXTENSIBILITY_GUIDE.md](EXTENSIBILITY_GUIDE.md) - Custom content registration and spawn rates
 - [XP_AND_STATS.md](XP_AND_STATS.md) - Progression, stat increases, and level-ups
 - [PREREQUISITES.md](PREREQUISITES.md) - Level, ability, and skill requirements
-- [specs/001-core-engine/SPEC.md](../specs/001-core-engine/SPEC.md) - Core engine specification
 

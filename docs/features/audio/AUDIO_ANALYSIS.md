@@ -21,11 +21,11 @@ The engine's audio analysis is powered by the Web Audio API and provides two dis
 
 | Component | Location |
 |-----------|----------|
-| **AudioAnalyzer** (main class) | [src/core/analysis/AudioAnalyzer.ts](../src/core/analysis/AudioAnalyzer.ts) |
-| **MusicClassifier** (ML classification) | [src/core/analysis/MusicClassifier.ts](../src/core/analysis/MusicClassifier.ts) |
-| **PitchAnalyzer** (pitch detection) | [src/core/analysis/PitchAnalyzer.ts](../src/core/analysis/PitchAnalyzer.ts) |
-| **SpectrumScanner** (frequency bands) | [src/core/analysis/SpectrumScanner.ts](../src/core/analysis/SpectrumScanner.ts) |
-| **Audio Types** | [src/core/types/AudioProfile.ts](../src/core/types/AudioProfile.ts) |
+| **AudioAnalyzer** (main class) | [src/core/analysis/AudioAnalyzer.ts](../../src/core/analysis/AudioAnalyzer.ts) |
+| **MusicClassifier** (ML classification) | [src/core/analysis/MusicClassifier.ts](../../src/core/analysis/MusicClassifier.ts) |
+| **PitchAnalyzer** (pitch detection) | [src/core/analysis/PitchAnalyzer.ts](../../src/core/analysis/PitchAnalyzer.ts) |
+| **SpectrumScanner** (frequency bands) | [src/core/analysis/SpectrumScanner.ts](../../src/core/analysis/SpectrumScanner.ts) |
+| **Audio Types** | [src/core/types/AudioProfile.ts](../../src/core/types/AudioProfile.ts) |
 
 ---
 
