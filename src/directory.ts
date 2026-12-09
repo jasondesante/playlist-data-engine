@@ -7,11 +7,11 @@
  * Bare `createDirectoryClient()` is the happy path — shipped pins, default
  * gateways, caching on — with every parameter overridable.
  *
- * Shipped now: the full reader stack (raw range transport, attestation,
- * packed-record reads, trigram search) and the sparse download store.
- * The client factory (`createDirectoryClient`) and the query namespaces
- * (artists / genres / playlists / tracks / search) land with the query
- * layer.
+ * Shipped: the full reader stack (raw range transport, attestation,
+ * packed-record reads, trigram search), the sparse download store, and
+ * the query layer — `createDirectoryClient()` and its namespaced
+ * surfaces (genres / artists / playlists / tracks / search / download /
+ * cache).
  */
 
 // Readers — one per directory kind (main / playlist / generative)
@@ -83,6 +83,10 @@ export {
     type DirectoryTrackRecord,
     type DirectoryArtistRecord,
     type DirectoryArtistTracks,
+    type DirectoryArtist,
+    type DirectoryArtistData,
+    type ArtistFullRecord,
+    type TrackLookupHit,
     type GenreStats,
     type GenresWall,
     type GenreOrdinals,
@@ -99,13 +103,21 @@ export {
     type DirectoryTxIds,
     type DirectoryGateways,
     type DirectoryClientConfig,
-    type DirectoryClientStatus,
     type DirectoryDownloadStatus,
+    type DownloadProgress,
+    type DirectoryClientMode,
+    type DirectoryClient,
 } from './directory/types.js';
+
+// The query layer's front door
+export { createDirectoryClient } from './directory/client.js';
 
 // Errors
 export {
     DirectoryUnavailableError,
+    EXTRACT_UNAVAILABLE,
+    PLAYLIST_EXTRACT_UNAVAILABLE,
+    GENERATIVE_EXTRACT_UNAVAILABLE,
     type DirectoryKind,
     type DirectoryUnavailableReason,
 } from './directory/errors.js';
@@ -124,5 +136,6 @@ export { encodeDeltaVarints, decodeDeltaVarints } from './directory/codec/varint
 export {
     DEFAULT_DIRECTORY_TX_IDS,
     DEFAULT_DIRECTORY_PUBLISHED_AT,
+    DEFAULT_DIRECTORY_EXTRACT_VERSION,
     DEFAULT_DIRECTORY_GATEWAYS,
 } from './directory/pins.js';

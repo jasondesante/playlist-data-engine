@@ -12,6 +12,8 @@
  * is NOT the parser's normalized projection type.
  */
 
+import type { DirectoryKind } from './errors.js';
+
 // ============================================================================
 // Playlist-side records (File 2 — the Playlist Directory)
 // ============================================================================
@@ -182,13 +184,6 @@ export interface DirectoryPlaylistRecord extends DirectoryPlaylistFields {
     [key: string]: unknown;
 }
 
-/**
- * A Playlist Directory strip row — a compact {@link DirectoryPlaylistRecord}
- * (`tracks` undefined; hydrate through the full record lookup) with the
- * STRIP section's composition flags stamped. This is the row shape the
- * strip paging, genre/artist rails, track→playlists, and playlist search
- * all return.
- */
 /**
  * A Playlist Directory strip row — a compact {@link DirectoryPlaylistRecord}
  * (`tracks` undefined; hydrate through the full record lookup) with the
@@ -382,7 +377,8 @@ export interface DirectoryTrackSearchHit {
 /** An artist hit — carries the contiguous track-rowid window so a strong
  *  artist hit can expand into their tracks. */
 export interface DirectoryArtistSearchHit {
-    artist: DirectoryArtistRecord;
+    /** The cooked display row (avatar URL resolved) — not the raw decode */
+    artist: DirectoryArtist;
     /** The artist's contiguous track-rowid window */
     trackRowids: number[];
     score: number;
@@ -480,6 +476,11 @@ export interface DirectoryClientConfig {
      * set this when overriding txIds with a publish the package doesn't know.
      */
     publishedAt?: number;
+    /** The publish's extract format version — stamped into the sparse
+     *  download store so a store built against an older format is swept
+     *  on republish. The shipped pins carry their own; override alongside
+     *  a custom txIds/publishedAt publish. */
+    extractVersion?: number;
     /**
      * Gap threshold for merging nearby rowid reads into one range request.
      * Applies to cached mode only — fresh mode always pins 512 KiB.
@@ -487,6 +488,12 @@ export interface DirectoryClientConfig {
     spanGapBytes?: number;
     /** Fresh mode — skips every cache; every read is a real round trip */
     noCache?: boolean;
+    /**
+     * The fresh burst window (ms) — internal calls of one user action
+     * share a single open, then the reader retires. Default 30,000.
+     * Tests pass 0 for strict per-call re-opening.
+     */
+    freshBurstMs?: number;
     /** Injectable clock for the fresh-window rule and cache TTLs (tests) */
     now?: () => number;
     /** Injectable fetch (tests, custom transports) */
@@ -494,30 +501,193 @@ export interface DirectoryClientConfig {
 }
 
 /**
- * Live status surface for a directory client. ALL members are live
- * accessors evaluated at read time (they change as the client opens
- * readers and learns which gateway is serving) — consumers and adapters
- * must forward them as accessors, never spread them into a snapshot.
- */
-export interface DirectoryClientStatus {
-    /** The gateway currently serving main-directory reads (display copy) */
-    readonly gateway: string;
-    /** The gateway serving Playlist Directory reads. Null = the playlist reader has not opened yet; a string once it has. Undefined = the question doesn't apply on this line (local sources, or no published Playlist Directory) */
-    readonly playlistGateway?: string | null;
-    /** Whether the extract carries the search sections (live getter — it flips on first open) */
-    readonly searchSupported: boolean;
-}
-
-/**
  * Download/coverage status for one directory kind's sparse store — the
  * inputs behind a "directory held: N%" display and its download button.
+ * All numbers zero when the kind is unpublished or nothing is held yet.
  */
 export interface DirectoryDownloadStatus {
+    /** The published tx this status describes; null when unpublished */
+    txId: string | null;
     heldBytes: number;
     totalBytes: number;
     percent: number;
+    /** 4 MiB grid blocks fully held */
+    heldCount: number;
+    /** Total blocks in the file */
+    totalCount: number;
     /** True when the whole file is held */
     complete: boolean;
     /** True while a finish pass is running */
     downloading: boolean;
+}
+
+/** Per-flank progress pulse for a running download finish pass. */
+export interface DownloadProgress {
+    phase: 'flank-1' | 'flank-2';
+    received: number;
+    total: number;
+}
+
+/** The client's cache mode — frozen at construction. */
+export type DirectoryClientMode = 'arweave-fresh' | 'arweave-cached';
+
+/**
+ * An artists-wall row cooked for display — the decoded ARTISTS record
+ * projected to the four fields every wall consumer needs.
+ */
+export interface DirectoryArtist {
+    id: string;
+    name: string;
+    avatarUrl: string | null;
+    totalTracks: number;
+}
+
+/**
+ * One artist's full page — the resolved rowid window over the lossless
+ * track records, shaped like the directory tools' artist page.
+ */
+export interface DirectoryArtistData {
+    artist_id: string;
+    artist_name: string;
+    tracks: DirectoryTrackRecord[];
+    /** The extract build's timestamp, ISO-encoded */
+    crawledAt: string;
+}
+
+/**
+ * The ARTISTS_FULL point read normalized — the fields beyond the wall
+ * row. Null description/userMetadata mean genuinely absent; bannerUrl
+ * and descriptionSource are undefined when absent (the distinction is
+ * load-bearing for spread-order in consumers).
+ */
+export interface ArtistFullRecord {
+    description: string | null;
+    userMetadata: Record<string, unknown> | null;
+    bannerUrl?: string;
+    descriptionSource?: string;
+}
+
+/** A successful track identity lookup carrying the lossless record. */
+export interface TrackLookupHit {
+    rowid: number;
+    record: Record<string, unknown>;
+}
+
+// ============================================================================
+// The directory client — the query layer's public surface
+// ============================================================================
+
+/**
+ * The directory client returned by `createDirectoryClient` — the seam's
+ * browse questions as clean namespaced functions over the readers, with
+ * identical semantics: input-order results with null gaps, null = absent
+ * vs throw = extract-unavailable, fingerprint-guarded resolves, sync
+ * first-paint walls, and live status accessors (never snapshot them).
+ */
+export interface DirectoryClient {
+    /** Cache mode, frozen at construction */
+    readonly mode: DirectoryClientMode;
+    /** Gateway currently serving main-directory reads — live getter for display copy */
+    readonly gateway: string;
+    /** Gateway serving Playlist Directory reads — live getter; null until that reader has opened */
+    readonly playlistGateway: string | null;
+    /** True once an open has seen the search sections — live getter */
+    readonly searchSupported: boolean;
+    /** `extract:<txId>:<buildTime>` after open; equality-only by contract. Fresh mode never assigns the tx segment — the fingerprint reads `extract::<buildTime>` there, self-consistent with tracks.resolve's own guard template */
+    fingerprint(): Promise<string>;
+
+    /** Census + postings (File 1) */
+    genres: {
+        /** The full census wall — always `partial: false` */
+        wall(): Promise<GenresWall | null>;
+        /** Synchronous first paint from the localStorage mirror; null when nothing valid is held */
+        wallSync(): GenresWall | null;
+        /** Genre key → merged-ascending ordinals + primary tier. Null = genre not in the directory */
+        postings(genreKey: string): Promise<GenreOrdinals | null>;
+    };
+
+    /** Artists (File 1 + File 3 counts) */
+    artists: {
+        count(): Promise<number | null>;
+        /** 2000-row A–Z pages sliced from the in-memory decode; null past the end */
+        wallPage(index: number): Promise<DirectoryArtist[] | null>;
+        /** The decoded wall synchronously; null until first decode */
+        wallSync(): DirectoryArtist[] | null;
+        /** The whole wall; serves from the persisted decode without waiting on the open */
+        wallAll(): Promise<DirectoryArtist[] | null>;
+        /** ARTISTS_FULL point read. Null = nothing beyond the wall row; ANY throw means the same to callers */
+        full(artist: { id: string }): Promise<ArtistFullRecord | null>;
+        /** The artist's resolved track window. Null = wall row and decoded records disagree on identity (logged loudly) */
+        page(artist: DirectoryArtist): Promise<DirectoryArtistData | null>;
+        /**
+         * The artist's File 3 rowid window. Throws the generative sentinel
+         * when File 3 is unpublished; NULL when the artist has no File 3
+         * row — the app layer serves its local shard there (badge and page
+         * must never disagree); a shard-less artist stays null.
+         */
+        generativePage(artist: { id: string; name: string }): Promise<DirectoryArtistData | null>;
+        /** File 3's published per-artist track counts; empty when File 3 is unpublished (the app overlays its local map) */
+        generativeCounts(): Promise<Map<string, number>>;
+    };
+
+    /** Playlists (File 2) — every method throws the playlist sentinel when File 2 is unpublished */
+    playlists: {
+        /** Null = genre key not in the postings */
+        genrePlaylists(genreKey: string): Promise<DirectoryPlaylistStripRow[] | null>;
+        /** Served from the per-tx persisted count record without opening the extract; a cold device pays the first open, which persists the record */
+        count(): Promise<number | null>;
+        /** Strip rows; 'recent' = newest first, 'name' = alphabetical */
+        strip(opts: { offset: number; limit: number; order?: DirectoryPlaylistSortOrder }): Promise<DirectoryPlaylistStripRow[] | null>;
+        /** Identity chain local_uuid → tx_id → name; null = no strip row matches */
+        detail(ref: PlaylistRef, opts?: { signal?: AbortSignal }): Promise<DirectoryPlaylistRecord | null>;
+        /** Two rails kept separate; direct = playlist_artist match, viaTracks = embedded-entry match excluding direct */
+        artistPlaylists(artist: { id: string; name?: string }): Promise<ArtistPlaylists | null>;
+        /** Empty array = the track is in no directory playlist (≠ null) */
+        trackPlaylists(identity: { artistId: string; trackId: string }): Promise<TrackPlaylists | null>;
+    };
+
+    /** Track records (File 1) */
+    tracks: {
+        /** Input-order records with null gaps; whole-call null = superseded fingerprint (empty input short-circuits first) */
+        resolve(ordinals: number[], fingerprint: string, onProgress?: ResolveProgress): Promise<(DirectoryTrackRecord | null)[] | null>;
+        /** Pre-flight resolve estimate under the current gap setting — no data fetches */
+        estimate(ordinals: number[]): Promise<ResolveEstimate>;
+        /** Always null — the trigram path replaced remote haystacks */
+        displayRecord(): Promise<DisplayRecord | null>;
+        /** Identity pair lookup; null = not in the directory */
+        lookup(artistId: string, trackId: string): Promise<{ rowid: number } | null>;
+        /** Bare-id lookup carrying the lossless record (the verification step) */
+        lookupById(trackId: string): Promise<TrackLookupHit | null>;
+        /** 24-hex by-track key lookup (the permalink form) */
+        lookupByHashHex(keyHex: string): Promise<TrackLookupHit | null>;
+    };
+
+    /** Trigram search — null = the extract predates the search sections */
+    search: {
+        tracks(query: string, limit?: number): Promise<DirectoryTrackSearchHit[] | null>;
+        artists(query: string, limit?: number): Promise<DirectoryArtistSearchHit[] | null>;
+        playlists(query: string, limit?: number): Promise<DirectoryPlaylistSearchHit[] | null>;
+    };
+
+    /** The sparse download store's surfaces — the held-% display, the download button, and its stop */
+    download: {
+        /** Coverage + fill-running state for one kind; zeros when unpublished */
+        status(kind: DirectoryKind): Promise<DirectoryDownloadStatus>;
+        /**
+         * The two-flank finish pass. False when a fill is already running
+         * or the kind is unpublished; transport failures THROW raw (abort
+         * errors match /abort/i, superseded stores throw
+         * StoreGenerationError) — the UI layer maps them to friendly copy.
+         */
+        start(kind: DirectoryKind, opts?: { onProgress?: (progress: DownloadProgress) => void; signal?: AbortSignal }): Promise<boolean>;
+        /** Abort the kind's running start (or every kind when omitted) */
+        cancel(kind?: DirectoryKind): void;
+        /** Pull-model listener: re-pull status() inside the callback; returns the unsubscribe */
+        subscribe(fn: () => void): () => void;
+    };
+
+    /** Wipe everything the package owns: the sparse store, the session read cache, and its derived caches */
+    cache: {
+        clear(): Promise<void>;
+    };
 }

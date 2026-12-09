@@ -1,11 +1,13 @@
 /**
- * Shared hermetic APEX container fixtures — a minimal MAIN-shaped
- * container (File 1/3 shapes) and a minimal PLAYLIST-shaped container
- * (File 2), built byte-by-byte with the ported codec primitives. The
- * mock Range-fetch serves either container to the readers as a gateway
+ * Shared hermetic APEX container primitives — the generic container
+ * builder (19-byte head incl. the u16 fingerprint length, 39-byte
+ * section table entries, RAW vs codec-1 sections) and the mock
+ * Range-fetch that serves a container to the readers as a gateway
  * would: 206 + content-range, no data-offset header (txStart resolves
  * NaN — the readers query by absolute section offsets, which is the
- * normal path for records under two 64 KiB chunks).
+ * normal path for records under two 64 KiB chunks). The MAIN-shaped
+ * fixture lives in mainFixture.ts; PLAYLIST/GENERATIVE conformance
+ * rides the live gate against the real pinned files.
  */
 import {
     APEX_VERSION,

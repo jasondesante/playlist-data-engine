@@ -29,6 +29,11 @@ export const DEFAULT_DIRECTORY_TX_IDS: Readonly<DirectoryTxIds> = {
  *  fresh-window rule's input. Bump alongside the tx ids on republish. */
 export const DEFAULT_DIRECTORY_PUBLISHED_AT = 1796601600000;
 
+/** The pinned batch's extract format version — stamped into the sparse
+ *  download store's index and block writes so a store built against an
+ *  older format is recognized and swept on republish. */
+export const DEFAULT_DIRECTORY_EXTRACT_VERSION = 1;
+
 /**
  * Gateway bases for extract reads. Both serve every cache mode; selection
  * between them is the 30-minute fresh-window rule (see

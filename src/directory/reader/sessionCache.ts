@@ -96,6 +96,18 @@ export async function persistManifest(manifest: ReadManifest): Promise<void> {
     }
 }
 
+/** Wipe every kind's session cache (manifests + blocks) — the cache-clear
+ *  surface's read-cache half. Best-effort per key; failures swallow. */
+export async function clearAllReadCache(): Promise<void> {
+    try {
+        const allKeys = await localForage.keys();
+        const mine = allKeys.filter(key => typeof key === 'string' && (key.startsWith('pd_dir_read_')));
+        await Promise.all(mine.map(key => localForage.removeItem(key).catch(() => {})));
+    } catch {
+        // keys() unavailable on this driver — nothing to sweep.
+    }
+}
+
 /** Insertion-ordered LRU: move-to-end on touch, evict from the front.
  *  Read-triggered evictions persist the manifest too — otherwise the
  *  stored index lists blocks already deleted from disk (stale entries
