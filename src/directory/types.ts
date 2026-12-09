@@ -108,7 +108,7 @@ export interface DirectoryPlaylistFields {
     image?: string;
     /** Resized small (500px) variant of the cover */
     image_small?: string;
-    /** Resized thumb (50px) variant of the cover */
+    /** Resized thumb (50px) variant of the cover. On strip rows the value rides the builder's fallback chain (`image_thumb || image_small || image`), so it may hold the small variant or the full cover URL */
     image_thumb?: string;
     /** Next index to assign when adding tracks */
     next_index: number;
@@ -189,7 +189,15 @@ export interface DirectoryPlaylistRecord extends DirectoryPlaylistFields {
  * strip paging, genre/artist rails, track→playlists, and playlist search
  * all return.
  */
-export interface DirectoryPlaylistStripRow extends DirectoryPlaylistFields {
+/**
+ * A Playlist Directory strip row — a compact {@link DirectoryPlaylistRecord}
+ * (`tracks` undefined; hydrate through the full record lookup) with the
+ * STRIP section's composition flags stamped. This is the row shape the
+ * strip paging, genre/artist rails, track→playlists, and playlist search
+ * all return. Strip rows carry `next_index` nowhere — the STRIP section's
+ * field mask has no such field; only full records do.
+ */
+export interface DirectoryPlaylistStripRow extends Omit<DirectoryPlaylistFields, 'next_index'> {
     /** Compact rows omit the embedded entries — hydrate on open */
     tracks?: DirectoryPlaylistTrackRecord[];
     /** ◆ curated generative label (STRIP bit 11) */
@@ -200,7 +208,7 @@ export interface DirectoryPlaylistStripRow extends DirectoryPlaylistFields {
     web2Pure?: boolean;
     /** 100% generative — every embedded entry is a generative-store track (bits 14∧¬15). Absent on mixed playlists */
     genPure?: boolean;
-    /** Additional properties preserved losslessly from the store record */
+    /** Extra fields the STRIP section's mask carries beyond the ones named here */
     [key: string]: unknown;
 }
 
@@ -256,7 +264,7 @@ export interface DirectoryTrackRecord extends DirectoryPlaylistTrackRecord {
     artist_id: string;
     /** The artist's display name */
     artist_name: string;
-    /** True when sourced from the generative directory (stamped at load) */
+    /** True when sourced from the generative directory. The site stamps this app-side after a resolve; the package's own readers return raw wire records where it stays absent */
     generative?: boolean;
 }
 
@@ -494,7 +502,7 @@ export interface DirectoryClientConfig {
 export interface DirectoryClientStatus {
     /** The gateway currently serving main-directory reads (display copy) */
     readonly gateway: string;
-    /** The gateway serving Playlist Directory reads. Undefined = the playlist reader has not opened yet; null = opened but no gateway determined. */
+    /** The gateway serving Playlist Directory reads. Null = the playlist reader has not opened yet; a string once it has. Undefined = the question doesn't apply on this line (local sources, or no published Playlist Directory) */
     readonly playlistGateway?: string | null;
     /** Whether the extract carries the search sections (live getter — it flips on first open) */
     readonly searchSupported: boolean;

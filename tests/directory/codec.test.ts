@@ -23,6 +23,7 @@ import {
     writeU32,
     writeU64,
 } from '../../src/directory/codec/layout.js';
+import { buildContainer, tlv, type TestSection } from './helpers/container.js';
 import { compressIntoBlocks, decompressFromBlocks, inflateRawBounded } from '../../src/directory/codec/blocks.js';
 import { decodeDeltaVarints, encodeDeltaVarints } from '../../src/directory/codec/varint.js';
 import { sha256Bytes } from '../../src/directory/codec/merkle.js';
@@ -66,62 +67,6 @@ function utf16LenPrefixedBuf(value: string): Uint8Array {
     writeU16(b, 0, enc.byteLength);
     b.set(enc, 2);
     return b;
-}
-
-function tlv(type: number, bytes: Uint8Array): Uint8Array {
-    const head = new Uint8Array(5);
-    head[0] = type;
-    writeU32(head, 1, bytes.byteLength);
-    return concatBytes([head, bytes]);
-}
-
-interface TestSection {
-    tag: number;
-    codec: ApexCodec;
-    /** Full on-disk section body */
-    body: Uint8Array;
-    /** codec-1 only: absolute-in-body offset of the block index */
-    blockIndexOffsetInBody?: number;
-    /** packed sections only: uncompressed prefix length */
-    prefixLen?: number;
-    /** codec-1 only: uncompressed content length (defaults to body minus prefix) */
-    rawLen?: number;
-    blockCount?: number;
-}
-
-function buildContainer(sections: TestSection[]): Uint8Array {
-    const n = sections.length;
-    const fingerprint = new TextEncoder().encode('test-fingerprint');
-    // 19 fixed bytes INCLUDE the u16 fingerprint length at offsets 17-18
-    const head = new Uint8Array(19 + fingerprint.byteLength + 2);
-    head.set([0x41, 0x50, 0x45, 0x58], 0); // "APEX"
-    writeU16(head, 4, APEX_VERSION);
-    head[6] = 0; // kind: main
-    writeU16(head, 7, 0); // flags
-    writeU64(head, 9, 1796601600000); // buildTime
-    writeU16(head, 17, fingerprint.byteLength);
-    head.set(fingerprint, 19);
-    writeU16(head, 19 + fingerprint.byteLength, n);
-    const tableStart = head.byteLength;
-
-    const table = new Uint8Array(n * 39);
-    const bodies: Uint8Array[] = [];
-    let cursor = tableStart + n * 39; // first section offset = table end
-    sections.forEach((s, i) => {
-        writeU16(table, i * 39, s.tag);
-        table[i * 39 + 2] = s.codec;
-        writeU64(table, i * 39 + 3, cursor);
-        writeU64(table, i * 39 + 11, s.body.byteLength);
-        const rawLen = s.rawLen ?? s.body.byteLength;
-        writeU64(table, i * 39 + 19, rawLen);
-        const blockIndexOffset = s.codec === ApexCodec.RAW ? 0 : cursor + (s.prefixLen ?? 0) + s.blockIndexOffsetInBody!;
-        writeU64(table, i * 39 + 27, blockIndexOffset);
-        writeU32(table, i * 39 + 35, s.codec === ApexCodec.RAW ? 0 : s.blockCount ?? 1);
-        bodies.push(s.body);
-        cursor += s.body.byteLength;
-    });
-
-    return concatBytes([head, table, ...bodies]);
 }
 
 // --- varints -----------------------------------------------------------------
@@ -218,7 +163,7 @@ async function buildTestContainer(): Promise<Uint8Array> {
     ]);
     const chunk0Section: TestSection = { tag: SECTION_TAGS.CHUNK0, codec: ApexCodec.RAW, body: chunk0Body };
 
-    return buildContainer([chunk0Section, tracksSection, idSection, postingsSection]);
+    return buildContainer(0, [chunk0Section, tracksSection, idSection, postingsSection]);
 }
 
 describe('APEX container decode (hermetic)', () => {
