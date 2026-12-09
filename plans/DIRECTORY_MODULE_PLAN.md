@@ -84,19 +84,21 @@ the Phase 5 adapter must forward accessors, never spread the client.
 Return values are the **lossless stored records** (the DirectoryTrack / ServerlessPlaylist objects themselves). The playback projection (ViewerTrack synthesis, `resolveLink` normalization) stays in ApeTapes' adapter — it is a site concern.
 
 ## Phase 1 — Types + scaffold
-- [ ] Define `src/directory/types.ts`: full record types reconciled with PDE's existing ServerlessPlaylist (which lacks `local_uuid`, the type discriminator, and optional-field track shapes — extend or add a dedicated `DirectoryPlaylistRecord`; do NOT silently reuse the divergent type), plus GenreStats, GenreOrdinals, PlaylistStripRow, ArtistPlaylists, TrackPlaylists, DisplayRecord, error sentinels, config types
-- [ ] Scaffold `src/directory.ts` entry + `package.json` exports + `vite.config.ts` lib.entry + declaration config
-- [ ] `src/directory/pins.ts` with current published tx ids + owner-override plumbing in client config
+- [x] Define `src/directory/types.ts`: full record types reconciled with PDE's existing ServerlessPlaylist (which lacks `local_uuid`, the type discriminator, and optional-field track shapes — extend or add a dedicated `DirectoryPlaylistRecord`; do NOT silently reuse the divergent type), plus GenreStats, GenreOrdinals, PlaylistStripRow, ArtistPlaylists, TrackPlaylists, DisplayRecord, error sentinels, config types
+- [x] Scaffold `src/directory.ts` entry + `package.json` exports + `vite.config.ts` lib.entry + declaration config
+- [x] `src/directory/pins.ts` with current published tx ids + owner-override plumbing in client config
 - Dependencies: none
 
 ## Phase 2 — Codec port (decode side only)
-- [ ] Port `apex/layout.ts` constants + error codes (reader-used subset)
-- [ ] Port `apex/decode.ts`, `blocks.ts` (decompress path), `varint.ts`, attestation SHA-256 verify, `normalize.ts`, `decodeSearch.ts`, `decodePlaylist.ts`
-- [ ] Port the decode-focused unit tests from ApeTapes `extract/__tests__/` (normalize, decode slices); skip encode-side round-trip tests (they stay with the builder)
-- [ ] Multipart-envelope check: reuse `playlist-data-engine/gateway`'s `isMultipartEnvelope` (already the imported source today)
+- [x] Port `apex/layout.ts` constants + error codes (+ the `SectionTableEntry` shape, relocated from encode.ts — decode's only builder-file coupling)
+- [x] Port `apex/decode.ts`, `blocks.ts` (decompress path), `varint.ts`, attestation SHA-256 verify, `normalize.ts`, `decodeSearch.ts`, `decodePlaylist.ts` into `src/directory/codec/` (encode.ts / encodePlaylist.ts / encodeSearch.ts stay with the ApeTapes builder)
+- [x] Port the normalize unit tests + hermetic container tests (a minimal APEX container built byte-by-byte in-test, driving header → chunk-0 TLVs → attestation → packed TRACKS → ID_DIRECTORY → search section → strip rows; encode-side round-trip tests stay with the ApeTapes builder suite)
+- [ ] Multipart-envelope check — belongs to Phase 3 (the codec never sees multipart envelopes; rawClient's verified fetch does)
 - Dependencies: Phase 1
+- Status: complete — 15/15 directory tests pass (8 normalize + 7 codec), type-check + build green; adversarial review round 1 found 8 findings (1 tsc-proven blocker: Omit over an index-signature interface collapsing the strip row's named fields), all fixed, round 2 fresh-eyes pass found no way to break it; round 3 byte-fidelity audit: all 8 codec files diffed against the apex originals, every hunk is an intended change (import .js suffixes + the SectionTableEntry relocation), mechanical reconstruction reproduces each ported file byte-for-byte, type-check green; round 4 completeness/regression review confirmed the reader/query stack's apex imports are all covered except the truncate-key helpers (added to Phase 3 below); round 5 live-bytes parity (2026-12-09): the ported codec decoded the REAL pinned published MAIN (ZO1uoGPY04Xbl_v3NoLZRUxTIGMtzYWd4Da_hHQap0M) straight from arweave.net — header version 1 / kind 0, fingerprint `1796701723147|720fb1f584ecdf2b`, buildTime 1796701924145, 9-section table in documented order (CHUNK0 402/117193, TRACKS packed compLen 38403445), chunk-0 counts {104676 tracks, 16189 artists, 8213 playlists, 3074 genres}, platforms dict contains 'contract-wizard', 8-hash attestation, ID_DIRECTORY range fetch sha256 === attestation[0x0004], binary-search miss on sha256('test')[:12] with a valid index, TITLES_SEARCH (4,031,700 B) parsed with chunk-0 doc counts + strictly ascending keys + 'the' slice decoding — 7/7 gated vitest assertions green (temp test, deleted after the run). One correction vs an earlier probe note: the published fingerprint is `artistListTime|censusHash` (builder contract), NOT `buildTime|hash` — the note's `1796601723147|…`/buildTime 1796601723147 conflated the two; the immutable bytes give the values above
 
 ## Phase 3 — Reader port
+- [ ] Relocate `truncateSha256Key` / `truncateSha256TrackKey` (+ `trackKeyHex`, Phase 4's byHashHex surface needs it) out of ApeTapes `apex/encode.ts` into the PDE codec — the reader imports them from the builder file (readMain.ts:40, readPlaylist.ts:32); they only need the already-ported `sha256Bytes` + `encodeUtf8`
 - [ ] Port `rawClient.ts` (range GETs, failover chains, graduated stall deadlines, gateway cooldown, placement cache — **fresh key namespace**, activity feed `subscribeRawActivity`)
 - [ ] Port `chunkClient.ts`, `sessionCache.ts` (fresh key namespace), `packedBlockMemo.ts`, `readMain.ts`, `readPlaylist.ts`, `readGenerative.ts`
 - [ ] Port `downloadStore.ts` sparse store (fresh key namespace; keep the one-fill lock + two-flank finish semantics — the site's download/coverage UI depends on them)
