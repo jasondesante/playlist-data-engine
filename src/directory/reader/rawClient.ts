@@ -17,6 +17,10 @@ import localForage from 'localforage';
 import { isMultipartEnvelope } from '../../gateway.js';
 
 export const RANGE_DEADLINE_MS = 60_000;
+/** The escalation tier's cap — a read can still end in a loud, honest
+ *  failure, just later: worst case is this long past the pinned pair's
+ *  full deadline budgets. */
+const WAYFINDER_DEADLINE_MS = 30_000;
 /** Small reads (≤1 MB) fail over after this long — a throttled gateway
  *  drips them for tens of seconds, and the other gateway is usually
  *  healthy. Big streamed ranges keep the full deadline. */
@@ -55,6 +59,16 @@ export interface RawClientOptions {
      *  grid blocks. Trust is unchanged — assembled sections still verify
      *  against the chunk-0 attestation upstream. */
     sparseCache?: SparseCacheHooks;
+    /** Deterministic escalation lanes, tried in order AFTER both pinned
+     *  gateways failed their deadline budgets — ardrive.net is the
+     *  natural third. Never contacted on the happy path. */
+    fallbackGateways?: string[];
+    /** The last-resort AR.IO network tier: after every deterministic lane
+     *  failed, the Wayfinder client (lazy-imported on first escalation —
+     *  the happy path never downloads it) resolves a working gateway.
+     *  Default ON; bytes still verify against the chunk-0 attestation no
+     *  matter which server served them. */
+    wayfinderFallback?: boolean;
     fetchImpl?: typeof fetch;
     now?: () => number;
 }
@@ -127,6 +141,27 @@ export function createRawClient(options: RawClientOptions) {
     let auditGate: Promise<void> | null = null;
     function setAuditGate(p: Promise<void> | null): void {
         auditGate = p;
+    }
+
+    /** The escalation tier's gateway host, resolved through the AR.IO
+     *  Wayfinder network — undefined = not yet tried, null = unavailable
+     *  (SDK missing or resolution failed), string = cached for the life
+     *  of this client. The SDK lazy-imports on FIRST escalation: the
+     *  happy path never downloads it. */
+    let wayfinderBase: string | null | undefined;
+    async function wayfinderBaseFor(): Promise<string | null> {
+        if (wayfinderBase !== undefined) return wayfinderBase;
+        try {
+            const wf = await import('@ar.io/wayfinder-core');
+            const client = (wf as { createWayfinderClient: (opts: Record<string, unknown>) => { resolveUrl: (opts: { originalUrl: string }) => Promise<{ hostname: string; protocol: string }> } })
+                .createWayfinderClient({ routingStrategy: 'composite-ping-random' });
+            const resolved = await client.resolveUrl({ originalUrl: `https://arweave.net/${options.txId}` });
+            wayfinderBase = resolved.hostname ? `${resolved.protocol}//${resolved.hostname}` : null;
+        } catch {
+            wayfinderBase = null;
+        }
+        if (wayfinderBase) console.warn(`[raw] wayfinder escalation lane ready — ${wayfinderBase.replace(/^https?:\/\//, '')}`);
+        return wayfinderBase;
     }
 
     /** Inside the post-publish window arweave.net stays untouched. */
@@ -249,6 +284,35 @@ export function createRawClient(options: RawClientOptions) {
                 preferGateway(other);
                 return next;
             } catch (err2) {
+                // The escalation lanes before the offline floor:
+                // deterministic extras, then the AR.IO network — reached
+                // only after both pinned gateways failed. Held bytes stay
+                // LAST (they need no network at all).
+                const otherPinned = baseFor() === options.gatewayBase.replace(/\/+$/, '')
+                    ? options.freshGatewayBase.replace(/\/+$/, '')
+                    : options.gatewayBase.replace(/\/+$/, '');
+                const lanes = [
+                    ...(options.fallbackGateways ?? []),
+                    ...(options.wayfinderFallback === false ? [] : ['wayfinder'] as const),
+                ];
+                let lastErr: unknown = err2;
+                for (const lane of lanes) {
+                    const laneBase = lane === 'wayfinder' ? await wayfinderBaseFor() : lane.replace(/\/+$/, '');
+                    if (!laneBase || laneBase === baseFor() || laneBase === otherPinned) continue;
+                    console.warn(`[raw] placement escalating to ${laneBase.replace(/^https?:\/\//, '')}`);
+                    try {
+                        const next = await attempt(laneBase);
+                        if (Number.isSafeInteger(next.txStart)) {
+                            placement = next;
+                            placementResolved = true;
+                        }
+                        if (Number.isSafeInteger(next.size)) servedSize = next.size;
+                        preferGateway(laneBase);
+                        return next;
+                    } catch (laneErr) {
+                        lastErr = laneErr;
+                    }
+                }
                 // Both gateways unreachable — a held download store keeps
                 // the reader usable OFFLINE: size from the store (block 0
                 // held means the head can serve), txStart unknown (/chunk
@@ -261,7 +325,7 @@ export function createRawClient(options: RawClientOptions) {
                     placementResolved = false;
                     return next;
                 }
-                throw err2;
+                throw lastErr;
             }
         }
     }
@@ -332,18 +396,19 @@ export function createRawClient(options: RawClientOptions) {
         /** The window actually armed (re-arm switches small reads to 60s). */
         let armedDeadlineMs = 0;
         let t0 = 0;
-        const attempt = async (base: string, bustQ: string): Promise<Uint8Array> => {
+        const attempt = async (base: string, bustQ: string, deadlineMs?: number): Promise<Uint8Array> => {
             // One controller drives everything: the stall deadline AND the
             // external signal bridge — protection stays armed even when a
             // caller passes its own signal. A throttled gateway that is
             // merely SLOW serves to completion on big reads (60s deadline,
             // re-armed on progress); small reads get a SHORT deadline — a
             // 64-byte probe taking 7s means the gateway is drips-feeding
-            // us, and failing over beats crawling.
+            // us, and failing over beats crawling. Escalation lanes pass
+            // their own cap.
             const controller = new AbortController();
             const onAbort = () => controller.abort();
             opts?.signal?.addEventListener('abort', onAbort, { once: true });
-            const deadline = want <= SMALL_READ_BYTES ? SMALL_READ_DEADLINE_MS : RANGE_DEADLINE_MS;
+            const deadline = deadlineMs ?? (want <= SMALL_READ_BYTES ? SMALL_READ_DEADLINE_MS : RANGE_DEADLINE_MS);
             deadlineFired = false;
             armedDeadlineMs = deadline;
             let stalled: ReturnType<typeof setTimeout> | null = setTimeout(() => {
@@ -483,6 +548,7 @@ export function createRawClient(options: RawClientOptions) {
             // get one fallback attempt on the other gateway (never inside
             // the 30-min window — that would touch arweave.net; never when
             // pinned — that's the point of pinning).
+            let lastErr: unknown = err;
             if (!freshWindow() && !options.gatewayOverride && opts?.allowGatewayFallback !== false) {
                 const other = base === options.gatewayBase.replace(/\/+$/, '')
                     ? options.freshGatewayBase.replace(/\/+$/, '')
@@ -498,11 +564,44 @@ export function createRawClient(options: RawClientOptions) {
                     if (opts?.signal?.aborted || (isAbort(err2) && !deadlineFired)) {
                         throw new RawRangeError('range read aborted');
                     }
-                    if (isAbort(err2)) throw new RawRangeError('gateway stall deadline');
-                    throw err2;
+                    lastErr = isAbort(err2) ? new RawRangeError('gateway stall deadline') : err2;
                 }
             }
-            throw err;
+            // The escalation lanes: deterministic extras, then the AR.IO
+            // network via Wayfinder as the LAST door. Reached only after
+            // both pinned gateways failed their deadline budgets — the
+            // happy path never contacts these, and the SDK lazy-imports
+            // on first escalation. Each lane's attempt carries the tier's
+            // deadline cap so a read still ends in a loud, honest
+            // failure; bytes verify against the chunk-0 attestation
+            // upstream no matter which lane served them.
+            const otherPinned = base === options.gatewayBase.replace(/\/+$/, '')
+                ? options.freshGatewayBase.replace(/\/+$/, '')
+                : options.gatewayBase.replace(/\/+$/, '');
+            const lanes = [
+                ...(options.fallbackGateways ?? []),
+                ...(options.wayfinderFallback === false ? [] : ['wayfinder'] as const),
+            ];
+            for (const lane of lanes) {
+                if (opts?.signal?.aborted) throw new RawRangeError('range read aborted');
+                const laneBase = lane === 'wayfinder' ? await wayfinderBaseFor() : lane.replace(/\/+$/, '');
+                if (!laneBase || laneBase === base || laneBase === otherPinned) continue;
+                console.warn(`[raw] escalating to ${laneBase.replace(/^https?:\/\//, '')} for ${start}-${endInclusive}`);
+                try {
+                    const next = await attempt(laneBase, `?cb=${(now() * 1000) % 1e9}`, WAYFINDER_DEADLINE_MS);
+                    preferGateway(laneBase);
+                    return next;
+                } catch (laneErr) {
+                    if (opts?.signal?.aborted || (isAbort(laneErr) && !deadlineFired)) {
+                        throw new RawRangeError('range read aborted');
+                    }
+                    // A lane's stall or failure moves to the next lane;
+                    // after the last one the original pinned failure is
+                    // what surfaces.
+                    lastErr = laneErr;
+                }
+            }
+            throw lastErr;
         }
     }
 

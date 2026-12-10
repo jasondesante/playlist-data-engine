@@ -83,6 +83,13 @@ export interface PlaylistExtractOptions {
      *  cross-gateway fallback (the demo's gateway control). */
     gatewayOverride?: 'arweave' | 'turbo';
     fetchImpl?: typeof fetch;
+    /** Deterministic escalation lanes after both pinned gateways fail —
+     *  passed through to the raw client (never contacted on the happy
+     *  path). */
+    fallbackGateways?: string[];
+    /** The last-resort AR.IO Wayfinder tier (default ON, lazy-imported
+     *  on first escalation) — passed through to the raw client. */
+    wayfinderFallback?: boolean;
     now?: () => number;
     /** Session-cache reads (default true). */
     useCache?: boolean;

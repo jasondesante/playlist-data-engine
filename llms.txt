@@ -10,6 +10,7 @@ The docs live inside the npm package itself, version-matched to your install: `n
 - [docs/USAGE_IN_OTHER_PROJECTS.md](docs/USAGE_IN_OTHER_PROJECTS.md): install, main vs gateway entry, first parsed playlist
 - [docs/features/core/PLAYLIST_PARSING.md](docs/features/core/PLAYLIST_PARSING.md): loading playlists, track objects, alternate mixes (pins, alias matching, lossy/lossless pairs)
 - [docs/features/core/GATEWAY_RESOLUTION.md](docs/features/core/GATEWAY_RESOLUTION.md): gateway failover, Wayfinder, resolving tx and IPFS URLs
+- [docs/features/core/DIRECTORY_QUERIES.md](docs/features/core/DIRECTORY_QUERIES.md): queryable music directories over Arweave (createDirectoryClient, genres/artists/playlists/tracks/search namespaces, sparse download store)
 
 ## Audio analysis
 

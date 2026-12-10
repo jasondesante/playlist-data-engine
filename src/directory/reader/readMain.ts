@@ -96,6 +96,13 @@ export interface MainExtractOptions {
     spanMergeGapBytes?: number;
     fetchImpl?: typeof fetch;
     now?: () => number;
+    /** Deterministic escalation lanes after both pinned gateways fail —
+     *  passed through to the raw client (never contacted on the happy
+     *  path). */
+    fallbackGateways?: string[];
+    /** The last-resort AR.IO Wayfinder tier (default ON, lazy-imported
+     *  on first escalation) — passed through to the raw client. */
+    wayfinderFallback?: boolean;
     /** Session-cache reads (default true). */
     useCache?: boolean;
     /** Packed block session-memo byte cap — tests shrink it to pin the

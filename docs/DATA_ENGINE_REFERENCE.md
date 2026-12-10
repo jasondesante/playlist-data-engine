@@ -78,7 +78,14 @@ Complete API reference for the Playlist Data Engine. Contains all type definitio
     - [Custom Classes](#custom-classes)
 
     **For spawn rates, CharacterGenerator extensions, validation rules, and advanced patterns, see [EXTENSIBILITY_GUIDE.md](features/game/EXTENSIBILITY_GUIDE.md)**
-15. [Cross-References](#cross-references)
+15. [Directory Client](#directory-client)
+    - [createDirectoryClient](#createdirectoryclient)
+    - [Reader Exports](#reader-exports)
+    - [Reader-Level Search](#reader-level-search)
+    - [Sparse Download Store](#sparse-download-store)
+    - [Sentinels](#sentinels)
+    - [Pins and Gateway Defaults](#pins-and-gateway-defaults)
+16. [Cross-References](#cross-references)
 
 ---
 
@@ -261,6 +268,23 @@ A concise overview of all main exports from the library, organized by category.
 
 **Button Mapping Constants:** `DEFAULT_BUTTON_MAPPING_CONFIG`, `CONSECUTIVE_KEY_LIMITS` — see [Button Mapping Configuration](#button-mapping-configuration)
 
+### Directory Client
+
+| Export | Description | Section |
+|--------|-------------|---------|
+| `createDirectoryClient` | Query layer front door over the three published directory extracts: genres / artists / playlists / tracks / search / download / cache namespaces | [Directory Client](#directory-client) |
+| `createMainExtractReader`, `createPlaylistExtractReader`, `createGenerativeExtractReader` | Byte-range readers over one APEX v1 extract: placement, attestation, packed-record reads, ranked search | [Directory Client](#directory-client) |
+| `openSearchIndex`, `rankedQuery` | Reader-level trigram search over a decoded search section | [Directory Client](#directory-client) |
+| `getCoverage`, `initIndex`, `readCachedRange`, `writeCachedRange`, `storedSizeFor`, `largestHeldRun`, `fillFromSparse`, `isFillRunning`, `clearAll`, `subscribeDownloadStore` | Sparse download store: coverage, block reads/writes, the finish pass, wipe | [Directory Client](#directory-client) |
+| `trackKeyHex`, `truncateSha256Key`, `truncateSha256TrackKey` | Directory identity keys: the by-track permalink key and the artist-pair index key | [Directory Client](#directory-client) |
+| `sha256Bytes`, `normalizeSearchText`, `searchTrigrams`, `encodeDeltaVarints`, `decodeDeltaVarints` | Hashing, search-text normalization, and posting-list codec used by the directory sections | [Directory Client](#directory-client) |
+| `readCensusMirrorSync` | Synchronous first-paint genres wall from the localStorage mirror | [Directory Client](#directory-client) |
+| `subscribeRawActivity` | Live feed of raw reads (placement / range / stall) for loading UIs | [Directory Client](#directory-client) |
+
+**Pins:** `DEFAULT_DIRECTORY_TX_IDS`, `DEFAULT_DIRECTORY_PUBLISHED_AT`, `DEFAULT_DIRECTORY_EXTRACT_VERSION`, `DEFAULT_DIRECTORY_GATEWAYS` (see [Pins and Gateway Defaults](#pins-and-gateway-defaults))
+
+**Sentinels:** `DirectoryUnavailableError`, `EXTRACT_UNAVAILABLE`, `PLAYLIST_EXTRACT_UNAVAILABLE`, `GENERATIVE_EXTRACT_UNAVAILABLE` (see [Sentinels](#sentinels))
+
 ### Utilities
 
 | Export | Description | Section |
@@ -327,6 +351,8 @@ All TypeScript types are exported, including:
 **Level Export Types:** `FullBeatMapExportData`, `FullExportDetectedBeat`, `FullExportMergedBeat`, `FullExportSubdividedBeat`, `SubdivisionExportData`, `ChartExportData`, `ProceduralGenerationMetadata`, `FullBeatMapImportResult`, `TrackReference`, `TrackMatchResult`, `LevelPackExport` — see [Pitch Detection & Button Mapping](#pitch-detection--button-mapping) and [features/BEAT_DETECTION.md](features/audio/BEAT_DETECTION.md#serialization-format)
 
 **Game Data:** `RACE_DATA`, `CLASS_DATA`, `SPELL_DATABASE`, `XP_THRESHOLDS` — see [Game Data Reference](#game-data-reference)
+
+**Directory Types:** `DirectoryClient`, `DirectoryClientConfig`, `DirectoryTxIds`, `DirectoryGateways`, `DirectoryClientMode`, `DirectoryTrackRecord`, `DirectoryPlaylistTrackRecord`, `DirectoryPlaylistFields`, `DirectoryPlaylistRecord`, `DirectoryPlaylistStripRow`, `DirectoryArtistRecord`, `DirectoryArtistTracks`, `DirectoryArtist`, `DirectoryArtistData`, `ArtistFullRecord`, `GenreStats`, `GenresWall`, `GenreOrdinals`, `DisplayRecord`, `TrackLookupHit`, `DirectoryTrackSearchHit`, `DirectoryArtistSearchHit`, `DirectoryPlaylistSearchHit`, `PlaylistRef`, `DirectoryPlaylistSortOrder`, `ArtistPlaylists`, `TrackPlaylists`, `ResolveEstimate`, `ResolveProgress`, `DirectoryDownloadStatus`, `DownloadProgress`, `DirectoryKind`, `CensusSnapshotMirror` (see [Directory Client](#directory-client))
 
 ---
 
@@ -6659,6 +6685,323 @@ The engine supports template-based custom classes through the ExtensionManager. 
 | `getSpellSlotsForClass()` | `className`, `level` | `Record<number, number> \| undefined` | Get spell slots for class |
 
 ---
+
+## Directory Client
+
+*Location:* *[src/directory.ts](../src/directory.ts)*
+
+*Also known as: track directory, playlist directory, generative directory, APEX extract reader*
+
+Typed access to the published Track (File 1), Playlist (File 2), and Generative (File 3) Directory extracts: curated, attested APEX v1 containers on Arweave that a client reads with small byte-range requests, no server, and never the whole file. Import from the `playlist-data-engine/directory` subpath; the default entry does not export it. Usage examples: [USAGE_IN_OTHER_PROJECTS.md](USAGE_IN_OTHER_PROJECTS.md#directory-client).
+
+### createDirectoryClient
+
+*Location:* *[src/directory/client.ts](../src/directory/client.ts)*
+
+The query layer's front door. One closure holds the three readers (each with its own open single-flight), the derived caches, and the download wiring. Bare `createDirectoryClient()` is the happy path: shipped pins, default gateways, caching on. Only an unpublished kind throws the sentinel (see [Sentinels](#sentinels)); every other failure propagates as the reader's own raw error.
+
+| Function | Returns | Description |
+|----------|---------|-------------|
+| `createDirectoryClient(config?)` | `DirectoryClient` | Builds the client; every config field optional |
+
+#### Configuration Options
+
+| Option | Type | Description |
+|--------|------|-------------|
+| `txIds` | `Partial<DirectoryTxIds>` | Override any of the three default directory tx ids (`main`, `playlist`, `generative`) |
+| `gateways` | `DirectoryGateways` | Override the gateway bases (`base`, `freshBase`) |
+| `publishedAt` | `number` | Publish timestamp (unix ms) of the pinned batch; drives the fresh-window gateway rule. Set alongside a `txIds` override the package's pins do not know |
+| `extractVersion` | `number` | The publish's extract format version; stamped into the sparse download store so a store built against an older format is swept on republish |
+| `spanGapBytes` | `number` | Gap threshold for merging nearby rowid reads into one range request. Cached mode only; fresh mode pins its own tighter gap |
+| `noCache` | `boolean` | Fresh mode (`arweave-fresh`): skips every cache, every read is a real round trip. Default is cached mode (`arweave-cached`) |
+| `freshBurstMs` | `number` | Fresh burst window: internal calls of one user action share a single open, then the reader retires |
+| `now` | `() => number` | Injectable clock for the fresh-window rule and cache TTLs (tests) |
+| `fetchImpl` | `typeof fetch` | Injectable fetch (tests, custom transports) |
+
+#### Client Properties
+
+| Property | Type | Description |
+|----------|------|-------------|
+| `mode` | `'arweave-fresh' \| 'arweave-cached'` | Cache mode, frozen at construction |
+| `gateway` | `string` | Gateway currently serving main-directory reads (live getter, protocol stripped, display only) |
+| `playlistGateway` | `string \| null` | Gateway serving Playlist Directory reads (live getter; null until that reader has opened) |
+| `searchSupported` | `boolean` | True once an open has seen the search sections (live getter) |
+| `fingerprint()` | `Promise<string>` | `extract:<txId>:<buildTime>` after open; equality-only by contract, the resolve guard's comparison value |
+
+#### `genres` Namespace (census + postings, File 1)
+
+| Method | Returns | Description |
+|--------|---------|-------------|
+| `wall()` | `Promise<GenresWall \| null>` | The full census wall, sorted by popularity desc with alphabetical ties; `partial` is always false, open failures throw |
+| `wallSync()` | `GenresWall \| null` | Synchronous first paint from the localStorage census mirror; null = nothing valid held. Fresh mode never paints |
+| `postings(genreKey)` | `Promise<GenreOrdinals \| null>` | Genre key → merged ascending rowids plus the Primary/Tagged tier partition; null = genre not in the directory |
+
+#### `artists` Namespace (File 1 wall + File 3 counts)
+
+| Method | Returns | Description |
+|--------|---------|-------------|
+| `count()` | `Promise<number \| null>` | The opened extract's artist count |
+| `wallPage(index)` | `Promise<DirectoryArtist[] \| null>` | Fixed-size A–Z pages sliced from the in-memory decode; null past the end (hides Load-more) |
+| `wallSync()` | `DirectoryArtist[] \| null` | The decoded wall synchronously; null until first decode, always null in fresh mode |
+| `wallAll()` | `Promise<DirectoryArtist[] \| null>` | The whole wall; cached mode tries the persisted decode first (local data, no open wait) and warms the open in the background |
+| `full(artist)` | `Promise<ArtistFullRecord \| null>` | ARTISTS_FULL point read: bio, socials, banner beyond the wall row. Null = nothing beyond the wall row; ANY throw means the same to callers |
+| `page(artist)` | `Promise<DirectoryArtistData \| null>` | The artist's resolved track window; null = wall row and decoded records disagree on identity (logged loudly) |
+| `generativePage(artist)` | `Promise<DirectoryArtistData \| null>` | The artist's File 3 rowid window. Throws the generative sentinel when File 3 is unpublished; null when the artist has no File 3 row (the app layer serves its local shard there) |
+| `generativeCounts()` | `Promise<Map<string, number>>` | File 3's published per-artist track counts; empty when File 3 is unpublished |
+
+#### `playlists` Namespace (File 2)
+
+Every method throws the playlist sentinel when File 2 is unpublished. Strip rows are compact (`tracks` undefined): hydrate through `detail()`.
+
+| Method | Returns | Description |
+|--------|---------|-------------|
+| `genrePlaylists(genreKey)` | `Promise<DirectoryPlaylistStripRow[] \| null>` | Genre/tag key → compact card rows; null = key not in the postings |
+| `count()` | `Promise<number \| null>` | Served from the per-tx persisted count record without opening the extract; a cold device pays the first open, which persists the record |
+| `strip(opts)` | `Promise<DirectoryPlaylistStripRow[] \| null>` | `{ offset, limit, order? }`; order `'recent'` = newest first (strip rowid order), `'name'` = alphabetical |
+| `detail(ref, opts?)` | `Promise<DirectoryPlaylistRecord \| null>` | Identity chain `localUuid` → `txId` → `name` (first matching strip row wins); null = no row matches. The full record embeds its entries |
+| `artistPlaylists(artist)` | `Promise<ArtistPlaylists \| null>` | Two rails kept separate: `direct` = playlist_artist match, `viaTracks` = embedded-entry match excluding direct |
+| `trackPlaylists(identity)` | `Promise<TrackPlaylists \| null>` | `{ artistId, trackId }`; empty array = the track is in no directory playlist (not the same as null) |
+
+#### `tracks` Namespace (File 1)
+
+| Method | Returns | Description |
+|--------|---------|-------------|
+| `resolve(ordinals, fingerprint, onProgress?)` | `Promise<(DirectoryTrackRecord \| null)[] \| null>` | Input-order lossless records with null gaps; whole-call null = superseded fingerprint (empty input short-circuits first); `onProgress` fires per resolved track |
+| `estimate(ordinals)` | `Promise<ResolveEstimate>` | Pre-flight resolve estimate under the current gap setting; no data fetches |
+| `displayRecord()` | `Promise<DisplayRecord \| null>` | Always null: the trigram path replaced remote haystacks |
+| `lookup(artistId, trackId)` | `Promise<{ rowid: number } \| null>` | Identity-pair lookup; null = not in the directory |
+| `lookupById(trackId)` | `Promise<TrackLookupHit \| null>` | Bare-id lookup carrying the lossless record (the verification step) |
+| `lookupByHashHex(keyHex)` | `Promise<TrackLookupHit \| null>` | 24-hex by-track key lookup (the permalink form) |
+
+#### `search` Namespace
+
+Null = the extract predates the search sections (`searchSupported` flips on their presence).
+
+| Method | Returns | Description |
+|--------|---------|-------------|
+| `tracks(query, limit?)` | `Promise<DirectoryTrackSearchHit[] \| null>` | Ranked title hits: rowid + score + matched trigram count |
+| `artists(query, limit?)` | `Promise<DirectoryArtistSearchHit[] \| null>` | Artist hits: the cooked display row + the contiguous track-rowid window for expansion |
+| `playlists(query, limit?)` | `Promise<DirectoryPlaylistSearchHit[] \| null>` | Playlist hits: strip row + `via` (`'name'` = the playlist's own name matched, `'content'` = something inside it did) |
+
+#### `download` Namespace
+
+The sparse download store's surfaces: the held-% display, the download button, and its stop. `kind` is a `DirectoryKind` (`'main' \| 'playlist' \| 'generative'`).
+
+| Method | Returns | Description |
+|--------|---------|-------------|
+| `status(kind)` | `Promise<DirectoryDownloadStatus>` | Coverage + fill-running state for one kind; zeros when the kind is unpublished or nothing is held |
+| `start(kind, opts?)` | `Promise<boolean>` | The two-flank finish pass. False when a fill is already running or the kind is unpublished; transport failures THROW raw (abort errors match /abort/i, superseded stores throw `StoreGenerationError`) |
+| `cancel(kind?)` | `void` | Abort the kind's running start, or every kind when omitted |
+| `subscribe(fn)` | `() => void` | Pull-model listener: re-pull `status()` inside the callback; returns the unsubscribe |
+
+#### `cache` Namespace
+
+| Method | Returns | Description |
+|--------|---------|-------------|
+| `clear()` | `Promise<void>` | Wipe everything the package owns: the sparse store, the session read cache, and its derived caches |
+
+### Reader Exports
+
+*Location:* *[src/directory/reader/readMain.ts](../src/directory/reader/readMain.ts)*, *[src/directory/reader/readPlaylist.ts](../src/directory/reader/readPlaylist.ts)*, *[src/directory/reader/readGenerative.ts](../src/directory/reader/readGenerative.ts)*
+
+One reader per directory kind, for hosts that need section-level access below the client's query namespaces. All three wrap the same raw range transport (see [Raw Transport and Activity Feed](#raw-transport-and-activity-feed)).
+
+#### Main and Generative Readers
+
+| Export | Returns | Description |
+|--------|---------|-------------|
+| `createMainExtractReader(options)` | `MainExtractReader` | Reader over the Track Directory (or any main-shaped extract) |
+| `createGenerativeExtractReader(options)` | `MainExtractReader` | Same reader over the Generative Directory; options omit `kind`/`expectedKind` (`GenerativeExtractOptions`) |
+| `ExtractReadError` | class | Reader-level framing/read failure |
+| `FRESH_SPAN_MERGE_GAP_BYTES` | constant | The no-cache mode's span-merge gap (waste nothing); cached mode defaults to the wider gap that feeds the download store |
+| `OpenedExtract`, `TrackCountInfo`, `FetchedSection`, `MainExtractOptions`, `MainExtractReader` | types | Shapes for the tables below |
+
+#### MainExtractOptions
+
+| Option | Type | Description |
+|--------|------|-------------|
+| `txId` | `string` | The extract transaction id (required) |
+| `gatewayBase` | `string` | Indexed gateway base (required) |
+| `freshGatewayBase` | `string` | Fresh-upload gateway base (required) |
+| `publishedAt` | `number` | Publish timestamp driving the fresh-window rule |
+| `gatewayOverride` | `'arweave' \| 'turbo'` | Pin every read to one gateway; disables the fresh-window rule and cross-gateway fallback |
+| `expectedSize` | `number` | Expected total size; mismatch with the served size throws |
+| `localBytes` | `Uint8Array` | The owner's locally built bytes; served chunks byte-verify against them |
+| `sparseCache` | `SparseCacheHooks` | Sparse download store hooks (browse-is-download) |
+| `spanMergeGapBytes` | `number` | Gap threshold for merging nearby rowids into one range GET |
+| `useCache` | `boolean` | Session-cache reads (default true) |
+| `packedMemoCapBytes` | `number` | Packed block session-memo byte cap (LRU eviction) |
+| `kind` | `DirectoryKind` | Session-cache namespace, so main and playlist readers can run concurrently |
+| `expectedKind` | `number` | Refuse txs whose header kind byte differs (a crossed tx fails honestly, never serves the wrong directory) |
+| `fetchImpl`, `now` | injectables | Custom fetch and clock (tests) |
+
+#### OpenedExtract
+
+| Field | Description |
+|-------|-------------|
+| `header` | The APEX header |
+| `chunk0` | The decoded chunk-0 |
+| `census` | The decoded census rows (the genres wall's source) |
+| `counts` | `TrackCountInfo`: `trackCount`, `artistCount`, `playlistCount`, `genreCount` |
+| `size` | Total served size in bytes |
+| `headVerified` | True when the head byte-verified against `localBytes` |
+| `entry(tag)` | Section-table lookup by section tag |
+| `attestation(tag)` | The section's attestation bytes |
+
+#### MainExtractReader Methods
+
+| Method | Returns | Description |
+|--------|---------|-------------|
+| `open()` | `Promise<OpenedExtract>` | Single-flight open: placement probe, chunk-0 attestation audit, section table |
+| `readSectionRaw(tag)` | `Promise<FetchedSection>` | One section fetched, decompressed, attested (`bytesOnDisk`, `fromCache`, `ms`) |
+| `getTrackByRowid(rowid)` | `Promise<Record<string, unknown>>` | One lossless track record |
+| `resolveTrackRowids(rowids, onProgress?)` | `Promise<Record<string, unknown>[]>` | Lossless records in input rowid order |
+| `lookupTrack(artistId, id)` | `Promise<{ rowid, record } \| null>` | Identity-pair lookup over the ID_DIRECTORY index (0x0004) |
+| `lookupTrackById(id)` | `Promise<{ rowid, record } \| null>` | Bare-id lookup over the same index |
+| `lookupTrackByHashHex(keyHex)` | `Promise<{ rowid, record } \| null>` | By-track key lookup over ID_DIRECTORY_BY_TRACK (0x000A), the permalink form |
+| `getArtists()` | decoded artist rows | The full decoded artists wall |
+| `getArtistFullRecord(artistIdx)` | `Promise<Record<string, unknown>>` | ARTISTS_FULL point read (bio, socials, banner beyond the wall row) |
+| `getGenrePostings()` | decoded posting lists | All genre/tag posting lists (0x0007) |
+| `getGenrePrimaryPostings()` | decoded posting lists \| null | The Primary-tier postings; null when the extract predates the section |
+| `searchTracksRanked(query, limit, opts?)` | `Promise<Array<{ rowid, score, matched, record? }> \| null>` | Ranked title search; `resolveRecords: false` skips the record fetch; null when the extract predates the search sections |
+| `searchArtistsRanked(query, limit)` | `Promise<Array<{ row, score, matched }> \| null>` | Ranked artist search with contiguous track-rowid windows |
+| `estimateSpanRequests(rowids)` | `Promise<{ requests, bytes, firstSpanTracks }>` | Pre-flight resolve estimate from the held offsets table; no fetches |
+| `fetchRange(start, endInclusive, opts?)` | `Promise<Uint8Array>` | One raw range read with progress/chunk streaming and an abort signal |
+| `gateway`, `size`, `txId` | getters | The gateway currently ridden, served size, and pinned tx id |
+
+#### Playlist Reader
+
+| Export | Returns | Description |
+|--------|---------|-------------|
+| `createPlaylistExtractReader(options)` | `PlaylistExtractReader` | Reader over the Playlist Directory; options are the common subset (`PlaylistExtractOptions`: txId, both gateway bases, `publishedAt`, `gatewayOverride`, `sparseCache`, `useCache`, injectables) |
+| `PlaylistExtractReadError` | class | Reader-level framing/read failure |
+| `PLAYLIST_FP_PREFIX` | constant | Fingerprint source prefix (`'extract:'`); source-prefixed fingerprints self-partition local vs remote rows |
+| `OpenedPlaylistExtract` | type | Header, chunk0, `mainTxId` (the cross-referenced File 1 build), counts, size, `fingerprint`, `entry(tag)`, `attestation(tag)` |
+
+| Method | Returns | Description |
+|--------|---------|-------------|
+| `open()` | `Promise<OpenedPlaylistExtract>` | Single-flight open |
+| `readSectionRaw(tag)` | `Promise<FetchedPlaylistSection>` | One section fetched and decompressed (attested) |
+| `getPlaylistCount()` | `Promise<number>` | From the opened counts |
+| `getStripPage(opts)` | `Promise<DirectoryPlaylistStripRow[]>` | `{ offset, limit, order? }`; `'name'` reads the name-order index, `'recent'` is rowid paging |
+| `getPlaylistDetail(ref, opts?)` | `Promise<DirectoryPlaylistRecord \| null>` | FULL point fetch by identity chain; null = no strip row matches |
+| `getPlaylistFullByRowid(rowid, opts?)` | `Promise<Record<string, unknown>>` | The packed point fetch by strip rowid (demo + rehydration tooling) |
+| `getGenrePlaylists(genreKey)` | `Promise<DirectoryPlaylistStripRow[] \| null>` | Genre/tag key → compact card rows; null = key not in the postings |
+| `getArtistPlaylists(artist)` | `Promise<{ fingerprint, direct, viaTracks }>` | The two artist rails, `viaTracks` excluding `direct` |
+| `getTrackPlaylistRowids(artistId, trackId)` | `Promise<number[] \| null>` | The track-playlists posting (0x0107), ascending rowids; web2 entries key on their platform identity |
+| `getTrackPlaylists(identity)` | `Promise<{ fingerprint, playlists }>` | The posting resolved to compact card rows; empty array (not null) = the track is in no directory playlist |
+| `searchPlaylistsRanked(query, limit)` | `Promise<Array<{ row, rowid, score, via, matched }> \| null>` | Trigram playlist search: name/curator matches tier above embedded-entry matches; null when the extract predates the section |
+| `rowsByRowids(rowids)` | `Promise<(DirectoryPlaylistStripRow \| null)[]>` | Compact rows aligned with the input so callers can zip scores back positionally |
+| `getPlaylistFingerprints()` | per-rowid fingerprint rows | The 0x0102 section: published-vs-local drift checks and the track count column |
+| `getNameOrder()` | `Promise<number[]>` | The decoded name-order index (0x0106) as raw rowids |
+| `getGenreKeyInventory()`, `getArtistRailInventory()` | inventories | Key/count inventories for demo and tooling |
+| `fetchRange(start, endInclusive, opts?)` | `Promise<Uint8Array>` | One raw range read (the download fill rides this) |
+| `gateway`, `size`, `txId` | getters | As on the main reader |
+
+### Raw Transport and Activity Feed
+
+*Location:* *[src/directory/reader/rawClient.ts](../src/directory/reader/rawClient.ts)*
+
+The shared byte-range transport under all three readers. The factory itself is internal; `RawClient` is the exported type.
+
+| Export | Type | Description |
+|--------|------|-------------|
+| `RawRangeError` | class | Raw range read failure (deadline, non-206, wrong delivery) |
+| `subscribeRawActivity(fn)` | `() => void` | Subscribe to completed raw reads; returns the unsubscribe |
+| `RawActivityEvent` | type | `{ gateway, kind, start, end, bytes, ms }`; kind is `'placement'`, `'range'`, or `'stall'` |
+| `RANGE_DEADLINE_MS` | constant | The range-read stall deadline |
+| `PROBE_DEADLINE_MS` | constant | The placement probe's stall deadline (fails over fast instead of holding cold starts) |
+| `RawClientOptions`, `RawClient`, `Placement`, `SparseCacheHooks` | types | Transport options (txId, gateway bases, `publishedAt`, `gatewayOverride`, `noPlacementCache`, `sparseCache`, injectables), the client type, the `{ txStart, size }` placement, and the download-store hooks |
+
+### Reader-Level Search
+
+*Location:* *[src/directory/reader/search.ts](../src/directory/reader/search.ts)*
+
+Trigram ranking over a decoded trigram search section (0x0005 for tracks/artists, 0x0108 for playlists). The client's `search` namespace rides this; exported for hosts working below the client.
+
+| Function | Returns | Description |
+|----------|---------|-------------|
+| `openSearchIndex(body, aDocCount, bDocCount)` | `SearchIndex` | Decode the section header; doc counts come from the opened extract's counts (a = tracks, b = artists) |
+| `rankedQuery(index, query, ns)` | `RankedHit[]` | Ranked hits in one namespace (`'a'` \| `'b'`) |
+
+`RankedHit` carries `value` (the rowid/ordinal in the caller's space), `score` (length-normalized matched fraction with a contiguous-run factor), `matched`, and `run` (the longest consecutive run of matched query-trigram positions: a run of `matched` means the query matched as one contiguous phrase).
+
+### Sparse Download Store
+
+*Location:* *[src/directory/reader/downloadStore.ts](../src/directory/reader/downloadStore.ts)*
+
+The browse-is-download persistence layer: a per-kind grid of held blocks (`EXTRACT_BLOCK_BYTES`) over each published extract. `kind` is a `DirectoryKind` throughout.
+
+| Function | Returns | Description |
+|----------|---------|-------------|
+| `totalBlockCount(size)` | `number` | Blocks in a file of `size` bytes |
+| `blockLength(index, size)` | `number` | One block's byte length (the tail block is short) |
+| `getCoverage(kind, txId, size)` | `Promise<{ heldBytes, totalBytes, percent, heldCount, totalCount, complete }>` | The held-% display's inputs |
+| `initIndex(kind, txId, size, meta?)` | `Promise<void>` | Stamp the store's size and generation (`extractVersion`, `buildTime`) |
+| `readCachedRange(kind, txId, start, endInclusive)` | `Promise<Uint8Array \| null>` | The whole range from held blocks, or null |
+| `writeCachedRange(kind, txId, start, bytes, size, meta?)` | `Promise<string \| null>` | Land fetched bytes (complete grid blocks kept); returns the store generation |
+| `storedSizeFor(kind, txId)` | `Promise<number>` | The published size when any blocks are held, else 0 (the offline fallback for placement) |
+| `largestHeldRun(kind, txId, size)` | `Promise<{ startBlock, endBlockExclusive }>` | The contiguous held run the fill flanks grow outward from |
+| `fillFromSparse(kind, txId, size, fetchRange, opts?)` | `Promise<void>` | The two-flank finish pass (`'flank-1'`/`'flank-2'` progress, abort signal); segmented flanks skip already-held segments so a retry continues |
+| `isFillRunning(kind?)` | `boolean` | True while a fill runs (one kind, or any) |
+| `clearAll(kind?)` | `Promise<void>` | Wipe one kind's store, or everything when omitted |
+| `subscribeDownloadStore(fn)` | `() => void` | Change listener (the client's `download.subscribe` rides this) |
+| `StoreGenerationError` | class | Thrown by reads against a superseded store generation |
+| `EXTRACT_BLOCK_BYTES` | constant | The grid block size |
+
+### Census Mirror
+
+*Location:* *[src/directory/query/mirrors.ts](../src/directory/query/mirrors.ts)*
+
+| Function | Returns | Description |
+|----------|---------|-------------|
+| `readCensusMirrorSync(noCache)` | `CensusSnapshotMirror \| null` | Synchronous first-paint genres wall from localStorage; refuses a superseded extract's snapshot; always null in fresh mode |
+
+`CensusSnapshotMirror` carries `version`, `txId`, `buildTime`, `saved_at`, and `genres`.
+
+### Query Utilities
+
+*Location:* *[src/directory/codec/keys.ts](../src/directory/codec/keys.ts)*, *[src/directory/codec/normalize.ts](../src/directory/codec/normalize.ts)*, *[src/directory/codec/varint.ts](../src/directory/codec/varint.ts)*, *[src/directory/codec/merkle.ts](../src/directory/codec/merkle.ts)*
+
+| Function | Returns | Description |
+|----------|---------|-------------|
+| `truncateSha256Key(artistId, trackId)` | `Promise<Uint8Array>` | First 12 bytes of SHA-256 over `artistId:String(trackId)`, the 0x0004 index key |
+| `truncateSha256TrackKey(trackId)` | `Promise<Uint8Array>` | First 12 bytes of SHA-256 over the bare track id, the by-track index key |
+| `trackKeyHex(trackId)` | `Promise<string>` | The by-track key as 24 hex chars, the `/track/dir` permalink form |
+| `sha256Bytes(input)` | `Promise<Uint8Array>` | SHA-256 over bytes |
+| `normalizeSearchText(raw)` | `string` | The search normalization (lowercase, strip punctuation/diacritics) |
+| `searchTrigrams(raw)` | `string[]` | The query's trigrams after normalization |
+| `encodeDeltaVarints(ascending)` | `Uint8Array` | Posting-list wire encoding |
+| `decodeDeltaVarints(count, bytes, pos)` | `{ rowids: Uint32Array, nextPos }` | The inverse |
+
+### Sentinels
+
+*Location:* *[src/directory/errors.ts](../src/directory/errors.ts)*
+
+The unavailable-surface contract is MESSAGE equality: consumers match `err instanceof Error && err.message === SENTINEL` against the exact strings below (equality only, never parse, never substring). The sentinel fires ONLY when nothing is published for the kind; every other failure propagates raw and must stay visible.
+
+| Export | Value | Description |
+|--------|-------|-------------|
+| `EXTRACT_UNAVAILABLE` | `'extract-unavailable'` | Main (File 1) sentinel |
+| `PLAYLIST_EXTRACT_UNAVAILABLE` | `'playlist-extract-unavailable'` | Playlist (File 2) sentinel |
+| `GENERATIVE_EXTRACT_UNAVAILABLE` | `'generative-extract-unavailable'` | Generative (File 3) sentinel |
+| `DirectoryUnavailableError(kind)` | class | Thrown for the unpublished case only; `.message` IS the sentinel string, `kind` and `reason` ride along as metadata |
+| `DirectoryKind` | `'main' \| 'playlist' \| 'generative'` | Which directory a surface belongs to |
+| `DirectoryUnavailableReason` | `'unpublished'` | The only reason today |
+
+### Pins and Gateway Defaults
+
+*Location:* *[src/directory/pins.ts](../src/directory/pins.ts)*
+
+| Export | Type | Description |
+|--------|------|-------------|
+| `DEFAULT_DIRECTORY_TX_IDS` | `Readonly<DirectoryTxIds>` | The three published extracts this package version reads (`main`, `playlist`, `generative`). Hard-coded BY DESIGN: a tag-based "find the newest" query would let any uploader's tx masquerade as the directory, so the release is the trust anchor; point a client at your own publishes via `txIds` + `publishedAt` |
+| `DEFAULT_DIRECTORY_PUBLISHED_AT` | `number` | Publish timestamp (unix ms) of the pinned batch; the fresh-window rule's input. Bump alongside the tx ids on republish |
+| `DEFAULT_DIRECTORY_EXTRACT_VERSION` | `number` | The pinned batch's extract format version; stamped into the sparse download store so older-format stores are swept on republish |
+| `DEFAULT_DIRECTORY_GATEWAYS` | `Readonly<DirectoryGateways>` | Both gateway bases (`base`, `freshBase`); the fresh-window rule picks which one serves a read |
+
+---
+
 ## Style Guide
 
 Documentation Style Guide for DATA_ENGINE_REFERENCE.md: This API reference prioritizes efficiency over exhaustiveness by organizing content into navigable sections (Quick Export Reference → Data Types → Core Modules → Specialized Systems). Key conventions: (1) Location links using italicized `src/path/file.ts` format for all major definitions; (2) "Also known as" aliases in italics for discoverability under alternate search terms; (3) Structured tables for properties, methods, and options rather than copying raw TypeScript interfaces; (4) Cross-references to related docs (SPEC.md, USAGE_IN_OTHER_PROJECTS.md, specialized guides) rather than duplicating content; (5) Method reference tables with "Returns" and "Description" columns for APIs; (6) No code examples or implementation code blocks—usage examples belong in USAGE_IN_OTHER_PROJECTS.md, algorithm details belong in specialized guides like AUDIO_ANALYSIS.md. The goal is a scannable reference that directs readers to source files for complete implementations while providing sufficient context for most queries. (7) **No hardcoded numeric or string values**—do not duplicate magic numbers, thresholds, defaults, or counts from source code (e.g., `timeout: 5000`, `maxRetries: 3`, `bpmRange: 60-200`). These drift silently from source. Describe what the value controls and let readers follow the location link. TypeScript type signatures, union types (e.g., `'standard' | 'uncapped'`), property names, and enum member names shown in table columns are fine—those define API shape, not runtime values.

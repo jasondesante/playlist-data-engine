@@ -43,7 +43,7 @@ cd /path/to/your/project && npm link playlist-data-engine
 
 ## Import paths (read this first)
 
-The engine ships **three entry points**. Picking the right one matters because
+The engine ships **four entry points**. Picking the right one matters because
 the audio-analysis surface depends on `@tensorflow/tfjs` (~14 MB), and importing
 it accidentally will inflate your bundle.
 
@@ -52,11 +52,13 @@ it accidentally will inflate your bundle.
 | `playlist-data-engine` (default) | Everything **except** audio analysis — gateway/URL utils, metadata parsing, character/rhythm generation, beat detection, color extraction. | **No** |
 | `playlist-data-engine/gateway` | Just the Arweave/IPFS gateway manager + URL helpers + `MetadataExtractor`. The lightest entry. | **No** |
 | `playlist-data-engine/analysis` | Audio analysis & level generation that needs ML: `MusicClassifier`, `AudioAnalyzer`, `EssentiaPitchDetector`, `PitchAnalyzer`, `LevelGenerator`, `LevelSerializer`, `BeatConverter`, `ButtonMapper`, `PitchBeatLinker`, `ModelCache`. | **Yes** |
+| `playlist-data-engine/directory` | The directory client: typed reads of the published Track / Playlist / Generative Directory extracts (`createDirectoryClient`, the reader stack, the sparse download store, pins). | **No** |
 
 Rules of thumb:
 - **Default to the bare `playlist-data-engine` import.** It is TF-free and covers the vast majority of use cases (parsing, generation, beat detection without ML pitch).
 - **Only import from `/analysis` in code that actually runs ML** — and ideally isolate that code in a Web Worker so the TensorFlow.js runtime is loaded on a worker thread, not the main thread.
 - **Never re-export `/analysis` symbols through the main entry or `/gateway`** — that defeats the split and silently re-introduces TF into every consumer.
+- **The directory surface lives only on `/directory`**: the default entry does not export it.
 
 ```ts
 // ✅ TF-free — most code should look like this
@@ -87,6 +89,7 @@ import { MusicClassifier, AudioAnalyzer } from 'playlist-data-engine/analysis';
 - [Gaming Platform Integration](#gaming-platform-integration) — Steam bonuses
 - [Combat System](#combat-system) — Turn-based D&D 5e combat
 - [Enemy Generation](#enemy-generation) — CR-based enemies, encounters, CR vs Rarity independence
+- [Directory Client](#directory-client): Read the published Track/Playlist/Generative Directory extracts (genres wall, resolve, permalink lookup)
 
 ### Audio Analysis
 - [Full Song Analysis](#full-song-analysis) — Segment-by-segment timeline analysis for visualization
@@ -530,6 +533,7 @@ The reference includes:
 - **Combat System** — Turn-based combat, initiative, dice rolling
 - **Configuration** — Sensor and progression configuration
 - **Utilities** — Seeded RNG, logging, validation schemas
+- **Directory Client**: createDirectoryClient, the reader stack, the sparse download store, pins
 
 ---
 
@@ -571,6 +575,84 @@ const workingUrl = await arweaveGatewayManager.resolveUrl('https://arweave.net/t
 // Non-Arweave URLs are returned unchanged
 const regularUrl = await arweaveGatewayManager.resolveUrl('https://example.com/file.json');
 ```
+
+---
+
+## Directory Client
+
+Typed access to the published Track / Playlist / Generative Directory extracts: curated APEX v1 containers on Arweave that a client reads with small byte-range requests, no server, and never the whole file. Import from the `playlist-data-engine/directory` subpath (see the import table above); the default entry does not export it.
+
+Bare `createDirectoryClient()` is the happy path: shipped pins (the three published directory tx ids, updated by each package release), default gateways, caching on. Every parameter is overridable through the config.
+
+**For the full API, see [DATA_ENGINE_REFERENCE.md](DATA_ENGINE_REFERENCE.md#directory-client)**
+
+### Quickstart: the genres wall and a genre's first tracks
+
+```typescript
+import { createDirectoryClient } from 'playlist-data-engine/directory';
+
+// Zero config: shipped pins, default gateways, caching on
+const client = createDirectoryClient();
+console.log(client.mode);      // 'arweave-cached'
+console.log(client.gateway);   // the gateway currently serving main-directory reads
+
+// First paint from the localStorage census mirror: no network, synchronous.
+// Null = nothing valid held yet (fresh mode never paints)
+const instant = client.genres.wallSync();
+console.log(`instant wall: ${instant?.genres.length ?? 0} genres`);
+
+// The real census wall: sorted by popularity desc, ties alphabetical
+const wall = await client.genres.wall();
+if (!wall) throw new Error('census read failed');   // open failures throw instead; null is defensive
+const genre = wall.genres[0];
+console.log(`${genre.name}: ${genre.total} tracks (${genre.primaryCount} primary, ${genre.playlistCount} playlists)`);
+
+// Drill in: the genre's rowids plus the Primary/Tagged tier split.
+// Null = the genre is not in the directory
+const ordinals = await client.genres.postings(genre.key);
+if (!ordinals) throw new Error('genre not in directory');
+
+// Resolve the genre's first 20 tracks. The fingerprint guards against a
+// superseded publish: a republish between wall() and resolve() returns null
+const fingerprint = await client.fingerprint();     // 'extract:<txId>:<buildTime>'
+const records = await client.tracks.resolve(ordinals.ordinals.slice(0, 20), fingerprint);
+if (records) {
+  for (const record of records) {
+    if (record) console.log(`${record.artist_name}: ${record.name}`);   // null gaps = a rowid that did not resolve
+  }
+}
+```
+
+An unpublished kind throws `DirectoryUnavailableError` whose `.message` is one of the sentinel strings: `'extract-unavailable'`, `'playlist-extract-unavailable'`, `'generative-extract-unavailable'`. Match by equality, never substring. Every other failure (unreachable gateway, refused bytes) propagates raw on purpose.
+
+### Permalink track lookup
+
+The track directory's permalink form is a 24-hex key derived from the track id (the `/track/dir/<hex>` route on the ApeTapes site). Derive it with `trackKeyHex`, then look it up:
+
+```typescript
+import { createDirectoryClient, trackKeyHex, type DirectoryTrackRecord } from 'playlist-data-engine/directory';
+
+const client = createDirectoryClient();
+
+// The permalink key: first 12 bytes of SHA-256 over the track id, hex-encoded
+const keyHex = await trackKeyHex(trackId);          // 24 hex chars
+
+// Permalink lookup: rowid + the lossless record
+const hit = await client.tracks.lookupByHashHex(keyHex);   // TrackLookupHit | null
+if (!hit) throw new Error('track not in the directory');
+
+const record = hit.record as DirectoryTrackRecord;
+console.log(`rowid ${hit.rowid}: ${record.artist_name}: ${record.name}`);
+console.log(record.audio_url, record.platform, record.first_seen_at);
+
+// Same hit by bare id, or rowid-only by the identity pair
+const byId = await client.tracks.lookupById(trackId);                  // TrackLookupHit | null
+const found = await client.tracks.lookup(record.artist_id, trackId);   // { rowid } | null
+if (found) console.log(`identity pair resolves to rowid ${found.rowid}`);
+```
+
+`hit.record` is typed `Record<string, unknown>`: the lossless store record comes back field for field, so cast to `DirectoryTrackRecord` once your inputs are directory tracks. Lookup keys are buckets: the fetched record's own identity is re-hashed internally to verify it matches the key you asked for.
+
 ---
 
 ## Troubleshooting

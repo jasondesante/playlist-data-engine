@@ -27,16 +27,17 @@ Parse works on any raw object (Arweave JSON, IPFS metadata, or a shape you alrea
 - Docs ship **inside the package**, version-matched to your install: `node_modules/playlist-data-engine/docs/`. If docs and observed behavior disagree, check your installed version.
 - `docs/DATA_ENGINE_REFERENCE.md` is the master index — every export, one row each, **no examples or algorithms by design** (those live in USAGE and features/*). Start at its **Quick Export Reference** to find the function, then jump to its section. Caveat: its Core table predates the entry-point split — the ML classes listed there now live behind `/analysis`.
 - `docs/USAGE_IN_OTHER_PROJECTS.md` has working code for every major feature (install, full pipeline, troubleshooting).
-- **Docs layout:** `docs/features/` is organized into three folders — `core/` (playlist parsing + gateway delivery), `audio/` (analysis + rhythm charts), `game/` (the RPG-from-audio systems) — with the two hubs above at `docs/` root. Read only the folder you care about; the folders don't depend on each other.
+- **Docs layout:** `docs/features/` is organized into three folders — `core/` (playlist parsing, gateway delivery, the music directories), `audio/` (analysis + rhythm charts), `game/` (the RPG-from-audio systems) — with the two hubs above at `docs/` root. Read only the folder you care about; the folders don't depend on each other.
 - CLI: `npx playlist-data-engine docs` (doc index) · `docs <topic>` (full text) · `skill` (this file). From code: `engineHelp()` / `engineHelp('<topic>')` / `engineHelp('skill')` — exported from both the default and `/gateway` entries. Canonical copy of this file: `skills/playlist-data-engine/SKILL.md` in the repo.
 - The `.d.ts` in `dist/` is the complete API surface with JSDoc.
 
-## Three entry points — pick by bundle weight
+## Four entry points — pick by bundle weight
 
 | Import | Gives you | Pulls TF? |
 |---|---|---|
 | `playlist-data-engine` (default) | Everything **except** ML — parser, playlists, mixes, gateway, generation, combat, XP, sensors, beat detection | No |
 | `playlist-data-engine/gateway` | Lightest: `ArweaveGatewayManager` + Arweave/IPFS URL utils, `MetadataExtractor`, mix lookup (`findMixByName`/`resolveMixUrl`/`selectMix`), `getMixes`/`getMixTracks`/VRM getters | No |
+| `playlist-data-engine/directory` | The music directories: `createDirectoryClient()` (`genres`/`artists`/`playlists`/`tracks`/`search` namespaces, download + cache control) and the reader stack (raw range transport, attestation, trigram search, sparse download store) | No |
 | `playlist-data-engine/analysis` | TensorFlow-bearing: `AudioAnalyzer`, `MusicClassifier`, `PitchAnalyzer`, `EssentiaPitchDetector`, `PitchBeatLinker`, `ButtonMapper`, `LevelGenerator`, `LevelSerializer`, `BeatConverter`, `ModelCache` | Yes (~14 MB) |
 
 Rules: default to the bare import; import `/analysis` only in code that actually runs ML — ideally isolated in a Web Worker; never re-export `/analysis` symbols through the other entries.
@@ -53,6 +54,8 @@ Rules: default to the bare import; import `/analysis` only in code that actually
 | Resolve any Arweave URL | `arweaveGatewayManager.resolveUrl(url)` — cache → the gateway already in the URL → persisted gateway → arweave.net → static gateways in parallel → AR.IO Wayfinder last. Hot path: `resolveUrlSimple()`. After a real fetch fails: `reportGatewayFailure(url, { reason })`. Non-Arweave URLs pass through | features/core/GATEWAY_RESOLUTION.md |
 | Show gateway progress in UI | `Logger.addSink({ contexts: ['ArweaveGateway'], replay: true, handle })` from `playlist-data-engine/gateway` — every resolve step emits a `StatusEvent` (step, gateway, attempt/total, elapsedMs, correlationId), delivered regardless of log level; `Logger.getEventHistory()` for events before attach | features/core/GATEWAY_RESOLUTION.md → Status Events |
 | IPFS URLs | `isIPFS`, `extractIPFSPath`, `resolveIPFSLink` | features/core/GATEWAY_RESOLUTION.md |
+| Query the music directories | `createDirectoryClient()` from `playlist-data-engine/directory`: `genres`/`artists`/`playlists`/`tracks`/`search` namespaces over the published extracts, byte-range reads only. Status getters (`gateway`, `playlistGateway`, `searchSupported`) are live accessors: forward them, never spread | features/core/DIRECTORY_QUERIES.md |
+| Download / clear directory caches | `dir.download.status/start/cancel/subscribe`, `dir.cache.clear()`: sparse store per kind, one fill at a time. Cached mode (default) lands every fetched range in the store; `noCache: true` is fresh mode, no writes, one shared open per 30 s burst | features/core/DIRECTORY_QUERIES.md |
 
 ## The Map — audio (analysis & rhythm)
 

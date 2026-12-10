@@ -111,6 +111,9 @@ export {
 
 // The query layer's front door
 export { createDirectoryClient } from './directory/client.js';
+// The census mirror's synchronous read — for hosts that need the
+// first-paint wall before (or without) a client instance.
+export { readCensusMirrorSync, type CensusSnapshotMirror } from './directory/query/mirrors.js';
 
 // Errors
 export {

@@ -488,6 +488,18 @@ export interface DirectoryClientConfig {
     spanGapBytes?: number;
     /** Fresh mode — skips every cache; every read is a real round trip */
     noCache?: boolean;
+    /** Deterministic escalation gateways, tried in order after BOTH
+     *  pinned gateways failed their deadline budgets — ardrive.net is
+     *  the natural third. Never contacted on the happy path. */
+    fallbackGateways?: string[];
+    /**
+     * The last-resort AR.IO network tier (default ON): after every
+     * deterministic lane failed, the Wayfinder client resolves a working
+     * gateway — the SDK lazy-imports on first escalation, so the happy
+     * path never downloads it. Pass false to disable and fail loudly
+     * after the pinned gateways.
+     */
+    wayfinderFallback?: boolean;
     /**
      * The fresh burst window (ms) — internal calls of one user action
      * share a single open, then the reader retires. Default 30,000.

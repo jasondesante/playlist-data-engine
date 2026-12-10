@@ -93,6 +93,12 @@ export function createDirectoryClient(config: DirectoryClientConfig = {}): Direc
         freshBase: config.gateways?.freshBase ?? DEFAULT_DIRECTORY_GATEWAYS.freshBase!,
     };
     const freshBurstMs = config.freshBurstMs ?? FRESH_BURST_MS;
+    /** The escalation lanes ride every raw client this client builds —
+     *  deterministic extras first, then the AR.IO Wayfinder tier. */
+    const escalation = {
+        fallbackGateways: config.fallbackGateways,
+        wayfinderFallback: config.wayfinderFallback,
+    };
 
     function resolveState(kind: DirectoryKind): ResolvedPublishState | null {
         const txId = config.txIds?.[kind] ?? DEFAULT_DIRECTORY_TX_IDS[kind];
@@ -133,6 +139,7 @@ export function createDirectoryClient(config: DirectoryClientConfig = {}): Direc
                 fetchImpl: config.fetchImpl,
                 now: config.now,
                 useCache: !noCache,
+                ...escalation,
                 // A crossed publish (generative bytes under the main key)
                 // must fail honestly at open, never serve the wrong
                 // directory through the main surface.
@@ -203,6 +210,7 @@ export function createDirectoryClient(config: DirectoryClientConfig = {}): Direc
                 fetchImpl: config.fetchImpl,
                 now: config.now,
                 useCache: !noCache,
+                ...escalation,
                 // Browse-is-download for File 2 — the store is
                 // kind-namespaced, so a playlist fill can never sweep the
                 // main extract's held copy.
@@ -259,6 +267,7 @@ export function createDirectoryClient(config: DirectoryClientConfig = {}): Direc
                 fetchImpl: config.fetchImpl,
                 now: config.now,
                 useCache: !noCache,
+                ...escalation,
                 sparseCache: noCache ? undefined : {
                     readRange: (start, endInclusive) => readCachedRange('generative', state.txId, start, endInclusive),
                     writeRange: (start, bytes, size) => writeCachedRange('generative', state.txId, start, bytes, size, { extractVersion: state.extractVersion }),
@@ -457,7 +466,7 @@ export function createDirectoryClient(config: DirectoryClientConfig = {}): Direc
             if (kind === 'playlist') {
                 // The fill streams two big flanks — raw ranged GETs only,
                 // no section machinery.
-                const raw = createRawClient({ txId: state.txId, ...gw, fetchImpl: config.fetchImpl, now: config.now });
+                const raw = createRawClient({ txId: state.txId, ...gw, fetchImpl: config.fetchImpl, now: config.now, ...escalation });
                 const placement = await raw.resolvePlacement();
                 totalSize = placement.size;
                 fetchRange = (start, endInclusive, o) => raw.rangeGet(start, endInclusive, o);
@@ -466,8 +475,8 @@ export function createDirectoryClient(config: DirectoryClientConfig = {}): Direc
                 // namespaces the session cache; the expected-kind gate
                 // refuses a crossed tx honestly.
                 const r = kind === 'generative'
-                    ? createGenerativeExtractReader({ txId: state.txId, ...gw, fetchImpl: config.fetchImpl, now: config.now })
-                    : createMainExtractReader({ txId: state.txId, ...gw, fetchImpl: config.fetchImpl, now: config.now, expectedKind: ApexKind.MAIN });
+                    ? createGenerativeExtractReader({ txId: state.txId, ...gw, fetchImpl: config.fetchImpl, now: config.now, ...escalation })
+                    : createMainExtractReader({ txId: state.txId, ...gw, fetchImpl: config.fetchImpl, now: config.now, ...escalation, expectedKind: ApexKind.MAIN });
                 const o = await r.open();
                 totalSize = o.size;
                 buildTime = o.header.buildTime;

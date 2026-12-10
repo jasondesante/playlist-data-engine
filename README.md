@@ -36,7 +36,7 @@ Full docs ship inside the package — no GitHub trip needed:
 | `npx playlist-data-engine docs` | List every doc — `npx playlist-data-engine docs <topic>` reads one |
 | `engineHelp()` from the package | Same index, returned as markdown — built for AI agents |
 
-**Table of contents:** [Data Engine Reference](docs/DATA_ENGINE_REFERENCE.md) (every function, one row each) · [Usage in Other Projects](docs/USAGE_IN_OTHER_PROJECTS.md) · [Playlist Parsing](docs/features/core/PLAYLIST_PARSING.md) (tracks, mixes, quality) · [Gateway Resolution](docs/features/core/GATEWAY_RESOLUTION.md) · [Audio Analysis](docs/features/audio/AUDIO_ANALYSIS.md) · [Beat Detection](docs/features/audio/BEAT_DETECTION.md) — plus the game systems (combat, equipment, XP, sensors, seeds) in `docs/features/`.
+**Table of contents:** [Data Engine Reference](docs/DATA_ENGINE_REFERENCE.md) (every function, one row each) · [Usage in Other Projects](docs/USAGE_IN_OTHER_PROJECTS.md) · [Playlist Parsing](docs/features/core/PLAYLIST_PARSING.md) (tracks, mixes, quality) · [Gateway Resolution](docs/features/core/GATEWAY_RESOLUTION.md) · [Directory Queries](docs/features/core/DIRECTORY_QUERIES.md) (queryable directory extracts) · [Audio Analysis](docs/features/audio/AUDIO_ANALYSIS.md) · [Beat Detection](docs/features/audio/BEAT_DETECTION.md) — plus the game systems (combat, equipment, XP, sensors, seeds) in `docs/features/`.
 
 Building with Claude or another coding agent? `npx playlist-data-engine skill` prints the companion Claude Code skill; `engineHelp('skill')` returns it from inside the package.
 
@@ -100,6 +100,20 @@ Plus: groove analysis (pocket detection, hotness meter), combo/groove XP rewards
 - **Content Packs** — Modular system for custom races, classes, enemies, equipment, and spells
 - **IRL Sensor Integration** — The player adapts to your world: GPS, weather, motion, gaming platform, and solar data feed into XP multipliers and gameplay modifiers
 - **Seeded Randomness** — Deterministic dice rolling, seeded RNG, and reproducible simulations
+
+### Music Directories
+
+Query the published music directories: three curated extracts on Arweave (Track, Playlist, Generative), read with small byte-range requests. No server, no GraphQL, never the whole file. Every section verifies against the SHA-256 attestation carried in the file itself.
+
+```typescript
+import { createDirectoryClient } from 'playlist-data-engine/directory';
+
+const dir = createDirectoryClient();   // shipped pins, default gateways, caching on
+const wall = await dir.genres.wall();  // every genre with track and playlist counts
+const hits = await dir.search.tracks('ambient', 10);
+```
+
+The genres, artists, playlists, tracks, and search namespaces (plus download and cache control) are covered in [DIRECTORY_QUERIES.md](docs/features/core/DIRECTORY_QUERIES.md).
 
 ---
 
@@ -374,6 +388,7 @@ The engine runs in both environments. Audio analysis uses the Web Audio API (bro
 | **[USAGE_IN_OTHER_PROJECTS.md](docs/USAGE_IN_OTHER_PROJECTS.md)** | Integration guide with working code examples for every major feature |
 | **[PLAYLIST_PARSING.md](docs/features/core/PLAYLIST_PARSING.md)** | Playlist parsing options, track data fields, track extras, alternate mixes, and mix selection |
 | **[GATEWAY_RESOLUTION.md](docs/features/core/GATEWAY_RESOLUTION.md)** | Arweave gateway resolution, AR.IO Wayfinder failover, IPFS URL utilities |
+| **[DIRECTORY_QUERIES.md](docs/features/core/DIRECTORY_QUERIES.md)** | The music directories: `createDirectoryClient()`, query namespaces, cache modes, download and cache control |
 | **[AUDIO_ANALYSIS.md](docs/features/audio/AUDIO_ANALYSIS.md)** | Sonic fingerprinting, full timeline, TensorFlow genre/mood classification, pitch detection |
 | **[BEAT_DETECTION.md](docs/features/audio/BEAT_DETECTION.md)** | Beat detection, manual charts, auto chart generation, pitch-based button mapping |
 | **[COMBAT_SYSTEM.md](docs/features/game/COMBAT_SYSTEM.md)** | Turn-based combat engine, simulations, AI combat, parameter sweeps |

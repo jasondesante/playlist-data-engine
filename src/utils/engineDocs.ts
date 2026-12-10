@@ -20,6 +20,7 @@ export const ENGINE_DOC_TOPICS: readonly EngineDocTopic[] = [
     { slug: 'usage_in_other_projects', file: 'docs/USAGE_IN_OTHER_PROJECTS.md', summary: 'Install, main vs gateway entry, first parsed playlist.' },
     { slug: 'playlist_parsing', file: 'docs/features/core/PLAYLIST_PARSING.md', summary: 'Loading playlists, track objects, alternate mixes: pins, alias matching, lossy/lossless pairs.' },
     { slug: 'gateway_resolution', file: 'docs/features/core/GATEWAY_RESOLUTION.md', summary: 'Gateway failover, Wayfinder, resolving tx and IPFS URLs.' },
+    { slug: 'directory', file: 'docs/features/core/DIRECTORY_QUERIES.md', summary: 'Query the published music directories: createDirectoryClient namespaces, cache modes, download and cache control.' },
     { slug: 'audio_analysis', file: 'docs/features/audio/AUDIO_ANALYSIS.md', summary: 'BPM, key, mood, genre classification (TensorFlow + essentia).' },
     { slug: 'beat_detection', file: 'docs/features/audio/BEAT_DETECTION.md', summary: 'Beat streams and rhythm-game chart generation.' },
     { slug: 'combat_system', file: 'docs/features/game/COMBAT_SYSTEM.md', summary: 'Seeded combat simulations driven by track energy.' },
